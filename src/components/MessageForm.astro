@@ -5,7 +5,7 @@
 		<label>Your name<input name="name" autocomplete="name" maxlength="120" required /></label>
 		<label>Your email<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
 	</div>
-	<label>Message<textarea name="message" rows="2" maxlength="10000" placeholder="Tell me about the role or project." required></textarea></label>
+	<label>Message<textarea name="message" rows="5" maxlength="10000" placeholder="Tell me about the role or project." required></textarea></label>
 	<details class="attachments">
 		<summary>Attach files <span class="attachment-count">(optional)</span></summary>
 		<p id="attachment-help">Images, PDFs, documents, and other files. Maximum 10 MB combined.</p>
@@ -13,7 +13,7 @@
 		<button class="add-attachment" type="button" hidden>+ Add another file</button>
 	</details>
 	<button class="send-message" type="submit">Send message <span aria-hidden="true">↗</span></button>
-	<p class="delivery-note" role="status" aria-live="polite">Messages without attachments send here. With attachments, FormSubmit opens in a new tab to finish.</p>
+	<p class="delivery-note" role="status" aria-live="polite">Attachments finish in a new tab on FormSubmit.</p>
 </form>
 
 <script>
@@ -83,9 +83,9 @@
 <style>
 	.message-form { display: grid; gap: 0.75rem; min-width: 0; }
 	.sender-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-	label { display: grid; gap: 0.3rem; color: var(--color-ink); font-family: var(--font-ui); font-size: var(--text-meta); font-weight: 600; line-height: 1.45; }
-	input:not([type="hidden"]), textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 42px; padding: 0.5rem 0.65rem; border: 1px solid var(--color-control-border); border-radius: 0.25rem; background: var(--color-surface); color: var(--color-ink); font-family: var(--font-ui); font-size: 1rem; font-weight: 400; line-height: 1.4; letter-spacing: normal; text-transform: none; }
-	textarea { resize: vertical; }
+	label { display: grid; gap: 0.35rem; color: var(--color-ink); font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 600; line-height: 1.45; }
+	input:not([type="hidden"]), textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--color-control-border); border-radius: 0.25rem; background: var(--color-surface); color: var(--color-ink); font-family: var(--font-ui); font-size: 1rem; font-weight: 400; line-height: 1.4; letter-spacing: normal; text-transform: none; }
+	textarea { min-height: 8rem; resize: vertical; }
 	input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
 	.attachments p, .delivery-note { margin: 0.35rem 0 0; color: var(--color-muted); font-size: var(--text-meta); line-height: 1.6; overflow-wrap: anywhere; }
 	.attachments summary { min-height: 44px; padding-block: 0.65rem; font-size: var(--text-meta); font-weight: 500; cursor: pointer; }
@@ -97,9 +97,9 @@
 	.attachment-list :global(input::file-selector-button) { margin-right: 0.5rem; padding: 0.35rem 0.5rem; border: 1px solid var(--color-control-border); background: var(--color-paper); color: var(--color-ink); cursor: pointer; }
 	.add-attachment, .attachment-list :global(button) { min-height: var(--control-height); padding: 0; border: 0; background: none; color: var(--color-ink); font: inherit; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
 	.add-attachment[hidden] { display: none; }
-	.send-message { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: var(--control-height); padding: 0.45rem 0.7rem; border: 0; border-radius: 0.25rem; background: var(--color-olive); color: var(--color-paper); font-family: var(--font-ui); font-size: 0.9rem; font-weight: 500; line-height: 1.45; cursor: pointer; }
-	.send-message:hover { background: #4f5944; }
-	.send-message:active { background: var(--color-olive); }
+	.send-message { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.75rem; padding: 0.45rem 1.1rem; border: 0; border-radius: 0.3rem; background: var(--color-accent); color: var(--color-paper); font-family: var(--font-ui); font-size: 0.95rem; font-weight: 500; line-height: 1.45; cursor: pointer; }
+	.send-message:hover { background: #7a471b; }
+	.send-message:active { background: var(--color-accent); }
 	.send-message:disabled { opacity: 0.6; cursor: progress; }
 	@media (min-width: 480px) { .send-message { justify-self: start; } }
 	@media (max-width: 479px) { .sender-fields { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } }

@@ -88,7 +88,7 @@ import MessageForm from './MessageForm.astro';
 </script>
 
 <style>
-	.contact-modal { --dialog-space: clamp(0.875rem, 2.5vw, 1.125rem); box-sizing: border-box; width: min(30rem, calc(100% - 1.5rem)); max-width: none; max-height: calc(100dvh - 1.5rem); margin: auto; padding: 0; border: 1px solid var(--color-border); border-radius: 0.5rem; background: var(--color-paper); color: var(--color-ink); overflow: hidden; box-shadow: 0 1rem 3rem #20222326; }
+	.contact-modal { --dialog-space: clamp(0.875rem, 2.5vw, 1.125rem); box-sizing: border-box; width: min(34rem, calc(100% - 1.5rem)); max-width: none; max-height: calc(100dvh - 1.5rem); margin: auto; padding: 0; border: 1px solid var(--color-border); border-radius: 0.5rem; background: var(--color-paper); color: var(--color-ink); overflow: hidden; box-shadow: 0 1rem 3rem #20222326; }
 	.contact-modal[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 	.contact-modal::backdrop { background: rgb(32 34 35 / 38%); }
 	:global(html:has(.contact-modal[open])) { overflow: hidden; }
