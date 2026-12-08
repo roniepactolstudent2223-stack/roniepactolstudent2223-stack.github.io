@@ -1,3 +1,7 @@
+---
+import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
+---
+
 <footer class="site-footer" transition:persist="site-footer" transition:animate="none">
 	<section class="footer-invitation" aria-labelledby="footer-contact-title">
 		<div>
@@ -9,17 +13,32 @@
 				<button class="button footer-message" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contact">Send a message</button>
 				<a class="footer-email" href="mailto:roniepactol@gmail.com">roniepactol@gmail.com</a>
 			</div>
-			<div class="footer-socials" role="group" aria-label="Contact on social apps">
-				<a class="footer-social whatsapp" href="https://wa.me/639931263221" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp (opens in a new tab)" title="WhatsApp">
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.45L4 20.5l1.05-3.9A8.5 8.5 0 1 1 20.5 12Z" /><path d="M9 8.3c-.7 0-1.3.7-1.3 1.5 0 2.1 3.2 5.2 5.4 5.8 1.1.3 2.1-.1 2.6-1l.3-.7-2.5-1.2-.9 1a7 7 0 0 1-2.4-2.4l.8-.9-1.1-2.1Z" /></svg>
-				</a>
-				<a class="footer-social viber" href="viber://chat?number=%2B639931263221" aria-label="Chat on Viber" title="Viber">
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-5 3v-3.2A3 3 0 0 1 4 16Z" /><path d="m9.4 9-1.1.5c-.5.3-.4 1.1-.1 1.7a8 8 0 0 0 4.6 4.3c.6.2 1.1.1 1.4-.3l.6-1-1.9-1.3-.7.7a5 5 0 0 1-2.2-2.1l.6-.7Z" /><path d="M13 7a4.5 4.5 0 0 1 4 4m-4-1.7a2.2 2.2 0 0 1 1.7 1.7" /></svg>
-				</a>
-				<a class="footer-social instagram" href="https://www.instagram.com/niessenwaffer/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram profile (opens in a new tab)" title="Instagram">
-					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" /><circle cx="12" cy="12" r="3.5" /><circle cx="16.7" cy="7.3" r="0.85" fill="currentColor" stroke="none" /></svg>
-				</a>
-			</div>
+		</div>
+		<div class="footer-socials" role="group" aria-label="Messaging apps and profiles">
+			<a class="footer-social whatsapp" href="https://wa.me/639931263221" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp (opens in a new tab)" title="WhatsApp">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.45L4 20.5l1.05-3.9A8.5 8.5 0 1 1 20.5 12Z" /><path d="M9 8.3c-.7 0-1.3.7-1.3 1.5 0 2.1 3.2 5.2 5.4 5.8 1.1.3 2.1-.1 2.6-1l.3-.7-2.5-1.2-.9 1a7 7 0 0 1-2.4-2.4l.8-.9-1.1-2.1Z" /></svg>
+				<span class="social-label">WhatsApp</span>
+			</a>
+			<a class="footer-social viber" href="viber://chat?number=%2B639931263221" aria-label="Chat on Viber" title="Viber">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-5 3v-3.2A3 3 0 0 1 4 16Z" /><path d="m9.4 9-1.1.5c-.5.3-.4 1.1-.1 1.7a8 8 0 0 0 4.6 4.3c.6.2 1.1.1 1.4-.3l.6-1-1.9-1.3-.7.7a5 5 0 0 1-2.2-2.1l.6-.7Z" /><path d="M13 7a4.5 4.5 0 0 1 4 4m-4-1.7a2.2 2.2 0 0 1 1.7 1.7" /></svg>
+				<span class="social-label">Viber</span>
+			</a>
+			<a class="footer-social instagram" href="https://www.instagram.com/niessenwaffer/" target="_blank" rel="noopener noreferrer" aria-label="Open Instagram profile (opens in a new tab)" title="Instagram">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" /><circle cx="12" cy="12" r="3.5" /><circle cx="16.7" cy="7.3" r="0.85" fill="currentColor" stroke="none" /></svg>
+				<span class="social-label">Instagram</span>
+			</a>
+			<a class="footer-social github" href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile (opens in a new tab)" title="GitHub">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.4 6-1.5 6-6a4.7 4.7 0 0 0-1.3-3.3 4.3 4.3 0 0 0-.1-3.2S17.5 2.1 15 3.8a11 11 0 0 0-6 0C6.5 2.1 5.4 2.5 5.4 2.5a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4 9c0 4.5 3 5.6 6 6a3.5 3.5 0 0 0-1 3v4" /></svg>
+				<span class="social-label">GitHub</span>
+			</a>
+			<a class="footer-social linkedin" href={linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile (opens in a new tab)" title="LinkedIn">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7 10v7M7 7h.01M11 17v-7m0 3a3 3 0 0 1 6 0v4" /></svg>
+				<span class="social-label">LinkedIn</span>
+			</a>
+			<a class="footer-social resume" href={resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="View resume (opens in a new tab)" title="Resume">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M9.5 12h5M9.5 15.5h5" /></svg>
+				<span class="social-label">Resume</span>
+			</a>
 		</div>
 	</section>
 	<div class="footer-bottom">
@@ -28,10 +47,12 @@
 			<span>Quezon City, Metro Manila</span>
 		</div>
 		<nav aria-label="Footer navigation">
+			<a href="/#home">Home</a>
 			<a href="/projects/">Projects</a>
 			<a href="/experience/">Experience</a>
 			<a href="/community/">Community</a>
 			<a href="/certificates/">Certificates</a>
+			<a href="#main-content" data-top>Back to top <span aria-hidden="true">↑</span></a>
 		</nav>
 	</div>
 </footer>
@@ -43,13 +64,18 @@
 	.footer-invitation p { margin: 0.5rem 0 0; color: var(--color-muted); font-size: var(--text-meta); }
 	.footer-contact { display: grid; gap: 0.4rem; min-width: 0; }
 	.footer-contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.85rem; }
-	.footer-socials { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-	.footer-social { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 0.4rem; background: var(--color-paper); color: var(--social-color); }
-	.footer-social svg { inline-size: 21px; block-size: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+	.footer-socials { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+	.footer-social { display: inline-flex; align-items: center; gap: 0.5rem; min-block-size: 44px; padding-inline: 0.8rem; border-radius: 0.4rem; background: var(--color-paper); color: var(--social-color); }
+	.social-label { color: var(--color-ink); font-size: var(--text-meta); font-weight: 500; line-height: 1; }
+	.footer-social svg { flex: none; inline-size: 21px; block-size: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 	.footer-social:is(:hover, :focus-visible) { background: var(--social-color); color: var(--color-paper); }
+	.footer-social:is(:hover, :focus-visible) .social-label { color: var(--color-paper); }
 	.whatsapp { --social-color: #17633e; }
 	.viber { --social-color: #594084; }
 	.instagram { --social-color: #943b61; }
+	.github { --social-color: #202223; }
+	.linkedin { --social-color: #1f5a8a; }
+	.resume { --social-color: #62694e; }
 	.footer-message { background: var(--color-accent); color: var(--color-paper); }
 	.footer-message:is(:hover, :active) { background: #7a471b; }
 	.footer-email, .footer-bottom a { display: inline-flex; align-items: center; min-height: var(--control-height); }

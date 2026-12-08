@@ -1,5 +1,16 @@
 ---
-import { resumeUrl } from '../content/site';
+import { Image } from 'astro:assets';
+import { resumeUrl, githubUrl, linkedinUrl, education } from '../content/site';
+import { churchAttendance } from '../content/projects/church-attendance';
+import { writtenProjects } from '../content/projects/written-projects';
+import dashboard from '../../public/images/ProjectAttendanceDashbaord.png';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const projectSlug = /^\/projects\/[^/]+$/.test(path) ? path.split('/')[2] : undefined;
+const otherProjects = [{ slug: 'church-attendance', title: churchAttendance.title }, ...writtenProjects].filter(project => project.slug !== projectSlug);
+const showEducation = ['/experience', '/certificates'].includes(path);
+const showFeatured = ['/community', '/notes'].includes(path);
+const updated = new Date().toLocaleDateString('en-PH', { month: 'long', year: 'numeric', timeZone: 'Asia/Manila' });
 ---
 
 <nav class="rail rail-left" aria-label="Page navigation">
@@ -14,6 +25,7 @@ import { resumeUrl } from '../content/site';
 	<a class="rail-link" data-prev-page href="/" hidden></a>
 	<a class="rail-link" data-next-page href="/" hidden></a>
 	<a class="rail-link" href="#main-content" data-top>Back to top <span aria-hidden="true">↑</span></a>
+	<p class="rail-updated">Site updated {updated}</p>
 </nav>
 
 <aside class="rail rail-right" aria-label="Availability and contact">
@@ -25,10 +37,31 @@ import { resumeUrl } from '../content/site';
 	<button class="rail-action" type="button" data-rail-message aria-haspopup="dialog">Send a message</button>
 	<a class="rail-link" href="mailto:roniepactol@gmail.com">Email <span aria-hidden="true">↗</span></a>
 	<button class="rail-link" type="button" data-copy-email hidden>Copy email</button>
+	{projectSlug && (
+		<>
+			<p class="field-label">More projects</p>
+			<ul class="rail-list">{otherProjects.map(project => <li><a href={`/projects/${project.slug}/`}>{project.title}</a></li>)}</ul>
+		</>
+	)}
+	{showEducation && (
+		<>
+			<p class="field-label">Education</p>
+			<p class="rail-text">{education.degree}<br /><span>{education.school} · {education.years}</span></p>
+		</>
+	)}
+	{showFeatured && (
+		<>
+			<p class="field-label">Featured work</p>
+			<a class="rail-card" href="/projects/church-attendance/">
+				<Image src={dashboard} width={352} alt="Church Attendance and Management System dashboard" format="webp" loading="lazy" />
+				<span>{churchAttendance.title}</span>
+			</a>
+		</>
+	)}
 	<p class="field-label">Elsewhere</p>
 	<a class="rail-link" href={resumeUrl} target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
-	<a class="rail-link" href="https://github.com/NiessenWaffer" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-	<a class="rail-link" href="https://www.linkedin.com/in/ronie-pactol-6888092a6" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+	<a class="rail-link" href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+	<a class="rail-link" href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
 </aside>
 
 <script>
@@ -139,6 +172,15 @@ import { resumeUrl } from '../content/site';
 		.rail-progress { height: 3px; background: var(--color-border); }
 		.rail-progress span { display: block; width: var(--progress, 0%); height: 100%; background: var(--color-accent); }
 		.rail-percent { margin: 0.25rem 0 0; color: var(--color-muted); font: 500 var(--text-label)/1.4 var(--font-label); }
+		.rail-updated { margin: 1.1rem 0 0; color: var(--color-muted); font: 500 var(--text-label)/1.5 var(--font-label); }
+		.rail-list { margin: 0; padding: 0; list-style: none; }
+		.rail-list a { display: block; padding: 0.3rem 0; color: var(--color-muted); line-height: 1.4; }
+		.rail-list a:is(:hover, :focus-visible) { color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.25em; }
+		.rail-text { margin: 0; line-height: 1.5; }
+		.rail-text span { color: var(--color-muted); }
+		.rail-card { display: grid; gap: 0.4rem; line-height: 1.4; }
+		.rail-card img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); }
+		.rail-card:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
 		.rail-status { display: flex; gap: 0.5rem; margin: 0; line-height: 1.5; }
 		.rail-dot { flex: none; width: 0.5rem; height: 0.5rem; margin-top: 0.5rem; border-radius: 50%; background: var(--color-olive); }
 		.rail-time { margin: 0; font: 500 1.25rem/1.3 var(--font-display); }
