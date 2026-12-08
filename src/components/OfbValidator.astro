@@ -1,0 +1,108 @@
+<section class="ofb-validator" aria-labelledby="ofb-validator-title">
+	<div class="validator-heading">
+		<h2 id="ofb-validator-title">Try the validation</h2>
+		<p>The same kinds of checks the workbook runs, in the browser. Nothing is sent anywhere, and the numbers are examples.</p>
+	</div>
+	<div class="validator-layout">
+	<form class="validator-form" novalidate>
+		<label>Shipment boxes<input name="boxes" inputmode="numeric" autocomplete="off" /></label>
+		<label>Quantity in mpcs<input name="mpcs" inputmode="decimal" autocomplete="off" /></label>
+		<label>First box number<input name="start" inputmode="numeric" autocomplete="off" /></label>
+		<label>Last box number<input name="end" inputmode="numeric" autocomplete="off" /></label>
+		<label>Required sample boxes<input name="required" inputmode="numeric" autocomplete="off" /></label>
+		<label class="wide">Selected sample boxes<textarea name="selected" rows="3" placeholder="Separate with spaces, commas, or new lines"></textarea></label>
+		<button class="load-example" type="button">Load example</button>
+	</form>
+	<ul class="validator-results" role="status" aria-live="polite"><li class="hint">Enter shipment details to see the checks.</li></ul>
+	</div>
+</section>
+
+<script>
+	const example = { boxes: '180', mpcs: '9', start: '15601', end: '15780', required: '50', selected: '15601 15605 15605 15700 15790 abc 15780' };
+	const isWhole = (value: string) => /^\d+$/.test(value) && Number(value) > 0;
+
+	const check = (form: HTMLFormElement) => {
+		const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement).value.trim();
+		const results: { ok: boolean; text: string }[] = [];
+		const boxes = field('boxes'), mpcs = field('mpcs'), start = field('start'), end = field('end'), required = field('required'), selected = field('selected');
+		if (!boxes && !mpcs && !start && !end && !selected) return [{ ok: true, text: 'Enter shipment details to see the checks.' }];
+
+		if (!isWhole(boxes)) results.push({ ok: false, text: 'Shipment boxes must be a positive whole number.' });
+		else if (mpcs && Math.abs(Number(mpcs) - Number(boxes) * 0.05) > 0.000001) results.push({ ok: false, text: `Mpcs mismatch: ${boxes} boxes should be ${Number(boxes) * 0.05} mpcs.` });
+		else if (mpcs) results.push({ ok: true, text: `${boxes} boxes match ${mpcs} mpcs.` });
+
+		const rangeValid = isWhole(start) && isWhole(end) && Number(end) >= Number(start);
+		if (start || end) {
+			if (!isWhole(start) || !isWhole(end)) results.push({ ok: false, text: 'First and last box numbers must be positive whole numbers.' });
+			else if (Number(end) < Number(start)) results.push({ ok: false, text: `Invalid box range: ${end} is below ${start}.${isWhole(boxes) ? ` Expected end: ${Number(start) + Number(boxes) - 1}.` : ''}` });
+			else if (isWhole(boxes) && Number(end) - Number(start) + 1 !== Number(boxes)) results.push({ ok: false, text: `Range holds ${Number(end) - Number(start) + 1} boxes, not ${boxes}. Expected end: ${Number(start) + Number(boxes) - 1}.` });
+			else results.push({ ok: true, text: `Box range ${start} to ${end} is valid.` });
+		}
+
+		if (selected) {
+			const seen = new Set<number>();
+			const duplicates = new Set<number>();
+			const outside: string[] = [];
+			const invalid: string[] = [];
+			for (const token of selected.split(/[\s,]+/).filter(Boolean)) {
+				if (!isWhole(token)) invalid.push(token);
+				else if (rangeValid && (Number(token) < Number(start) || Number(token) > Number(end))) outside.push(token);
+				else if (seen.has(Number(token))) duplicates.add(Number(token));
+				else seen.add(Number(token));
+			}
+			if (invalid.length) results.push({ ok: false, text: `Not a box number: ${invalid.join(', ')}.` });
+			if (outside.length) results.push({ ok: false, text: `Outside the shipment range: ${outside.join(', ')}.` });
+			if (duplicates.size) results.push({ ok: false, text: `Duplicate entries: ${[...duplicates].join(', ')}.` });
+			if (required && !isWhole(required)) results.push({ ok: false, text: 'Required sample boxes must be a positive whole number.' });
+			else if (required && seen.size !== Number(required)) results.push({ ok: false, text: `${seen.size} valid boxes selected; ${required} required.` });
+			else if (!invalid.length && !outside.length && !duplicates.size) results.push({ ok: true, text: `${seen.size} sample boxes selected with no errors.` });
+		}
+		return results;
+	};
+
+	const render = (form: HTMLFormElement) => {
+		const list = form.closest('.ofb-validator')?.querySelector('.validator-results');
+		if (!list) return;
+		list.replaceChildren(...check(form).map(({ ok, text }) => {
+			const item = document.createElement('li');
+			item.className = ok ? 'ok' : 'error';
+			item.textContent = text;
+			return item;
+		}));
+	};
+
+	document.addEventListener('input', (event) => {
+		const form = (event.target as HTMLElement).closest<HTMLFormElement>('.validator-form');
+		if (form) render(form);
+	});
+	document.addEventListener('click', (event) => {
+		const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.load-example');
+		const form = button?.closest<HTMLFormElement>('.validator-form');
+		if (!form) return;
+		Object.entries(example).forEach(([name, value]) => { (form.elements.namedItem(name) as HTMLInputElement).value = value; });
+		render(form);
+	});
+</script>
+
+<style>
+	.ofb-validator { padding-block: 2rem; border-top: 1px solid var(--color-border); }
+	.validator-heading h2 { margin: 0; font-size: var(--text-section); font-weight: 500; line-height: 1.2; }
+	.validator-heading p { max-width: 65ch; margin: 0.5rem 0 0; color: var(--color-muted); line-height: var(--line-body); }
+	.validator-layout { display: grid; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+	.validator-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; }
+	label { display: grid; gap: 0.3rem; font-size: var(--text-meta); font-weight: 600; line-height: 1.45; }
+	.wide { grid-column: 1 / -1; }
+	input, textarea { box-sizing: border-box; width: 100%; min-height: var(--control-height); padding: 0.45rem 0.65rem; border: 1px solid var(--color-control-border); border-radius: 0.25rem; background: var(--color-paper); color: var(--color-ink); font: 400 1rem/1.4 var(--font-label); }
+	textarea { resize: vertical; }
+	input:focus-visible, textarea:focus-visible, .load-example:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+	.load-example { justify-self: start; min-height: var(--control-height); padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--text-meta); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+	.validator-results { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+	@media (min-width: 1000px) {
+		.validator-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+		.validator-results { position: sticky; top: 5rem; }
+	}
+	.validator-results :global(li) { padding: 0.5rem 0.75rem; border-left: 3px solid var(--color-border); background: var(--color-tint); font-size: var(--text-meta); line-height: 1.5; }
+	.validator-results :global(.ok) { border-left-color: var(--color-olive); }
+	.validator-results :global(.error) { border-left-color: #a33a2b; }
+	.validator-results :global(.error::before) { content: "Check: "; font-weight: 600; }
+</style>

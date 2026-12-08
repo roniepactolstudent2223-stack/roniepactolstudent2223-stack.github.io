@@ -31,10 +31,10 @@ import ScreenshotViewer from './ScreenshotViewer.astro';
 	</section>
 	<section class="screens-section" id="project-screens" aria-labelledby="screens-title">
 		<div class="screens-heading"><div><p class="field-label">Product views</p><h2 id="screens-title">Inside the system</h2></div><p>Four original images. Select a screenshot to inspect it at 100% size.</p></div>
-		{project.screenshots.map((screen, index) => <figure class:list={['screen-figure', { 'launch-figure': screen.id === 'launch' }]}>
+		<div class="screens-grid">{project.screenshots.map((screen, index) => <figure class:list={['screen-figure', { 'launch-figure': screen.id === 'launch' }]}>
 			<div class="screen-description"><div><p class="field-label">Screen {String(index + 1).padStart(2, '0')}</p><h3>{screen.title}</h3></div><p>{screen.caption}</p><a href={screen.src} data-screenshot data-title={screen.title} data-alt={screen.alt} data-width={screen.width} data-height={screen.height} target="_blank" rel="noopener noreferrer" aria-label={`View ${screen.title} at actual size`}>View at 100% <span aria-hidden="true">↗</span></a></div>
 			<a class="screen-image-link" href={screen.src} data-screenshot data-title={screen.title} data-alt={screen.alt} data-width={screen.width} data-height={screen.height} target="_blank" rel="noopener noreferrer" aria-label={`Inspect ${screen.title} at actual size`}><img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" /></a>
-		</figure>)}
+		</figure>)}</div>
 	</section>
 	<footer class="case-end"><a href="/projects/">← Back to projects</a><a href="/experience/#word-of-hope">My developer ministry role <span aria-hidden="true">↗</span></a></footer>
 </article>
@@ -81,6 +81,8 @@ import ScreenshotViewer from './ScreenshotViewer.astro';
 	.screens-section { padding-block: 1.5rem 0; }
 	.screens-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 2rem; }
 	.screens-heading > p { max-width: 48ch; margin: 0; color: var(--color-muted); font-size: var(--text-meta, 0.8rem); line-height: 1.6; }
+	.screens-grid { display: grid; gap: 0 2rem; }
+	@media (min-width: 1000px) { .screens-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .screen-figure:first-child, .launch-figure { grid-column: 1 / -1; } .screen-figure:not(:first-child, .launch-figure) .screen-description > p { flex-basis: 100%; } }
 	.screen-figure { display: grid; gap: 1rem; margin: 2rem 0; }
 	.screen-description { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; }
 	.screen-description h3 { margin-top: 0.35rem; font-size: 1.05rem; }

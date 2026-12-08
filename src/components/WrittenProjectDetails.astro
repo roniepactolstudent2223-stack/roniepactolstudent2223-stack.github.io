@@ -35,6 +35,7 @@ const nextProject = writtenProjects[(writtenProjects.findIndex(item => item.slug
 		<h2 id="project-features-title">{project.experienceUrl ? 'My contributions' : 'What I built'}</h2>
 		<ol class="feature-list">{project.features.map((feature, index) => <li class="feature-row"><span class="feature-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{feature.title}</h3><p>{feature.description}</p></li>)}</ol>
 	</section>
+	<slot />
 	{project.screenshots && (
 		<section class="project-screens" aria-labelledby="project-screens-title">
 			<h2 id="project-screens-title">Screens</h2>

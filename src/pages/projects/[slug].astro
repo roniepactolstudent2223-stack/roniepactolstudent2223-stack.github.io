@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TreasuryDemo from '../../components/TreasuryDemo.astro';
+import OfbValidator from '../../components/OfbValidator.astro';
 import WrittenProjectDetails from '../../components/WrittenProjectDetails.astro';
 import { writtenProjects, type WrittenProject } from '../../content/projects/written-projects';
 
@@ -11,5 +13,5 @@ const { project } = Astro.props;
 ---
 
 <BaseLayout title={`${project.title} — Ronie Pactol`} description={project.summary}>
-	<div class="page-shell"><WrittenProjectDetails project={project} /></div>
+	<div class="page-shell"><WrittenProjectDetails project={project}>{project.slug === 'ofb-sampling-automation' && <OfbValidator />}{project.slug === 'treasury-collection-deposit' && <TreasuryDemo />}</WrittenProjectDetails></div>
 </BaseLayout>

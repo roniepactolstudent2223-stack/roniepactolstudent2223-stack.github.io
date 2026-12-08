@@ -1,0 +1,154 @@
+---
+import { resumeUrl } from '../content/site';
+---
+
+<nav class="rail rail-left" aria-label="Page navigation">
+	<div class="rail-toc" hidden>
+		<p class="field-label">On this page</p>
+		<ol class="rail-sections"></ol>
+	</div>
+	<p class="field-label">Reading progress</p>
+	<div class="rail-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+	<p class="rail-percent" data-progress-text>0%</p>
+	<p class="field-label">Pages</p>
+	<a class="rail-link" data-prev-page href="/" hidden></a>
+	<a class="rail-link" data-next-page href="/" hidden></a>
+	<a class="rail-link" href="#main-content" data-top>Back to top <span aria-hidden="true">↑</span></a>
+</nav>
+
+<aside class="rail rail-right" aria-label="Availability and contact">
+	<p class="field-label">Status</p>
+	<p class="rail-status"><span class="rail-dot" aria-hidden="true"></span>Open to full-stack and freelance work</p>
+	<p class="field-label">Manila time</p>
+	<p class="rail-time" data-manila-time>--:--</p>
+	<p class="field-label">Contact</p>
+	<button class="rail-action" type="button" data-rail-message aria-haspopup="dialog">Send a message</button>
+	<a class="rail-link" href="mailto:roniepactol@gmail.com">Email <span aria-hidden="true">↗</span></a>
+	<button class="rail-link" type="button" data-copy-email hidden>Copy email</button>
+	<p class="field-label">Elsewhere</p>
+	<a class="rail-link" href={resumeUrl} target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
+	<a class="rail-link" href="https://github.com/NiessenWaffer" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+	<a class="rail-link" href="https://www.linkedin.com/in/ronie-pactol-6888092a6" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+</aside>
+
+<script>
+	const pages = [['/', 'Home'], ['/projects/', 'Projects'], ['/experience/', 'Experience'], ['/community/', 'Community'], ['/certificates/', 'Certificates']];
+	const clock = new Intl.DateTimeFormat('en-PH', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit' });
+	const tick = () => {
+		const time = document.querySelector('[data-manila-time]');
+		if (time) time.textContent = clock.format(new Date());
+	};
+	tick();
+	setInterval(tick, 30_000);
+
+	const updateProgress = () => {
+		const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+		const percent = scrollable > 0 ? Math.min(100, Math.round((window.scrollY / scrollable) * 100)) : 100;
+		const bar = document.querySelector<HTMLElement>('.rail-progress');
+		bar?.setAttribute('aria-valuenow', String(percent));
+		bar?.style.setProperty('--progress', `${percent}%`);
+		const text = document.querySelector('[data-progress-text]');
+		if (text) text.textContent = `${percent}%`;
+	};
+	window.addEventListener('scroll', updateProgress, { passive: true });
+	window.addEventListener('resize', updateProgress);
+
+	// Clicks use delegation because the rails are replaced on every page navigation.
+	document.addEventListener('click', (event) => {
+		const target = event.target as HTMLElement;
+		if (target.closest('[data-rail-message]')) document.querySelector<HTMLButtonElement>('.footer-message')?.click();
+		if (target.closest('[data-top]')) {
+			event.preventDefault();
+			window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+		}
+	});
+
+	let observer: IntersectionObserver | undefined;
+	// Runs on every navigation, and straight away on a first visit in case Astro's page-load event already fired.
+	const init = () => {
+		tick();
+		updateProgress();
+		observer?.disconnect();
+
+		const current = pages.findIndex(([path]) => (path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)));
+		([['[data-prev-page]', current - 1, '←'], ['[data-next-page]', current + 1, '→']] as const).forEach(([selector, index, arrow]) => {
+			const link = document.querySelector<HTMLAnchorElement>(selector);
+			const page = current === -1 ? undefined : pages[index];
+			if (!link || !page) return void link?.setAttribute('hidden', '');
+			link.hidden = false;
+			link.href = page[0];
+			link.textContent = arrow === '←' ? `← ${page[1]}` : `${page[1]} →`;
+		});
+
+		const toc = document.querySelector<HTMLElement>('.rail-toc');
+		const list = toc?.querySelector('ol');
+		if (!toc || !list) return;
+		list.replaceChildren();
+		const headings = Array.from(document.querySelectorAll<HTMLElement>('main h2')).filter((heading) => !heading.closest('dialog') && heading.textContent?.trim());
+		toc.hidden = headings.length < 2;
+		const links = headings.map((heading) => {
+			heading.id ||= heading.textContent!.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+			const item = document.createElement('li');
+			const link = document.createElement('a');
+			link.href = `#${heading.id}`;
+			link.textContent = heading.textContent!.trim();
+			item.append(link);
+			list.append(item);
+			return link;
+		});
+		observer = new IntersectionObserver((entries) => {
+			entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+				links.forEach((link) => link.removeAttribute('aria-current'));
+				links[headings.indexOf(entry.target as HTMLElement)]?.setAttribute('aria-current', 'true');
+			});
+		}, { rootMargin: '-10% 0px -75% 0px' });
+		headings.forEach((heading) => observer!.observe(heading));
+
+		const copy = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+		if (copy && navigator.clipboard?.writeText) {
+			copy.hidden = false;
+			copy.onclick = async () => {
+				try {
+					await navigator.clipboard.writeText('roniepactol@gmail.com');
+					copy.textContent = 'Copied';
+				} catch {
+					copy.textContent = 'Copy failed';
+				}
+				setTimeout(() => { copy.textContent = 'Copy email'; }, 2000);
+			};
+		}
+	};
+	document.addEventListener('astro:page-load', init);
+	if (document.readyState !== 'loading') init();
+</script>
+
+<style>
+	.rail { display: none; }
+	@media (min-width: 1280px) {
+		/* The rail takes the free space beside the page column, up to 11.5rem. */
+		.rail { --rail-width: min(11.5rem, calc((100vw - var(--page-width)) / 2 - 2.25rem)); position: fixed; top: 6rem; z-index: 5; display: grid; align-content: start; gap: 0.2rem; width: var(--rail-width); max-height: calc(100vh - 7rem); overflow-y: auto; font-size: var(--text-meta); }
+		.rail-left { right: calc(50% + var(--page-width) / 2 + 1.25rem); }
+		.rail-right { left: calc(50% + var(--page-width) / 2 + 1.25rem); }
+		.rail .field-label { margin-top: 1.1rem; }
+		.rail > .field-label:first-child, .rail-toc > .field-label { margin-top: 0; }
+		.rail-toc[hidden] { display: none; }
+		.rail-sections { margin: 0 0 0.25rem; padding: 0; list-style: none; border-left: 1px solid var(--color-border); }
+		.rail-sections :global(a) { display: block; padding: 0.35rem 0 0.35rem 0.75rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--color-muted); line-height: 1.4; }
+		.rail-sections :global(a:is(:hover, :focus-visible)) { color: var(--color-ink); }
+		.rail-sections :global(a[aria-current]) { border-left-color: var(--color-accent); color: var(--color-ink); }
+		.rail-progress { height: 3px; background: var(--color-border); }
+		.rail-progress span { display: block; width: var(--progress, 0%); height: 100%; background: var(--color-accent); }
+		.rail-percent { margin: 0.25rem 0 0; color: var(--color-muted); font: 500 var(--text-label)/1.4 var(--font-label); }
+		.rail-status { display: flex; gap: 0.5rem; margin: 0; line-height: 1.5; }
+		.rail-dot { flex: none; width: 0.5rem; height: 0.5rem; margin-top: 0.5rem; border-radius: 50%; background: var(--color-olive); }
+		.rail-time { margin: 0; font: 500 1.25rem/1.3 var(--font-display); }
+		.rail-link { justify-self: start; display: inline-flex; gap: 0.4rem; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+		.rail-link[hidden] { display: none; }
+		.rail-link:hover { color: var(--color-accent); }
+		.rail-action { min-height: var(--control-height); padding: 0.3rem 0.7rem; border: 0; border-radius: 0.3rem; background: var(--color-accent); color: var(--color-paper); font: 500 0.85rem/1.5 var(--font-ui); cursor: pointer; transition: background-color var(--motion-fast); }
+		.rail-action:hover { background: #7a471b; }
+		.rail-action:active { transform: translateY(1px); }
+		.rail :is(a, button):focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+	}
+	@media (prefers-reduced-motion: reduce) { .rail-action { transition: none; } .rail-action:active { transform: none; } }
+</style>

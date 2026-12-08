@@ -36,7 +36,7 @@ const groups = [
 			</div>
 		</article>
 
-		{groups.map(group => <section class="project-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+		<div class="project-groups">{groups.map(group => <section class="project-group" id={group.id} aria-labelledby={`${group.id}-title`}>
 			<header class="group-heading"><h2 id={`${group.id}-title`}>{group.title}</h2><p>{group.description}</p></header>
 			<div class="project-rows">{group.projects.map(item => <a class="project-row" href={`/projects/${item.slug}/`} aria-labelledby={`${item.slug}-title`}>
 				<span class="row-number" aria-hidden="true">{String(writtenProjects.indexOf(item) + 2).padStart(2, '0')}</span>
@@ -48,7 +48,7 @@ const groups = [
 				</div>
 				<svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
 			</a>)}</div>
-		</section>)}
+		</section>)}</div>
 	</div>
 </BaseLayout>
 
@@ -71,6 +71,8 @@ const groups = [
 	.project-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
 	.case-study-button { width: auto; font-size: 0.8125rem; }
 	.live-project { display: inline-flex; align-items: center; gap: 0.4rem; min-height: var(--control-height); font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 0.3em; }
+	.project-groups { display: grid; gap: 0 2.5rem; }
+	@media (min-width: 1000px) { .project-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 	.project-group { padding-top: 2rem; }
 	.group-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-bottom: 1rem; }
 	.group-heading h2 { margin: 0; font-size: var(--text-section); line-height: 1.2; }

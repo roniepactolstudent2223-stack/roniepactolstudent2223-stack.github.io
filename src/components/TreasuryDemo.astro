@@ -1,0 +1,224 @@
+<section class="treasury-demo" aria-labelledby="treasury-demo-title">
+	<div class="demo-heading">
+		<h2 id="treasury-demo-title">Try the drill-down</h2>
+		<p>A mock collection report with made-up branches and amounts. Select any amount to see the payments behind it. The report starts with every branch, as the real one does when no branch is chosen.</p>
+	</div>
+	<div class="filters">
+		<label>Branch<select data-branch><option value="">All branches</option></select></label>
+		<label>From<input type="date" data-from value="2026-03-01" min="2026-03-01" max="2026-03-05" /></label>
+		<label>To<input type="date" data-to value="2026-03-05" min="2026-03-01" max="2026-03-05" /></label>
+		<label>Reference<input type="search" data-search placeholder="e.g. CHK-88" autocomplete="off" /></label>
+		<label class="check"><input type="checkbox" data-unpaid /> Unpaid checks only</label>
+		<button type="button" class="export" data-export="summary">Export summary (CSV)</button>
+	</div>
+	<div class="share" data-share role="img" aria-label="Share of cash, cleared checks and unpaid checks"></div>
+	<div class="workspace">
+	<div class="table-scroll">
+		<table>
+			<caption class="visually-hidden">Sample collection report by branch</caption>
+			<thead><tr><th scope="col">Branch</th><th scope="col" class="num">Cash</th><th scope="col" class="num">Checks, cleared</th><th scope="col" class="num">Checks, unpaid</th><th scope="col" class="num">Total</th></tr></thead>
+			<tbody data-report></tbody>
+			<tfoot data-totals></tfoot>
+		</table>
+	</div>
+	<div class="detail" data-detail role="region" aria-live="polite" aria-label="Payment details"></div>
+	</div>
+</section>
+
+<script>
+	type Payment = { branch: string; date: string; ref: string; kind: 'cash' | 'cleared' | 'unpaid'; amount: number };
+	const payments: Payment[] = [
+		{ branch: 'North', date: '2026-03-02', ref: 'CSH-1041', kind: 'cash', amount: 18500 },
+		{ branch: 'North', date: '2026-03-02', ref: 'CSH-1042', kind: 'cash', amount: 9200 },
+		{ branch: 'North', date: '2026-03-03', ref: 'CHK-7710', kind: 'cleared', amount: 42000 },
+		{ branch: 'North', date: '2026-03-04', ref: 'CHK-7714', kind: 'unpaid', amount: 15750 },
+		{ branch: 'Central', date: '2026-03-02', ref: 'CSH-2201', kind: 'cash', amount: 26400 },
+		{ branch: 'Central', date: '2026-03-03', ref: 'CHK-8802', kind: 'cleared', amount: 61300 },
+		{ branch: 'Central', date: '2026-03-03', ref: 'CHK-8805', kind: 'cleared', amount: 12800 },
+		{ branch: 'Central', date: '2026-03-05', ref: 'CHK-8811', kind: 'unpaid', amount: 33000 },
+		{ branch: 'Central', date: '2026-03-05', ref: 'CHK-8812', kind: 'unpaid', amount: 7450 },
+		{ branch: 'South', date: '2026-03-01', ref: 'CSH-3305', kind: 'cash', amount: 31900 },
+		{ branch: 'South', date: '2026-03-04', ref: 'CHK-9120', kind: 'cleared', amount: 27600 },
+	];
+	const labels = { cash: 'Cash', cleared: 'Check, cleared', unpaid: 'Check, unpaid' };
+	const columns = ['cash', 'cleared', 'unpaid', 'all'] as const;
+	const branches = [...new Set(payments.map((payment) => payment.branch))];
+	const money = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' });
+	const shortDate = (date: string) => new Date(`${date}T00:00:00`).toLocaleDateString('en-PH', { month: 'short', day: 'numeric' });
+	const sum = (rows: Payment[]) => rows.reduce((total, row) => total + row.amount, 0);
+	const root = () => document.querySelector<HTMLElement>('.treasury-demo');
+	const hint = '<p class="hint">Select an amount above to inspect its payments.</p>';
+
+	// Payments inside the chosen branch and date range.
+	const visible = () => {
+		const section = root()!;
+		const branch = section.querySelector<HTMLSelectElement>('[data-branch]')!.value;
+		const from = section.querySelector<HTMLInputElement>('[data-from]')!.value;
+		const to = section.querySelector<HTMLInputElement>('[data-to]')!.value;
+		const search = section.querySelector<HTMLInputElement>('[data-search]')!.value.trim().toLowerCase();
+		const unpaidOnly = section.querySelector<HTMLInputElement>('[data-unpaid]')!.checked;
+		return payments.filter((payment) => (!branch || payment.branch === branch) && (!from || payment.date >= from) && (!to || payment.date <= to) && (!search || payment.ref.toLowerCase().includes(search)) && (!unpaidOnly || payment.kind === 'unpaid'));
+	};
+
+	const amountCell = (rows: Payment[], branch: string, kind: string) => {
+		const cell = document.createElement('td');
+		cell.className = 'num';
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.textContent = money.format(sum(rows));
+		button.dataset.branch = branch;
+		button.dataset.kind = kind;
+		button.disabled = rows.length === 0;
+		cell.append(button);
+		return cell;
+	};
+
+	const renderReport = () => {
+		const section = root();
+		const select = section?.querySelector<HTMLSelectElement>('[data-branch]');
+		if (!section || !select) return;
+		if (select.options.length === 1) branches.forEach((branch) => select.add(new Option(branch, branch)));
+		const rows = visible();
+		const forColumn = (list: Payment[], kind: string) => (kind === 'all' ? list : list.filter((payment) => payment.kind === kind));
+		section.querySelector('[data-report]')!.replaceChildren(...branches.filter((branch) => rows.some((payment) => payment.branch === branch)).map((branch) => {
+			const row = document.createElement('tr');
+			const name = document.createElement('th');
+			name.scope = 'row';
+			name.textContent = branch;
+			const mine = rows.filter((payment) => payment.branch === branch);
+			row.append(name, ...columns.map((kind) => amountCell(forColumn(mine, kind), branch, kind)));
+			return row;
+		}));
+		const totals = document.createElement('tr');
+		const label = document.createElement('th');
+		label.scope = 'row';
+		label.textContent = 'All shown';
+		totals.append(label, ...columns.map((kind) => amountCell(forColumn(rows, kind), '*', kind)));
+		section.querySelector('[data-totals]')!.replaceChildren(totals);
+		const share = section.querySelector<HTMLElement>('[data-share]')!;
+		const total = sum(rows);
+		share.replaceChildren(...(['cash', 'cleared', 'unpaid'] as const).filter((kind) => rows.some((payment) => payment.kind === kind)).map((kind) => {
+			const segment = document.createElement('span');
+			segment.className = `segment ${kind}`;
+			segment.style.flexGrow = String(sum(rows.filter((payment) => payment.kind === kind)));
+			segment.textContent = `${labels[kind]} ${Math.round((sum(rows.filter((payment) => payment.kind === kind)) / total) * 100)}%`;
+			return segment;
+		}));
+		const detail = section.querySelector<HTMLElement>('[data-detail]')!;
+		delete detail.dataset.branch;
+		delete detail.dataset.kind;
+		detail.innerHTML = rows.length ? hint : '<p class="hint">No payments in this range.</p>';
+	};
+
+	const detailRows = (branch: string, kind: string) => visible().filter((payment) => (branch === '*' || payment.branch === branch) && (kind === 'all' || payment.kind === kind));
+
+	const renderDetail = (branch: string, kind: string) => {
+		const detail = root()?.querySelector<HTMLElement>('[data-detail]');
+		if (!detail) return;
+		const rows = detailRows(branch, kind);
+		detail.dataset.branch = branch;
+		detail.dataset.kind = kind;
+		const title = document.createElement('h3');
+		title.textContent = `${branch === '*' ? 'All branches' : branch} · ${kind === 'all' ? 'All payments' : labels[kind as keyof typeof labels]} · ${money.format(sum(rows))}`;
+		const exportButton = document.createElement('button');
+		exportButton.type = 'button';
+		exportButton.className = 'export';
+		exportButton.dataset.export = 'detail';
+		exportButton.textContent = 'Export these payments (CSV)';
+		const table = document.createElement('table');
+		const withBranch = branch === '*';
+		table.innerHTML = `<thead><tr>${withBranch ? '<th scope="col">Branch</th>' : ''}<th scope="col">Date</th><th scope="col">Reference</th><th scope="col">Type</th><th scope="col" class="num">Amount</th></tr></thead>`;
+		const body = document.createElement('tbody');
+		rows.forEach((payment) => {
+			const row = document.createElement('tr');
+			if (payment.kind === 'unpaid') row.className = 'unpaid';
+			(withBranch ? [payment.branch, shortDate(payment.date), payment.ref, labels[payment.kind], money.format(payment.amount)] : [shortDate(payment.date), payment.ref, labels[payment.kind], money.format(payment.amount)]).forEach((text, index, cells) => {
+				const cell = document.createElement('td');
+				cell.textContent = text;
+				if (index === cells.length - 1) cell.className = 'num';
+				row.append(cell);
+			});
+			body.append(row);
+		});
+		table.append(body);
+		detail.replaceChildren(title, table, exportButton);
+	};
+
+	// Excel opens UTF-8 CSV when it starts with a byte order mark.
+	const download = (name: string, lines: (string | number)[][]) => {
+		const csv = lines.map((line) => line.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+		const link = document.createElement('a');
+		link.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+		link.download = name;
+		link.click();
+		URL.revokeObjectURL(link.href);
+	};
+
+	const refresh = (event: Event) => {
+		if ((event.target as HTMLElement).closest('.treasury-demo .filters')) renderReport();
+	};
+	document.addEventListener('change', refresh);
+	document.addEventListener('input', refresh);
+	document.addEventListener('click', (event) => {
+		const target = event.target as HTMLElement;
+		const amount = target.closest<HTMLButtonElement>('.treasury-demo td button[data-kind]');
+		if (amount) return renderDetail(amount.dataset.branch!, amount.dataset.kind!);
+		const exportButton = target.closest<HTMLButtonElement>('.treasury-demo [data-export]');
+		if (!exportButton) return;
+		if (exportButton.dataset.export === 'detail') {
+			const detail = root()!.querySelector<HTMLElement>('[data-detail]')!;
+			download('treasury-payments-sample.csv', [['Branch', 'Date', 'Reference', 'Type', 'Amount'], ...detailRows(detail.dataset.branch!, detail.dataset.kind!).map((payment) => [payment.branch, payment.date, payment.ref, labels[payment.kind], payment.amount])]);
+		} else {
+			const rows = visible();
+			download('treasury-summary-sample.csv', [['Branch', 'Cash', 'Checks cleared', 'Checks unpaid', 'Total'], ...branches.filter((branch) => rows.some((payment) => payment.branch === branch)).map((branch) => {
+				const mine = rows.filter((payment) => payment.branch === branch);
+				return [branch, ...(['cash', 'cleared', 'unpaid'] as const).map((kind) => sum(mine.filter((payment) => payment.kind === kind))), sum(mine)];
+			})]);
+		}
+	});
+	document.addEventListener('astro:page-load', renderReport);
+	renderReport();
+</script>
+
+<style>
+	.treasury-demo { padding-block: 2rem; border-top: 1px solid var(--color-border); }
+	.demo-heading h2 { margin: 0; font-size: var(--text-section); font-weight: 500; line-height: 1.2; }
+	.demo-heading p { max-width: 65ch; margin: 0.5rem 0 0; color: var(--color-muted); line-height: var(--line-body); }
+	.filters { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1rem; margin-top: 1.25rem; }
+	.filters label { display: grid; gap: 0.3rem; font-size: var(--text-meta); font-weight: 600; }
+	.filters .check { display: flex; align-items: center; gap: 0.5rem; min-height: var(--control-height); font-weight: 500; }
+	.filters .check input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-ink); }
+	select, input[type="date"], input[type="search"] { min-height: var(--control-height); padding: 0.4rem 0.6rem; border: 1px solid var(--color-control-border); border-radius: 0.25rem; background: var(--color-paper); color: var(--color-ink); font: 400 1rem/1.4 var(--font-ui); }
+	.treasury-demo :global(.export) { min-height: var(--control-height); padding: 0.4rem 0.8rem; border: 1px solid var(--color-border); border-radius: 0.3rem; background: none; color: inherit; font: 500 0.85rem/1.5 var(--font-ui); cursor: pointer; }
+	.treasury-demo :global(.export:hover) { border-color: var(--color-ink); background: var(--color-tint); }
+	.share { display: flex; gap: 2px; margin-top: 1.25rem; min-height: 2rem; font: 500 0.75rem/2rem var(--font-label); }
+	.share :global(.segment) { min-width: 0; padding-inline: 0.5rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--color-paper); }
+	.share :global(.cash) { background: var(--color-olive); }
+	.share :global(.cleared) { background: var(--color-ink); }
+	.share :global(.unpaid) { background: var(--color-accent); }
+	.workspace { display: grid; gap: 1.25rem; margin-top: 1rem; align-items: start; }
+	.table-scroll { overflow-x: auto; }
+	table { width: 100%; border-collapse: collapse; font-size: var(--text-meta); }
+	.treasury-demo :global(th), .treasury-demo :global(td) { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--color-border); text-align: left; white-space: nowrap; }
+	.treasury-demo :global(thead th) { color: var(--color-muted); font: 500 var(--text-label)/1.5 var(--font-label); letter-spacing: 0; text-transform: uppercase; }
+	.treasury-demo :global(tfoot th), .treasury-demo :global(tfoot button) { font-weight: 600; }
+	.treasury-demo :global(tfoot td), .treasury-demo :global(tfoot th) { border-top: 1px solid var(--color-ink); }
+	.treasury-demo :global(.num) { text-align: right; font-variant-numeric: tabular-nums; }
+	.treasury-demo :global(td button) { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+	.treasury-demo :global(td button:hover) { color: var(--color-accent); }
+	.treasury-demo :global(td button:disabled) { color: var(--color-muted); text-decoration: none; cursor: default; }
+	.treasury-demo :global(:is(td button, .export, select, input):focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+	.treasury-demo :global(tr.unpaid td) { background: var(--color-paper); }
+	.treasury-demo :global(tr.unpaid td:first-child) { box-shadow: inset 3px 0 var(--color-accent); }
+	.detail :global(th), .detail :global(td) { padding-inline: 0.35rem; }
+	.detail { padding: 0.9rem; background: var(--color-tint); overflow-x: auto; }
+	.detail :global(table) { width: 100%; border-collapse: collapse; font-size: var(--text-meta); }
+	.detail :global(h3) { margin: 0 0 0.75rem; font-size: 1rem; }
+	.detail :global(.hint) { margin: 0; color: var(--color-muted); font-size: var(--text-meta); }
+	.detail :global(.export) { margin-top: 1rem; }
+	@media (min-width: 1000px) {
+		.workspace { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+		.detail { position: sticky; top: 5rem; }
+	}
+	.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
