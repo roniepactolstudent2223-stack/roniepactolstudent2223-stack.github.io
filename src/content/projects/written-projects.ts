@@ -10,6 +10,7 @@ export interface WrittenProject {
 	note?: string;
 	experienceUrl?: string;
 	features: { title: string; description: string }[];
+	screenshots?: { src: string; width: number; height: number; title: string; alt: string; caption: string }[];
 }
 
 export const writtenProjects: WrittenProject[] = [
@@ -49,6 +50,27 @@ export const writtenProjects: WrittenProject[] = [
 			{ title: 'Automated account sync', description: 'Set up scheduled background updates and a manual sync button to pull the latest account records from the main database while blocking inactive accounts.' },
 			{ title: 'Automated entry & error checking', description: 'Built file-upload and manual-entry forms that validate required fields, prevent duplicate entries across departments, calculate net balances, and automatically generate next-month reversal entries.' },
 			{ title: 'Approval workflow & live dashboard', description: 'Created a step-by-step manager approval workflow with activity logs, one-click posting to the main accounting system, real-time balance tracking, and a visual progress dashboard.' },
+		],
+	},
+	{
+		slug: 'ofb-sampling-automation',
+		title: 'OFB Sampling & Documentation Automation',
+		organization: 'Kaizen project · Quality Assurance and Control Department, Bangko Sentral ng Pilipinas',
+		kind: 'Freelance process improvement',
+		stack: ['Excel', 'Formulas', 'Data validation', 'Conditional formatting'],
+		summary: 'One connected workbook for sampling calculations, data encoding, validation, and report preparation for Outsourced Finished Banknotes (OFB).',
+		outcome: 'Shipment details are entered once, and the sampling plan, linked reports, and print range update from them.',
+		note: 'Physical sample selection, serial encoding, inspection, count results, signatories, and approvals remain manual. The workbook reduces repeated documentation work and does not replace QC judgment.',
+		features: [
+			{ title: 'Centralized shipment details', description: 'Shipment information is entered once in a Details sheet. The related worksheets read from it, and an invalid box range is flagged before work continues.' },
+			{ title: 'Automatic sampling plan', description: 'Required sample sizes and allocations are calculated from the shipment inputs: for a 180-box shipment, 50 sample boxes, 200 sample bundles, and 1,250 sample notes.' },
+			{ title: 'Duplicate and invalid entry checks', description: 'Selected box numbers are checked as they are encoded. Duplicate or invalid entries are highlighted in red for correction before serial numbers and bundle results are entered.' },
+			{ title: 'Connected reports', description: 'Sample Notes, the Sampling List, and Table 2 share linked information, so box numbers, prefixes, and serials are encoded once and retrieved by each report.' },
+			{ title: 'Simplified printing', description: 'Table 2 assigns bundles, records counts, and calculates its own print range and page count, with footers entered once for all pages.' },
+		],
+		screenshots: [
+			{ src: '/images/kaizen-details.webp', width: 1468, height: 552, title: 'Shipment details', alt: 'Details worksheet with shipment inputs highlighted in green and automatically allocated sample box numbers in orange.', caption: 'Manual inputs and automatic allocations are colour-coded in a single sheet.' },
+			{ src: '/images/kaizen-sampling-plan.webp', width: 1066, height: 990, title: 'Sampling plan', alt: 'Sampling Plan worksheet listing required sample boxes, bundles, and notes for a 180-box shipment.', caption: 'Sample sizes for boxes, bundles, and notes are generated from the Details sheet.' },
 		],
 	},
 	{
