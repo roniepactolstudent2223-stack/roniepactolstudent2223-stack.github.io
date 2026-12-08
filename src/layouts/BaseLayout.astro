@@ -9,6 +9,8 @@ import { ClientRouter } from 'astro:transitions';
 interface Props { title?: string; description?: string; }
 const { title = 'Ronie Pactol — Full-Stack Developer', description = 'Ronie Pactol’s portfolio of Laravel and Vue.js systems, practical tools, and community work.' } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const imageUrl = new URL('/og-image.png', Astro.site ?? Astro.url).href;
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Ronie Pactol', jobTitle: 'Full-Stack Developer', url: 'https://roniepactol.me', sameAs: ['https://github.com/NiessenWaffer', 'https://www.linkedin.com/in/ronie-pactol-6888092a6'] };
 const pageAnimation = {
 	old: { name: 'page-leave', duration: '100ms', easing: 'ease-out', fillMode: 'both' },
 	new: { name: 'page-enter', duration: '200ms', easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fillMode: 'both' },
@@ -28,7 +30,12 @@ const pageTransition = { forwards: pageAnimation, backwards: pageAnimation };
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl.href} />
-		<meta name="twitter:card" content="summary" />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={imageUrl} />
+		<script type="application/ld+json" set:html={JSON.stringify(person)} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="preload" href="/fonts/plex-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin />

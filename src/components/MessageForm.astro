@@ -13,7 +13,7 @@
 		<button class="add-attachment" type="button" hidden>+ Add another file</button>
 	</details>
 	<button class="send-message" type="submit">Send message <span aria-hidden="true">↗</span></button>
-	<p class="delivery-note">Opens FormSubmit in a new tab to finish verification. This page stays open.</p>
+	<p class="delivery-note" role="status" aria-live="polite">Messages without attachments send here. With attachments, FormSubmit opens in a new tab to finish.</p>
 </form>
 
 <script>
@@ -34,9 +34,28 @@
 		if (event.target instanceof HTMLInputElement && event.target.type === 'file' && attachments) attachments.open = true;
 	}, true);
 	form?.addEventListener('change', () => { validateAttachments(); });
-	form?.addEventListener('submit', (event) => {
+	const note = form?.querySelector<HTMLElement>('.delivery-note');
+	const send = form?.querySelector<HTMLButtonElement>('.send-message');
+	form?.addEventListener('submit', async (event) => {
 		validateAttachments();
-		if (!form.reportValidity()) event.preventDefault();
+		if (!form.reportValidity()) return event.preventDefault();
+		const hasFiles = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="file"]')).some((input) => input.files?.length);
+		if (hasFiles || !note || !send) return;
+		event.preventDefault();
+		send.disabled = true;
+		note.textContent = 'Sending…';
+		try {
+			const response = await fetch('https://formsubmit.co/ajax/roniepactol@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+			const result = await response.json();
+			if (!response.ok || result.success === 'false') throw new Error();
+			form.reset();
+			validateAttachments();
+			note.textContent = 'Message sent. Thank you, I will reply by email.';
+		} catch {
+			note.textContent = 'Could not send. Please try again or use the email link.';
+		} finally {
+			send.disabled = false;
+		}
 	});
 	if (add && list) {
 		add.hidden = false;
@@ -80,6 +99,8 @@
 	.add-attachment[hidden] { display: none; }
 	.send-message { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: var(--control-height); padding: 0.45rem 0.7rem; border: 0; border-radius: 0.25rem; background: var(--color-olive); color: var(--color-paper); font-family: var(--font-ui); font-size: 0.9rem; font-weight: 500; line-height: 1.45; cursor: pointer; }
 	.send-message:hover { background: #4f5944; }
+	.send-message:active { background: var(--color-olive); }
+	.send-message:disabled { opacity: 0.6; cursor: progress; }
 	@media (min-width: 480px) { .send-message { justify-self: start; } }
 	@media (max-width: 479px) { .sender-fields { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } }
 </style>
