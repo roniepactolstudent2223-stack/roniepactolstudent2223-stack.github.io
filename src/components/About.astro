@@ -1,5 +1,5 @@
 ---
-import { education } from '../content/site';
+import { education, toolkit } from '../content/site';
 ---
 
 <section class="about-section" id="about" aria-labelledby="about-title">
@@ -18,13 +18,7 @@ import { education } from '../content/site';
 	</div>
 	<div class="skills-list">
 			<h3>Technical toolkit</h3>
-			<div class="skill-group"><h4>Backend</h4><ul><li>Laravel 7</li><li>PHP</li><li>Eloquent ORM</li><li>REST APIs</li></ul></div>
-			<div class="skill-group"><h4>Frontend</h4><ul><li>Vue.js 2</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
-			<div class="skill-group"><h4>Database</h4><ul><li>MySQL</li></ul></div>
-			<div class="skill-group"><h4>Languages</h4><ul><li>Python (basic)</li><li>Go (basic)</li></ul></div>
-			<div class="skill-group"><h4>Tools</h4><ul><li>Git</li><li>GitHub</li><li>System design</li><li>Obsidian (documentation &amp; planning)</li></ul></div>
-			<div class="skill-group"><h4>Soft skills</h4><ul><li>Strategic problem solving</li><li>Independent &amp; self-driven</li></ul></div>
-			<div class="skill-group"><h4>AI tooling</h4><ul><li>AI harness engineering using CLI</li><li>Prompt engineering</li></ul></div>
+			{toolkit.map(({ label, items }) => <div class="skill-group"><h4>{label}</h4><ul>{items.map(item => <li>{item}</li>)}</ul></div>)}
 	</div>
 </section>
 

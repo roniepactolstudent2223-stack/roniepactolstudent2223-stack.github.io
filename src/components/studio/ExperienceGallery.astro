@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import wilconOffice from '../../../public/images/wilconDepotOffice.png';
+import { education, toolkit } from '../../content/site';
+---
+
+<header class="studio-heading">
+	<h2 id="studio-title-experience">Experience<span>.</span></h2>
+	<p>Systems development, church ministry, and earlier service work.</p>
+</header>
+
+<div class="studio-experience">
+	<article class="studio-role">
+		<a class="studio-role-photo studio-role-church" href="/images/word-of-hope-1200.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the Word of Hope photo">
+			<img src="/images/word-of-hope-1200.webp" srcset="/images/word-of-hope-600.webp 600w, /images/word-of-hope-1200.webp 1200w" sizes="(max-width: 800px) 92vw, 37vw" width="1200" height="675" alt="Word of Hope Caloocan church building beside EDSA" loading="eager" />
+			<span aria-hidden="true">↗</span>
+		</a>
+		<div class="studio-role-copy">
+			<p class="studio-kicker studio-mono">Word of Hope Caloocan Church</p>
+			<h3>Developer ministry</h3>
+			<p>I build and maintain software for ministry teams, including QR check-in and pastoral follow-up tools.</p>
+			<a class="studio-text-link" href="/experience/#word-of-hope">Responsibilities &amp; photos <span aria-hidden="true">↗</span></a>
+		</div>
+	</article>
+	<article class="studio-role">
+		<a class="studio-role-photo" href="/images/wilconDepotOffice.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Wilcon Depot office photo">
+			<Image src={wilconOffice} widths={[480, 720, 1000]} sizes="(max-width: 800px) 92vw, 30vw" format="webp" alt="Exterior of the Wilcon Depot office" loading="eager" />
+			<span aria-hidden="true">↗</span>
+		</a>
+		<div class="studio-role-copy">
+			<p class="studio-kicker studio-mono">Wilcon Depot, Inc. · May–Oct 2026</p>
+			<h3>Junior system developer</h3>
+			<p>I contributed to month-end closing and Treasury reporting for the company’s internal systems.</p>
+			<a class="studio-text-link" href="/experience/#wilcon-depot">Role details <span aria-hidden="true">↗</span></a>
+		</div>
+	</article>
+	<article class="studio-role">
+		<a class="studio-role-photo studio-role-service" href="/images/JollibbeeSelfie.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Ronie’s photo in his Jollibee uniform">
+			<img src="/images/JollibbeeSelfie.webp" width="562" height="749" alt="Ronie wearing his Jollibee service crew uniform" loading="eager" />
+			<img src="/images/Jollibee.webp" width="250" height="187" alt="" loading="eager" />
+			<span aria-hidden="true">↗</span>
+		</a>
+		<div class="studio-role-copy">
+			<p class="studio-kicker studio-mono">Jollibee · Jan–May 2024</p>
+			<h3>Part-time service crew</h3>
+			<p>I supported day-to-day restaurant service while completing my studies.</p>
+			<a class="studio-text-link" href="/experience/#jollibee">Role details <span aria-hidden="true">↗</span></a>
+		</div>
+	</article>
+</div>
+
+<aside class="studio-education" aria-labelledby="studio-education-title">
+	<div>
+		<p class="studio-kicker studio-mono">Education</p>
+		<h3 id="studio-education-title">{education.degree}</h3>
+		<p>{education.school} · {education.years}</p>
+	</div>
+	<details class="studio-toolkit">
+		<summary>Technical toolkit</summary>
+		<dl>
+			{toolkit.map(({ label, items }) => <div><dt class="studio-mono">{label}</dt><dd>{items.join(' · ')}</dd></div>)}
+		</dl>
+	</details>
+</aside>

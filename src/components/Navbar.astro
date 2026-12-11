@@ -1,4 +1,6 @@
 ---
+import { studioUrl } from './studio/chapters';
+
 const isExperiencePage = Astro.url.pathname.startsWith('/experience');
 const isCommunityPage = Astro.url.pathname.startsWith('/community');
 const isProjectsPage = Astro.url.pathname.startsWith('/projects');
@@ -16,6 +18,9 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 			<a class:list={['nav-link', { 'is-active': isCertificatesPage }]} href="/certificates/" aria-current={isCertificatesPage ? 'page' : undefined}>Certificates</a>
 			<span class="nav-indicator" aria-hidden="true" hidden></span>
 		</div>
+		<a class="studio-switch" href={studioUrl(Astro.url.pathname)} data-astro-reload>
+			<span class="studio-switch-icon" aria-hidden="true">◫</span> Studio mode
+		</a>
 		<div class="mobile-nav-actions">
 		<a class:list={['mobile-icon-button', { 'is-active': Astro.url.pathname === '/' }]} href="/#home" aria-label="Home" title="Home" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z" /><path d="M9 21v-7h6v7" /></svg></a>
 		<details class="mobile-menu">
@@ -38,10 +43,14 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 	.nav-indicator[hidden] { display: none; }
 	.nav-links[data-indicator-ready] .nav-link.is-active::after { display: none; }
 	.mobile-nav-actions { display: none; }
+	.studio-switch { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; flex: none; color: var(--color-accent); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+	.studio-switch:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+	.studio-switch-icon { font-size: 1.15em; }
 	@media (max-width: 900px) {
 		.nav-links { display: none; }
 		.mobile-menu { display: block; }
 		.mobile-nav-actions { display: flex; align-items: center; gap: clamp(0.125rem, 1vw, 0.4rem); }
+		.studio-switch { margin-inline-start: auto; }
 		.mobile-icon-button, .mobile-menu summary { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--color-ink); }
 		.mobile-icon-button svg, .mobile-menu summary svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
 		.mobile-menu summary { cursor: pointer; font-size: 0; list-style: none; }
@@ -57,10 +66,18 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 </style>
 
 <script>
+	import { studioUrl } from './studio/chapters';
+
 	const navigation = document.querySelector<HTMLElement>('.nav-links');
+	const studioSwitch = document.querySelector<HTMLAnchorElement>('.studio-switch');
 	const indicator = navigation?.querySelector<HTMLElement>('.nav-indicator');
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	let indicatorMotion: Animation | undefined;
+
+	const updateStudioLink = () => {
+		if (studioSwitch) studioSwitch.href = studioUrl(window.location.pathname, window.location.hash);
+	};
+	window.addEventListener('hashchange', updateStudioLink);
 
 	const updateIndicator = (animate = false) => {
 		const active = navigation?.querySelector<HTMLElement>('.nav-link.is-active');
@@ -88,6 +105,7 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 	};
 
 	document.addEventListener('astro:page-load', () => {
+		updateStudioLink();
 		const path = window.location.pathname;
 		document.querySelectorAll<HTMLAnchorElement>('.site-header .nav-link, .mobile-menu-panel a').forEach((link) => {
 			const href = link.getAttribute('href');

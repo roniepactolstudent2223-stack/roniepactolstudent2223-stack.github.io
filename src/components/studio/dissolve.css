@@ -1,0 +1,39 @@
+.studio-dissolve {
+	position: fixed;
+	z-index: 3;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.studio-dissolve-dust {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+}
+
+.studio-dissolve-dust i {
+	position: absolute;
+	top: var(--y);
+	left: var(--x);
+	width: var(--size);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: #efe7ff;
+	box-shadow: 0 0 0.55rem #c7a9ff;
+	opacity: var(--alpha);
+}
+
+.studio-dissolve-dust i:nth-child(5n + 1) {
+	border-radius: 0;
+	background: #faf5ff;
+	clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 60%, 50% 100%, 39% 60%, 0 50%, 38% 39%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.studio-dissolve { display: none; }
+}
+
+@media (max-width: 600px) {
+	.studio-dissolve-dust i:nth-child(even) { display: none; }
+}

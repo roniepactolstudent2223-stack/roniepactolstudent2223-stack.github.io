@@ -1,0 +1,77 @@
+---
+import type { WrittenProject } from '../../content/projects/written-projects';
+import TreasuryDemo from '../TreasuryDemo.astro';
+import OfbValidator from '../OfbValidator.astro';
+
+interface Props {
+	project: WrittenProject & { liveUrl?: string };
+	previousProject?: Pick<WrittenProject, 'slug' | 'title'>;
+	nextProject?: Pick<WrittenProject, 'slug' | 'title'>;
+}
+
+const { project, previousProject, nextProject } = Astro.props;
+const dialogId = `studio-detail-${project.slug}`;
+---
+
+<dialog class="studio-project-dialog" id={dialogId} aria-labelledby={`${dialogId}-title`}>
+	<div class="studio-dialog-shell">
+		<div class="studio-dialog-toolbar">
+			<p class="studio-mono">Project details</p>
+			<div class="studio-dialog-actions">
+				<div class="studio-dialog-browse" role="group" aria-label="Browse projects">
+					<button type="button" data-studio-dialog-to={previousProject && `studio-detail-${previousProject.slug}`} disabled={!previousProject} aria-label={previousProject ? `Previous project, ${previousProject.title}` : 'Previous project'}>←</button>
+					<button type="button" data-studio-dialog-to={nextProject && `studio-detail-${nextProject.slug}`} disabled={!nextProject} aria-label={nextProject ? `Next project, ${nextProject.title}` : 'Next project'}>→</button>
+				</div>
+				<form method="dialog">
+					<button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+				</form>
+			</div>
+		</div>
+		<div class="studio-dialog-scroll">
+			<header class="studio-dialog-heading">
+				<p class="studio-kicker studio-mono">{project.kind} · {project.organization}</p>
+				<h2 id={`${dialogId}-title`}>{project.title}</h2>
+				<p>{project.summary}</p>
+				{project.stack.length > 0 && <ul class="studio-project-stack" aria-label="Technologies">{project.stack.map(tool => <li>{tool}</li>)}</ul>}
+				{project.liveUrl && <a class="studio-text-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live system <span aria-hidden="true">↗</span></a>}
+			</header>
+
+			<div class="studio-dialog-outcome">
+				<h3>Outcome</h3>
+				<p>{project.outcome}</p>
+				{project.note && <p>{project.note}</p>}
+			</div>
+
+			{project.decision && <section class="studio-dialog-section">
+				<p class="studio-kicker studio-mono">Technical decision</p>
+				<h3>{project.decision.title}</h3>
+				<p>{project.decision.description}</p>
+			</section>}
+
+			<section class="studio-dialog-section">
+				<h3>{project.experienceUrl ? 'My contributions' : 'What I built'}</h3>
+				<dl class="studio-project-features">
+					{project.features.map(feature => <div><dt>{feature.title}</dt><dd>{feature.description}</dd></div>)}
+				</dl>
+			</section>
+
+			{project.slug === 'treasury-collection-deposit' && <TreasuryDemo />}
+			{project.slug === 'ofb-sampling-automation' && <OfbValidator />}
+
+			{project.screenshots?.length && <section class="studio-dialog-section">
+				<h3>Screenshots</h3>
+				<div class="studio-project-screens">
+					{project.screenshots.map(screen => (
+						<figure class="studio-project-shot">
+							<a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size ${screen.title} image (new tab)`}>
+								<img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" />
+							</a>
+							<figcaption>{screen.caption}</figcaption>
+						</figure>
+					))}
+				</div>
+			</section>}
+			{project.experienceUrl && <a class="studio-text-link" href="#experience" data-studio-dialog-chapter>My role at Wilcon Depot <span aria-hidden="true">→</span></a>}
+		</div>
+	</div>
+</dialog>

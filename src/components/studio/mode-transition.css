@@ -1,0 +1,43 @@
+@view-transition {
+	navigation: auto;
+	types: portfolio-mode;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:active-view-transition-type(portfolio-mode) {
+		--mode-direction: -1;
+		--mode-edge: inset(0 100% 0 0);
+	}
+
+	html[data-portfolio-view="studio"]:active-view-transition-type(portfolio-mode) {
+		--mode-direction: 1;
+		--mode-edge: inset(0 0 0 100%);
+	}
+
+	html:active-view-transition-type(portfolio-mode)::view-transition-group(root) {
+		animation-duration: 430ms;
+	}
+
+	html:active-view-transition-type(portfolio-mode)::view-transition-old(root) {
+		animation: none;
+		mix-blend-mode: normal;
+	}
+
+	html:active-view-transition-type(portfolio-mode)::view-transition-new(root) {
+		animation: mode-arrive 430ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
+		mix-blend-mode: normal;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html::view-transition-group(root),
+	html::view-transition-old(root),
+	html::view-transition-new(root) {
+		animation-duration: 0s;
+	}
+}
+
+@keyframes mode-arrive {
+	from { clip-path: var(--mode-edge); transform: translateX(calc(6% * var(--mode-direction))); }
+	to { clip-path: inset(0); transform: none; }
+}

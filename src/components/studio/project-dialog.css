@@ -1,0 +1,104 @@
+.studio-project-dialog {
+	--color-border: #6b5d80;
+	--color-tint: #30263f;
+	--color-olive: #b9d6ba;
+	--font-label: var(--studio-mono);
+	--text-label: 0.75rem;
+	--text-section: 1.35rem;
+	--line-body: 1.6;
+	position: fixed;
+	inset: 0;
+	width: min(67rem, calc(100% - 2rem));
+	max-width: none;
+	max-height: min(51rem, calc(100dvh - 2rem));
+	margin: auto;
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid #d6c1f34f;
+	border-radius: 1.3rem;
+	background: var(--color-paper);
+	color: var(--color-ink);
+	box-shadow: 0 1.1rem 0 -0.6rem #50405d, 0 2.5rem 6rem #070411b3;
+}
+
+.studio-project-dialog::backdrop { background: #0a0713c4; }
+.studio-dialog-shell { display: flex; flex-direction: column; max-height: inherit; }
+.studio-dialog-toolbar {
+	display: flex;
+	flex: none;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.45rem clamp(0.75rem, 2vw, 1.6rem);
+	border-bottom: 1px solid #a58ec354;
+	background: #251d33;
+	color: var(--color-accent);
+}
+.studio-dialog-toolbar button {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	min-height: 44px;
+	padding: 0.3rem 0.8rem;
+	border: 1px solid #c7a9f04a;
+	border-radius: 0.65rem;
+	background: #342744;
+	color: var(--color-ink);
+	cursor: pointer;
+}
+.studio-dialog-toolbar button:hover { background: var(--color-accent); color: var(--color-paper); }
+.studio-dialog-toolbar button span { font-size: 1.2rem; line-height: 1; }
+.studio-dialog-actions, .studio-dialog-browse { display: flex; align-items: center; gap: 0.28rem; }
+.studio-dialog-browse { gap: 0; }
+.studio-dialog-browse button { width: 44px; justify-content: center; padding-inline: 0; border-color: transparent; background: transparent; }
+.studio-dialog-browse button:disabled { opacity: 0.37; cursor: default; }
+.studio-dialog-browse button:disabled:hover { background: transparent; color: var(--color-ink); }
+.studio-dialog-scroll {
+	min-height: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	scrollbar-color: #786291 var(--color-paper);
+	scroll-padding-block: 1.25rem;
+	padding: clamp(0.8rem, 3vw, 2.4rem);
+	background:
+		repeating-linear-gradient(110deg, #c4a9e611 0 1px, transparent 1px 3rem),
+		radial-gradient(ellipse at 98% 0, #402b51, transparent 65%),
+		var(--color-paper);
+}
+.studio-dialog-heading {
+	display: grid;
+	gap: 0.8rem;
+	justify-items: start;
+	padding-bottom: clamp(1rem, 3vw, 2.1rem);
+}
+.studio-dialog-heading h2 {
+	font: 750 clamp(1.85rem, 5vw, 4.3rem)/1 var(--studio-display);
+	letter-spacing: -0.047em;
+	overflow-wrap: anywhere;
+}
+.studio-dialog-heading > p:not(.studio-kicker) { max-width: 61ch; color: var(--color-muted); font-size: clamp(1rem, 1.6vw, 1.22rem); }
+.studio-dialog-outcome { padding: clamp(0.9rem, 2vw, 1.3rem); border-inline-start: 3px solid var(--color-accent); border-radius: 0.4rem 0.8rem 0.8rem 0.4rem; background: #dac5ff13; }
+.studio-dialog-outcome p + p { margin-top: 0.6rem; }
+.studio-dialog-section { display: grid; gap: 0.7rem; margin-block: clamp(1.2rem, 3vw, 2rem); }
+.studio-dialog-section > h3, .studio-dialog-outcome > h3 { font-size: 1.25rem; font-weight: 650; line-height: 1.2; }
+.studio-dialog-outcome > h3 { margin-bottom: 0.45rem; color: var(--color-accent); }
+.studio-dialog-section > p:not(.studio-kicker), .studio-dialog-outcome > p { color: var(--color-muted); }
+.studio-project-dialog .studio-project-shot figcaption { font-size: 0.87rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.studio-project-dialog[open] { animation: studio-dialog-arrive 340ms var(--studio-ease) both; }
+	.studio-project-dialog[open]::backdrop { animation: studio-dialog-shade 270ms ease-out both; }
+}
+
+@keyframes studio-dialog-arrive {
+	from { opacity: 0.84; transform: perspective(1100px) translateY(0.6rem) rotateX(6deg) scale(0.975); }
+	to { opacity: 1; transform: none; }
+}
+@keyframes studio-dialog-shade { from { opacity: 0; } }
+
+@media (max-width: 550px) {
+	.studio-project-dialog {
+		width: calc(100% - 0.9rem);
+		max-height: calc(100dvh - 0.9rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+	}
+}
