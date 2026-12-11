@@ -2,6 +2,7 @@
 import type { WrittenProject } from '../../content/projects/written-projects';
 import TreasuryDemo from '../TreasuryDemo.astro';
 import OfbValidator from '../OfbValidator.astro';
+import StudioDialog from './StudioDialog.astro';
 
 interface Props {
 	project: WrittenProject & { liveUrl?: string };
@@ -13,21 +14,13 @@ const { project, previousProject, nextProject } = Astro.props;
 const dialogId = `studio-detail-${project.slug}`;
 ---
 
-<dialog class="studio-project-dialog" id={dialogId} aria-labelledby={`${dialogId}-title`}>
-	<div class="studio-dialog-shell">
-		<div class="studio-dialog-toolbar">
-			<p class="studio-mono">Project details</p>
-			<div class="studio-dialog-actions">
-				<div class="studio-dialog-browse" role="group" aria-label="Browse projects">
-					<button type="button" data-studio-dialog-to={previousProject && `studio-detail-${previousProject.slug}`} disabled={!previousProject} aria-label={previousProject ? `Previous project, ${previousProject.title}` : 'Previous project'}>←</button>
-					<button type="button" data-studio-dialog-to={nextProject && `studio-detail-${nextProject.slug}`} disabled={!nextProject} aria-label={nextProject ? `Next project, ${nextProject.title}` : 'Next project'}>→</button>
-				</div>
-				<form method="dialog">
-					<button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
-				</form>
-			</div>
-		</div>
-		<div class="studio-dialog-scroll">
+<StudioDialog
+	id={dialogId}
+	label="Project details"
+	kind="project"
+	previousEntry={previousProject && { id: `studio-detail-${previousProject.slug}`, title: previousProject.title }}
+	nextEntry={nextProject && { id: `studio-detail-${nextProject.slug}`, title: nextProject.title }}
+>
 			<header class="studio-dialog-heading">
 				<p class="studio-kicker studio-mono">{project.kind} · {project.organization}</p>
 				<h2 id={`${dialogId}-title`}>{project.title}</h2>
@@ -72,6 +65,4 @@ const dialogId = `studio-detail-${project.slug}`;
 				</div>
 			</section>}
 			{project.experienceUrl && <a class="studio-text-link" href="#experience" data-studio-dialog-chapter>My role at Wilcon Depot <span aria-hidden="true">→</span></a>}
-		</div>
-	</div>
-</dialog>
+</StudioDialog>

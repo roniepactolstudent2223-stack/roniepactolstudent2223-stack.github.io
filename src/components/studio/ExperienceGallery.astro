@@ -1,7 +1,57 @@
 ---
 import { Image } from 'astro:assets';
-import wilconOffice from '../../../public/images/wilconDepotOffice.png';
+import church from '../../../public/images/word-of-hope-1200.webp';
+import office from '../../../public/images/wilconDepotOffice.png';
+import uniform from '../../../public/images/JollibbeeSelfie.webp';
+import restaurant from '../../../public/images/Jollibee.webp';
 import { education, toolkit } from '../../content/site';
+import StudioDialog from './StudioDialog.astro';
+
+const roles = [
+	{
+		id: 'word-of-hope',
+		title: 'Developer ministry',
+		organization: 'Word of Hope Caloocan Church',
+		summary: 'I build and maintain software for ministry teams, including QR check-in and pastoral follow-up tools.',
+		photos: [{ src: church, url: '/images/word-of-hope-1200.webp', alt: 'Word of Hope Caloocan church building beside EDSA', caption: 'Word of Hope Caloocan Church' }],
+		work: [
+			{ title: 'Church software', detail: 'Maintain existing software and build systems requested by ministry teams.' },
+			{ title: 'Ministry collaboration', detail: 'Work with ministry teams and other professionals to plan and support their systems.' },
+			{ title: 'Events and service', detail: 'Help organize gatherings, volunteer as a photographer, and serve as a church worker.' },
+		],
+	},
+	{
+		id: 'wilcon-depot',
+		title: 'Junior system developer',
+		organization: 'Wilcon Depot, Inc.',
+		date: 'May–Oct 2026',
+		summary: 'I contributed to month-end closing and Treasury reporting for the company’s internal systems.',
+		photos: [{ src: office, url: '/images/wilconDepotOffice.png', alt: 'Exterior of the Wilcon Depot office', caption: 'Wilcon Depot office' }],
+		work: [
+			{ title: 'Web application development', detail: 'Built and maintained internal applications using Laravel 7, Vue.js 2, and MySQL.' },
+			{ title: 'Automation and integration', detail: 'Connected internal applications to the company ERP and set up background tasks to keep department data in sync.' },
+			{ title: 'Data validation', detail: 'Wrote database queries and validation rules for operational and accounting records.' },
+			{ title: 'Team collaboration', detail: 'Worked with analysts, developers, and QA testers to refine requirements, fix bugs, and support user testing.' },
+		],
+	},
+	{
+		id: 'jollibee',
+		title: 'Part-time service crew',
+		organization: 'Jollibee',
+		date: 'Jan–May 2024',
+		summary: 'I supported day-to-day restaurant service while completing my studies.',
+		photos: [
+			{ src: uniform, url: '/images/JollibbeeSelfie.webp', alt: 'Ronie wearing his Jollibee service crew uniform', caption: 'In uniform' },
+			{ src: restaurant, url: '/images/Jollibee.webp', alt: 'Exterior of a Jollibee restaurant', caption: 'Jollibee restaurant' },
+		],
+		work: [
+			{ title: 'Customer service', detail: 'Supported customer-facing restaurant service as part of the store crew.' },
+			{ title: 'Teamwork', detail: 'Worked alongside fellow crew members to support day-to-day restaurant service.' },
+			{ title: 'Working while studying', detail: 'Balanced part-time work with my studies from January to May 2024.' },
+		],
+	},
+];
+const entries = roles.map(role => ({ id: 'studio-role-' + role.id, title: role.title }));
 ---
 
 <header class="studio-heading">
@@ -10,43 +60,20 @@ import { education, toolkit } from '../../content/site';
 </header>
 
 <div class="studio-experience">
-	<article class="studio-role">
-		<a class="studio-role-photo studio-role-church" href="/images/word-of-hope-1200.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the Word of Hope photo">
-			<img src="/images/word-of-hope-1200.webp" srcset="/images/word-of-hope-600.webp 600w, /images/word-of-hope-1200.webp 1200w" sizes="(max-width: 800px) 92vw, 37vw" width="1200" height="675" alt="Word of Hope Caloocan church building beside EDSA" loading="eager" />
-			<span aria-hidden="true">↗</span>
-		</a>
-		<div class="studio-role-copy">
-			<p class="studio-kicker studio-mono">Word of Hope Caloocan Church</p>
-			<h3>Developer ministry</h3>
-			<p>I build and maintain software for ministry teams, including QR check-in and pastoral follow-up tools.</p>
-			<a class="studio-text-link" href="/experience/#word-of-hope">Responsibilities &amp; photos <span aria-hidden="true">↗</span></a>
-		</div>
-	</article>
-	<article class="studio-role">
-		<a class="studio-role-photo" href="/images/wilconDepotOffice.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Wilcon Depot office photo">
-			<Image src={wilconOffice} widths={[480, 720, 1000]} sizes="(max-width: 800px) 92vw, 30vw" format="webp" alt="Exterior of the Wilcon Depot office" loading="eager" />
-			<span aria-hidden="true">↗</span>
-		</a>
-		<div class="studio-role-copy">
-			<p class="studio-kicker studio-mono">Wilcon Depot, Inc. · May–Oct 2026</p>
-			<h3>Junior system developer</h3>
-			<p>I contributed to month-end closing and Treasury reporting for the company’s internal systems.</p>
-			<a class="studio-text-link" href="/experience/#wilcon-depot">Role details <span aria-hidden="true">↗</span></a>
-		</div>
-	</article>
-	<article class="studio-role">
-		<a class="studio-role-photo studio-role-service" href="/images/JollibbeeSelfie.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Ronie’s photo in his Jollibee uniform">
-			<img src="/images/JollibbeeSelfie.webp" width="562" height="749" alt="Ronie wearing his Jollibee service crew uniform" loading="eager" />
-			<img src="/images/Jollibee.webp" width="250" height="187" alt="" loading="eager" />
-			<span aria-hidden="true">↗</span>
-		</a>
-		<div class="studio-role-copy">
-			<p class="studio-kicker studio-mono">Jollibee · Jan–May 2024</p>
-			<h3>Part-time service crew</h3>
-			<p>I supported day-to-day restaurant service while completing my studies.</p>
-			<a class="studio-text-link" href="/experience/#jollibee">Role details <span aria-hidden="true">↗</span></a>
-		</div>
-	</article>
+	{roles.map((role, index) => (
+		<article class="studio-role studio-detail-card">
+			<a class:list={['studio-role-photo', { 'studio-role-church': role.id === 'word-of-hope', 'studio-role-service': role.photos.length > 1 }]} href={'/experience/#' + role.id} data-studio-detail={entries[index].id} aria-label={'View ' + role.title + ' with photos'}>
+				{role.photos.map(photo => <Image src={photo.src} widths={[360, 600, 850]} sizes="(max-width: 800px) 90vw, 33vw" format="webp" alt={photo.alt} loading="eager" />)}
+				<span aria-hidden="true">↗</span>
+			</a>
+			<div class="studio-role-copy">
+				<p class="studio-kicker studio-mono">{role.organization}{role.date && ' · ' + role.date}</p>
+				<h3>{role.title}</h3>
+				<p>{role.summary}</p>
+				<a class="studio-detail-action" href={'/experience/#' + role.id} data-studio-detail={entries[index].id}>Role details <span aria-hidden="true">→</span></a>
+			</div>
+		</article>
+	))}
 </div>
 
 <aside class="studio-education" aria-labelledby="studio-education-title">
@@ -55,10 +82,38 @@ import { education, toolkit } from '../../content/site';
 		<h3 id="studio-education-title">{education.degree}</h3>
 		<p>{education.school} · {education.years}</p>
 	</div>
-	<details class="studio-toolkit">
-		<summary>Technical toolkit</summary>
+	<div class="studio-toolkit">
+		<h3>Technical toolkit</h3>
 		<dl>
 			{toolkit.map(({ label, items }) => <div><dt class="studio-mono">{label}</dt><dd>{items.join(' · ')}</dd></div>)}
 		</dl>
-	</details>
+	</div>
 </aside>
+
+{roles.map((role, index) => (
+	<StudioDialog id={entries[index].id} label="Experience" kind="experience" previousEntry={entries[index - 1]} nextEntry={entries[index + 1]}>
+		<header class="studio-dialog-heading">
+			<p class="studio-kicker studio-mono">{role.organization}{role.date && ' · ' + role.date}</p>
+			<h2 id={entries[index].id + '-title'}>{role.title}</h2>
+			<p>{role.summary}</p>
+		</header>
+		<div class="studio-role-detail">
+			<div class:list={['studio-role-photos', { 'studio-role-photos-pair': role.photos.length > 1 }]}>
+				{role.photos.map(photo => (
+					<figure class="studio-dialog-photo">
+						<a href={photo.url} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size photo: ' + photo.caption}>
+							<Image src={photo.src} widths={[480, 800, 1200]} sizes="(max-width: 760px) 88vw, 48vw" format="webp" alt={photo.alt} loading="lazy" />
+						</a>
+						<figcaption>{photo.caption} <span aria-hidden="true">↗</span></figcaption>
+					</figure>
+				))}
+			</div>
+			<section class="studio-dialog-section">
+				<h3>What I did</h3>
+				<dl class="studio-dialog-facts">
+					{role.work.map(item => <div><dt>{item.title}</dt><dd>{item.detail}</dd></div>)}
+				</dl>
+			</section>
+		</div>
+	</StudioDialog>
+))}

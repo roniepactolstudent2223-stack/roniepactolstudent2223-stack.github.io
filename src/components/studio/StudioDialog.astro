@@ -1,0 +1,36 @@
+---
+interface Entry {
+	id: string;
+	title: string;
+}
+
+interface Props {
+	id: string;
+	label: string;
+	kind: 'project' | 'experience' | 'community';
+	previousEntry?: Entry;
+	nextEntry?: Entry;
+}
+
+const { id, label, kind, previousEntry, nextEntry } = Astro.props;
+---
+
+<dialog class="studio-dialog" id={id} data-dialog-kind={kind} aria-labelledby={`${id}-title`}>
+	<div class="studio-dialog-shell">
+		<div class="studio-dialog-toolbar">
+			<p class="studio-mono">{label}</p>
+			<div class="studio-dialog-actions">
+				<div class="studio-dialog-browse" role="group" aria-label="Browse entries">
+					<button type="button" data-studio-dialog-to={previousEntry?.id} disabled={!previousEntry} aria-label={previousEntry ? `Previous: ${previousEntry.title}` : 'Previous entry'}>←</button>
+					<button type="button" data-studio-dialog-to={nextEntry?.id} disabled={!nextEntry} aria-label={nextEntry ? `Next: ${nextEntry.title}` : 'Next entry'}>→</button>
+				</div>
+				<form method="dialog">
+					<button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+				</form>
+			</div>
+		</div>
+		<div class="studio-dialog-scroll">
+			<slot />
+		</div>
+	</div>
+</dialog>

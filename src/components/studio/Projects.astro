@@ -7,7 +7,6 @@ import { churchAttendance } from '../../content/projects/church-attendance';
 import { writtenProjects } from '../../content/projects/written-projects';
 import ProjectDialog from './ProjectDialog.astro';
 import './projects.css';
-import './project-dialog.css';
 
 const attendanceUrl = '/projects/church-attendance/';
 const attendanceImages = [members, schedules];
@@ -34,7 +33,7 @@ const workflows: Record<string, string[]> = {
 			<h3 id="studio-attendance-title">{churchAttendance.title}</h3>
 		</div>
 		<figure class="studio-project-shot studio-project-cover">
-			<a href={`${attendanceUrl}#project-screens`} data-studio-project="studio-detail-church-attendance" aria-label="View attendance system screenshots and case study">
+			<a href={`${attendanceUrl}#project-screens`} data-studio-detail="studio-detail-church-attendance" aria-label="View attendance system screenshots and case study">
 				<Image src={dashboard} widths={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 91vw, 52vw" format="webp" alt={churchAttendance.screenshots[0].alt} loading="eager" decoding="sync" />
 			</a>
 			<figcaption class="studio-mono">{churchAttendance.screenshots[0].title}</figcaption>
@@ -45,7 +44,7 @@ const workflows: Record<string, string[]> = {
 				{churchAttendance.stack.map(technology => <li>{technology}</li>)}
 			</ul>
 			<div class="studio-actions">
-				<a class="studio-button" href={attendanceUrl} data-studio-project="studio-detail-church-attendance">Read case study <span aria-hidden="true">→</span></a>
+				<a class="studio-button" href={attendanceUrl} data-studio-detail="studio-detail-church-attendance">Read case study <span aria-hidden="true">→</span></a>
 				<a class="studio-text-link" href={churchAttendance.liveUrl} target="_blank" rel="noopener noreferrer">Live system <span aria-hidden="true">↗</span></a>
 			</div>
 		</div>
@@ -106,7 +105,7 @@ const workflows: Record<string, string[]> = {
 					))}
 				</dl>
 				<p class="studio-project-outcome"><strong>Outcome</strong> {project.outcome}</p>
-				<a class="studio-button" href={`/projects/${project.slug}/`} data-studio-project={`studio-detail-${project.slug}`}>View full project <span aria-hidden="true">→</span></a>
+				<a class="studio-button" href={`/projects/${project.slug}/`} data-studio-detail={`studio-detail-${project.slug}`}>View full project <span aria-hidden="true">→</span></a>
 			</div>
 		</article>
 	))}
@@ -115,4 +114,3 @@ const workflows: Record<string, string[]> = {
 {projectDetails.map((project, index) => (
 	<ProjectDialog project={project} previousProject={projectDetails[index - 1]} nextProject={projectDetails[index + 1]} />
 ))}
-<script src="./project-dialog.ts"></script>

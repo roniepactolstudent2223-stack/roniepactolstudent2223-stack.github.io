@@ -9,8 +9,7 @@ const status = controls.querySelector<HTMLElement>('[data-studio-status]')!;
 const announcement = controls.querySelector<HTMLElement>('[data-studio-announcement]')!;
 const exit = document.querySelector<HTMLAnchorElement>('[data-studio-exit]')!;
 const chapterLinks = document.querySelectorAll<HTMLAnchorElement>('[data-studio-chapter]');
-const menu = document.querySelector<HTMLDetailsElement>('[data-studio-menu]')!;
-const menuLabel = menu.querySelector<HTMLElement>('[data-studio-menu-label]')!;
+const chapterNav = document.querySelector<HTMLElement>('.studio-nav')!;
 const dust = document.querySelector<HTMLElement>('.studio-dissolve-dust')!;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const supportsScrollEnd = 'onscrollend' in track;
@@ -52,12 +51,22 @@ function updateScene(position: number) {
 	const chapter = chapters[position];
 	document.body.dataset.scene = chapter.id;
 	exit.href = chapter.classicUrl;
-	menuLabel.textContent = chapter.label;
 	status.textContent = sceneLabel(position);
 	chapterLinks.forEach(link => {
 		if (link.hash === hashFor(position)) link.setAttribute('aria-current', 'location');
 		else link.removeAttribute('aria-current');
 	});
+	revealChapterLink();
+}
+
+function revealChapterLink() {
+	if (chapterNav.scrollWidth <= chapterNav.clientWidth) return;
+	const link = chapterLinks[current];
+	if (!link) return;
+	const rail = chapterNav.getBoundingClientRect();
+	const item = link.getBoundingClientRect();
+	if (item.left < rail.left) chapterNav.scrollLeft += item.left - rail.left;
+	if (item.right > rail.right) chapterNav.scrollLeft += item.right - rail.right;
 }
 
 function animateDuringTravel() {
@@ -173,7 +182,6 @@ next.addEventListener('click', () => step(1));
 
 document.addEventListener('click', (event) => {
 	if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-	if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
 	const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
 	if (link?.hash === '#studio-track') {
 		event.preventDefault();
@@ -183,16 +191,10 @@ document.addEventListener('click', (event) => {
 	const position = indexFromHash(link?.hash ?? '');
 	if (position === -1) return;
 	event.preventDefault();
-	menu.open = false;
 	chooseChapter(position, true);
 });
 
-menu.addEventListener('keydown', (event) => {
-	if (event.key !== 'Escape' || !menu.open) return;
-	menu.open = false;
-	menu.querySelector('summary')?.focus();
-});
-window.matchMedia('(max-width: 850px)').addEventListener('change', () => { menu.open = false; });
+new ResizeObserver(revealChapterLink).observe(chapterNav);
 
 track.addEventListener('keydown', (event) => {
 	if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -212,7 +214,7 @@ track.addEventListener('keydown', (event) => {
 
 track.addEventListener('wheel', (event) => {
 	if (event.ctrlKey || event.shiftKey || !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-	if (!event.cancelable || (event.target instanceof Element && event.target.closest('textarea, select, .studio-project-dialog'))) return;
+	if (!event.cancelable || (event.target instanceof Element && event.target.closest('textarea, select, .studio-dialog'))) return;
 
 	const direction = Math.sign(event.deltaY);
 	if (wheelFrame) {

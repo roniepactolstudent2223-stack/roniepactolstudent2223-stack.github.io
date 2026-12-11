@@ -5,12 +5,14 @@ import StudioHeader from './StudioHeader.astro';
 import Projects from './Projects.astro';
 import MessageForm from '../MessageForm.astro';
 import { certificates, driveUrl } from '../../content/certificates';
-import { events } from '../../content/community';
+import CommunityGallery from './CommunityGallery.astro';
 import { githubUrl, linkedinUrl, resumeUrl } from '../../content/site';
 import '../../styles/fonts.css';
 import './mode-transition.css';
 import './studio.css';
 import './dissolve.css';
+import './dialogs.css';
+import './page-motion.css';
 import './depth.css';
 
 const title = 'Studio mode — Ronie Pactol';
@@ -70,25 +72,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 			</Chapter>
 
 			<Chapter id="community">
-				<header class="studio-heading">
-					<h2 id="studio-title-community">Community<span>.</span></h2>
-					<p>I volunteer as an event photographer for local WordPress and open-source communities.</p>
-				</header>
-				<div class="studio-community">
-						{events.map((event, index) => (
-						<article class="studio-event">
-							<a class="studio-event-photo" href={`/images/${event.image}-1600.webp`} target="_blank" rel="noopener noreferrer" aria-label={`Open the ${event.title} group photo in a new tab`}>
-								<img src={`/images/${event.image}-800.webp`} srcset={`/images/${event.image}-800.webp 800w, /images/${event.image}-1600.webp 1600w`} sizes={index === 0 ? '(max-width: 800px) 90vw, 48vw' : '(max-width: 800px) 90vw, 25vw'} width="800" height="450" alt={event.alt} loading="lazy" decoding="async" />
-								<span aria-hidden="true">↗</span>
-							</a>
-							<div class="studio-event-copy">
-								<time class="studio-kicker studio-mono" datetime={event.datetime}>{event.date}</time>
-								<h3>{event.title}</h3>
-								<p>{event.description}</p>
-							</div>
-						</article>
-					))}
-				</div>
+				<CommunityGallery />
 			</Chapter>
 
 			<Chapter id="certificates">
@@ -146,5 +130,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 		</footer>
 		<script src="./navigation.ts"></script>
 		<script src="./cursor.ts"></script>
+		<script src="./dialogs.ts"></script>
 	</body>
 </html>

@@ -6,6 +6,7 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 import SideRails from '../components/SideRails.astro';
+import ClassicBackdrop from '../components/ClassicBackdrop.astro';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props { title?: string; description?: string; }
@@ -44,7 +45,8 @@ const pageTransition = { forwards: pageAnimation, backwards: pageAnimation };
 		<title>{title}</title>
 		<ClientRouter fallback="swap" />
 	</head>
-	<body class="min-h-screen">
+	<body class="min-h-screen classic-page">
+		<ClassicBackdrop />
 		<a class="skip-link" href="#main-content">Skip to content</a>
 		<div class="navigation-progress" aria-hidden="true" transition:persist="navigation-progress"></div>
 		<Navbar />
@@ -91,3 +93,7 @@ const pageTransition = { forwards: pageAnimation, backwards: pageAnimation };
 		</script>
 	</body>
 </html>
+
+<style>
+	.classic-page { isolation: isolate; }
+</style>

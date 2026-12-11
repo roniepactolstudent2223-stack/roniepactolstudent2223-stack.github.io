@@ -1,0 +1,106 @@
+<div class="classic-backdrop" aria-hidden="true" transition:persist="classic-backdrop" transition:animate="none">
+	<div class="paper-study paper-study--upper">
+		<div class="paper-stack"><span></span><span></span><span></span></div>
+	</div>
+	<div class="paper-study paper-study--lower">
+		<div class="paper-stack"><span></span><span></span><span></span></div>
+	</div>
+</div>
+
+<style>
+	.classic-backdrop {
+		position: fixed;
+		z-index: -1;
+		inset: 0;
+		overflow: clip;
+		pointer-events: none;
+		background:
+			radial-gradient(ellipse at 102% 15%, #e9eade 0%, transparent 49%),
+			radial-gradient(ellipse at -12% 94%, #eee6d9 0%, transparent 46%);
+	}
+
+	.paper-study {
+		position: absolute;
+		width: clamp(20rem, 42vw, 47rem);
+		aspect-ratio: 1.24;
+		perspective: 1150px;
+	}
+
+	.paper-study--upper {
+		inset: clamp(1.5rem, 12vh, 7.5rem) max(-11rem, -9vw) auto auto;
+		--paper-tilt: rotateX(49deg) rotateY(-16deg) rotateZ(-25deg);
+		--paper-tint: #e9eade;
+		--paper-drift: -1.6rem;
+	}
+
+	.paper-study--lower {
+		inset: auto auto max(-13rem, -14vw) max(-13.5rem, -13vw);
+		width: clamp(19rem, 37vw, 41rem);
+		--paper-tilt: rotateX(37deg) rotateY(18deg) rotateZ(35deg);
+		--paper-tint: #f1e8d8;
+		--paper-drift: 1.25rem;
+	}
+
+	.paper-stack {
+		position: absolute;
+		inset: 0;
+		transform: var(--paper-tilt);
+		transform-style: preserve-3d;
+	}
+
+	.paper-stack span {
+		position: absolute;
+		inset: 0;
+		border: 1px solid #fffdf2c7;
+		border-radius: 21% 24% 26% 16% / 23% 21% 27% 19%;
+		background: linear-gradient(145deg, #fffdf9, var(--paper-tint));
+		box-shadow: inset 0 -2px #b2ab932f, 0 1.1rem 2.5rem #7e795728;
+		transform: translate3d(var(--paper-shift), calc(var(--paper-shift) * -0.45), var(--paper-depth));
+	}
+
+	.paper-stack span:first-child { --paper-shift: -2rem; --paper-depth: -42px; }
+	.paper-stack span:nth-child(2) { --paper-shift: -1rem; --paper-depth: -21px; }
+	.paper-stack span:last-child {
+		--paper-shift: 0rem;
+		--paper-depth: 0px;
+		background:
+			repeating-linear-gradient(90deg, #878c6912 0 1px, transparent 1px 1.35rem),
+			linear-gradient(145deg, #fffefa 15%, var(--paper-tint));
+	}
+
+	/* Feather the relief through the central reading area. */
+	.classic-backdrop::after {
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(ellipse 59% 110% at 47% 50%, #f8f7f4ef 0%, #f8f7f4cf 49%, transparent 100%);
+		content: "";
+	}
+
+	@media (max-width: 760px) {
+		.paper-study--upper { inset: 2.5rem -11rem auto auto; }
+		.paper-study--lower { inset: auto auto -9rem -13rem; }
+		.paper-study { opacity: 0.7; }
+		.classic-backdrop::after { background: linear-gradient(90deg, #f8f7f4f7 0%, #f8f7f4eb 45%, #f8f7f4a6 100%); }
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.paper-stack { animation: paper-settle 1050ms var(--motion-ease) both; }
+
+		@supports (animation-timeline: scroll(root block)) {
+			.paper-study {
+				animation: paper-drift auto linear both;
+				animation-timeline: scroll(root block);
+			}
+		}
+	}
+
+	@keyframes paper-settle {
+		from { transform: translateY(0.9rem) var(--paper-tilt) rotateZ(4deg); }
+		to { transform: var(--paper-tilt); }
+	}
+
+	@keyframes paper-drift {
+		from { translate: 0 0; }
+		to { translate: 0 var(--paper-drift); }
+	}
+</style>

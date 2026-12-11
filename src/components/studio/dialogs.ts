@@ -1,7 +1,7 @@
 let opener: HTMLAnchorElement | undefined;
 let activeDialog: HTMLDialogElement | undefined;
 
-function showProject(dialog: HTMLDialogElement) {
+function showDetails(dialog: HTMLDialogElement) {
 	const previous = activeDialog;
 	activeDialog = dialog;
 	previous?.close();
@@ -9,7 +9,7 @@ function showProject(dialog: HTMLDialogElement) {
 	dialog.querySelector<HTMLElement>('.studio-dialog-scroll')!.scrollTop = 0;
 }
 
-document.querySelectorAll<HTMLDialogElement>('.studio-project-dialog').forEach(dialog => {
+document.querySelectorAll<HTMLDialogElement>('.studio-dialog').forEach(dialog => {
 	if (typeof dialog.showModal !== 'function') return;
 	let backdropPressed = false;
 
@@ -22,7 +22,7 @@ document.querySelectorAll<HTMLDialogElement>('.studio-project-dialog').forEach(d
 		const button = element?.closest<HTMLButtonElement>('[data-studio-dialog-to]');
 		if (button?.dataset.studioDialogTo) {
 			const destination = document.getElementById(button.dataset.studioDialogTo);
-			if (destination instanceof HTMLDialogElement) showProject(destination);
+			if (destination instanceof HTMLDialogElement) showDetails(destination);
 			return;
 		}
 		if (element?.closest('[data-studio-dialog-chapter]')) {
@@ -42,13 +42,13 @@ document.querySelectorAll<HTMLDialogElement>('.studio-project-dialog').forEach(d
 		opener = undefined;
 	});
 
-	document.querySelectorAll<HTMLAnchorElement>(`[data-studio-project="${dialog.id}"]`).forEach(link => {
+	document.querySelectorAll<HTMLAnchorElement>(`[data-studio-detail="${dialog.id}"]`).forEach(link => {
 		link.setAttribute('aria-haspopup', 'dialog');
 		link.addEventListener('click', event => {
 			if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 			event.preventDefault();
 			opener = link;
-			showProject(dialog);
+			showDetails(dialog);
 		});
 	});
 });

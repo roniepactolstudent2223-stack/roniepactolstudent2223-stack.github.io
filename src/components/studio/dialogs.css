@@ -1,4 +1,4 @@
-.studio-project-dialog {
+.studio-dialog {
 	--color-border: #6b5d80;
 	--color-tint: #30263f;
 	--color-olive: #b9d6ba;
@@ -21,7 +21,7 @@
 	box-shadow: 0 1.1rem 0 -0.6rem #50405d, 0 2.5rem 6rem #070411b3;
 }
 
-.studio-project-dialog::backdrop { background: #0a0713c4; }
+.studio-dialog::backdrop { background: #0a071399; }
 .studio-dialog-shell { display: flex; flex-direction: column; max-height: inherit; }
 .studio-dialog-toolbar {
 	display: flex;
@@ -83,11 +83,47 @@
 .studio-dialog-section > h3, .studio-dialog-outcome > h3 { font-size: 1.25rem; font-weight: 650; line-height: 1.2; }
 .studio-dialog-outcome > h3 { margin-bottom: 0.45rem; color: var(--color-accent); }
 .studio-dialog-section > p:not(.studio-kicker), .studio-dialog-outcome > p { color: var(--color-muted); }
-.studio-project-dialog .studio-project-shot figcaption { font-size: 0.87rem; }
+.studio-dialog .studio-project-shot figcaption { font-size: 0.87rem; }
+
+.studio-dialog[data-dialog-kind="experience"] .studio-dialog-scroll {
+	background: repeating-radial-gradient(ellipse at 96% 0%, #c6a9f522 0 1px, transparent 1px 28px), var(--color-paper);
+}
+.studio-dialog[data-dialog-kind="community"] .studio-dialog-scroll {
+	background: radial-gradient(circle, #d4bbf130 1px, transparent 1.6px) 0 0 / 12px 12px, var(--color-paper);
+}
+.studio-role-detail {
+	display: grid;
+	grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+	align-items: start;
+	gap: clamp(0.9rem, 2.7vw, 2rem);
+}
+.studio-role-detail .studio-dialog-section { margin-block: 0; }
+.studio-role-photos { display: grid; gap: 0.65rem; }
+.studio-role-photos-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.studio-dialog-photo {
+	overflow: hidden;
+	min-width: 0;
+	border: 1px solid #d6c1f35e;
+	border-radius: 0.9rem;
+	background: #130e1e;
+	box-shadow: 0 0.65rem 0 -0.37rem #352640, 0 1rem 2rem #0a061851;
+}
+.studio-dialog-photo a { display: grid; place-items: center; }
+.studio-dialog-photo a:focus-visible { outline-offset: -4px; }
+.studio-dialog-photo img { width: 100%; max-height: min(53vh, 35rem); object-fit: contain; }
+.studio-role-photos-pair img { height: clamp(7.5rem, 23vw, 16rem); }
+.studio-dialog-photo figcaption { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.55rem 0.7rem; background: #291e3a; color: var(--color-muted); font-size: 0.88rem; }
+.studio-dialog-photo figcaption span { color: var(--color-accent); }
+.studio-dialog-facts { display: grid; gap: 0.6rem; margin: 0; }
+.studio-dialog-facts > div { padding: 0.73rem 0.85rem; border: 1px solid #dbc5f22b; border-radius: 0.65rem; background: #241c30; }
+.studio-dialog-facts dt { color: var(--color-accent); font-weight: 600; }
+.studio-dialog-facts dd { margin: 0.2rem 0 0; color: var(--color-muted); }
 
 @media (prefers-reduced-motion: no-preference) {
-	.studio-project-dialog[open] { animation: studio-dialog-arrive 340ms var(--studio-ease) both; }
-	.studio-project-dialog[open]::backdrop { animation: studio-dialog-shade 270ms ease-out both; }
+	.studio-dialog[open] { animation: studio-dialog-arrive 340ms var(--studio-ease) both; }
+	.studio-dialog[open]::backdrop { animation: studio-dialog-shade 270ms ease-out both; }
+	.studio-dialog[data-dialog-kind="experience"][open] { animation-name: studio-dialog-book; }
+	.studio-dialog[data-dialog-kind="community"][open] { animation-name: studio-dialog-photo-rise; }
 }
 
 @keyframes studio-dialog-arrive {
@@ -95,9 +131,21 @@
 	to { opacity: 1; transform: none; }
 }
 @keyframes studio-dialog-shade { from { opacity: 0; } }
+@keyframes studio-dialog-book {
+	from { transform: perspective(1200px) rotateY(-13deg) translateX(0.65rem) scale(0.97); }
+	to { transform: none; }
+}
+@keyframes studio-dialog-photo-rise {
+	from { transform: translateY(0.85rem) scale(0.965); }
+	to { transform: none; }
+}
+
+@media (max-width: 760px) {
+	.studio-role-detail { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (max-width: 550px) {
-	.studio-project-dialog {
+	.studio-dialog {
 		width: calc(100% - 0.9rem);
 		max-height: calc(100dvh - 0.9rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
 	}
