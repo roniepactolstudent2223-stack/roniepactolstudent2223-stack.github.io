@@ -32,6 +32,16 @@ export const writtenProjects: WrittenProject[] = [
 			{ title: 'Multi-branch filtering', description: 'Aligned payment dates and statuses, added branch columns, and updated filters to load all branches automatically when no specific branch is selected.' },
 			{ title: 'One-click report exports', description: 'Added PDF and Excel download options for both summary tables and detailed payment breakdowns.' },
 		],
+		screenshots: [
+			{
+				src: '/images/projects/wilcon/treasury-collection-workstation.webp',
+				width: 1200,
+				height: 1600,
+				title: 'Treasury report development',
+				alt: 'Laptop with a code editor open at a Wilcon Depot workstation.',
+				caption: 'At my Wilcon workstation, where I worked on transaction drill-downs, branch filters, and PDF and Excel exports for the Treasury report.',
+			},
+		],
 	},
 	{
 		slug: 'closing-process-automation',
@@ -50,6 +60,24 @@ export const writtenProjects: WrittenProject[] = [
 			{ title: 'Automated account sync', description: 'Set up scheduled background updates and a manual sync button to pull the latest account records from the main database while blocking inactive accounts.' },
 			{ title: 'Automated entry & error checking', description: 'Built file-upload and manual-entry forms that validate required fields, prevent duplicate entries across departments, calculate net balances, and automatically generate next-month reversal entries.' },
 			{ title: 'Approval workflow & live dashboard', description: 'Created a step-by-step manager approval workflow with activity logs, one-click posting to the main accounting system, real-time balance tracking, and a visual progress dashboard.' },
+		],
+		screenshots: [
+			{
+				src: '/images/projects/wilcon/closing-process-dashboard.webp',
+				width: 400,
+				height: 534,
+				title: 'Closing dashboard',
+				alt: 'Laptop showing the closing dashboard with a chart summarizing entry statuses.',
+				caption: 'The dashboard summarizes closing entries as they move through review, approval, and posting.',
+			},
+			{
+				src: '/images/projects/wilcon/closing-process-balance.webp',
+				width: 400,
+				height: 534,
+				title: 'Account balance review',
+				alt: 'Laptop showing a filter panel and account balance table in the closing system.',
+				caption: 'The balance view lets staff filter and review synchronized account balances during closing.',
+			},
 		],
 	},
 	{

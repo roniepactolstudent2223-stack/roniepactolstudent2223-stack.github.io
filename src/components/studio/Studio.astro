@@ -2,6 +2,7 @@
 import Chapter from './Chapter.astro';
 import ExperienceGallery from './ExperienceGallery.astro';
 import StudioHeader from './StudioHeader.astro';
+import StudioIntroStage from './StudioIntroStage.astro';
 import Projects from './Projects.astro';
 import ModeMotion from './ModeMotion.astro';
 import MessageForm from '../MessageForm.astro';
@@ -51,9 +52,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 		<main class="studio-track" id="studio-track" tabindex="0" aria-label="Portfolio chapters">
 			<Chapter id="intro">
 				<div class="studio-intro">
-					<div class="studio-intro-art" aria-hidden="true">
-						<img src="/images/studio-chrome-asterisk.webp" alt="" width="1536" height="1024" fetchpriority="high" />
-					</div>
 					<div class="studio-intro-copy">
 						<p class="studio-kicker studio-mono">Full-stack developer · Quezon City</p>
 						<h1 id="studio-title-intro"><span>Ronie</span><em>Pactol.</em></h1>
@@ -64,6 +62,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 						</div>
 						<p class="studio-stack studio-mono">Laravel <span>✳</span> Vue.js <span>✳</span> PHP <span>✳</span> MySQL</p>
 					</div>
+					<StudioIntroStage />
 				</div>
 			</Chapter>
 
@@ -87,15 +86,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 				<div class="studio-contact">
 					<div>
 						<header class="studio-heading">
-							<h2 id="studio-title-contact">Let’s<br />talk<span>.</span></h2>
+							<h2 id="studio-title-contact">Let’s <br />talk<span>.</span></h2>
 							<p>I’m open to freelance work and full-stack developer roles.</p>
 						</header>
 						<a class="studio-email" href="mailto:roniepactol@gmail.com">roniepactol@gmail.com <span aria-hidden="true">↗</span></a>
-						<div class="studio-actions">
+						<nav class="studio-contact-links" aria-label="Profiles and résumé">
 							<a class="studio-text-link" href={githubUrl} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
 							<a class="studio-text-link" href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
 							<a class="studio-text-link" href={resumeUrl} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
-						</div>
+						</nav>
 					</div>
 					<MessageForm />
 				</div>

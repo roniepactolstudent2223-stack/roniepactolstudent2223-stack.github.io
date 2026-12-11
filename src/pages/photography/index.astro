@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { photoSeries } from '../../content/photography';
+---
+
+<BaseLayout title="Photography — Ronie Pactol" description="Ronie Pactol’s personal photography, from city walks and portraits to small details and scenes after dark.">
+	<div class="page-shell photography-page">
+		<header class="photography-intro page-intro">
+			<h1>Photography<span>.</span></h1>
+			<p>A personal collection of city scenes, people, and small details I notice along the way.</p>
+		</header>
+
+		<nav class="series-index" aria-label="Photography series">
+			{photoSeries.map(series => <a href={`#${series.id}`}>{series.title} <span aria-hidden="true">↓</span></a>)}
+		</nav>
+
+		{photoSeries.map(series => (
+			<section class="photo-series" id={series.id} aria-labelledby={`${series.id}-title`}>
+				<h2 id={`${series.id}-title`}>{series.title}</h2>
+				<div class="photo-grid">
+					{Array.from({ length: Math.ceil(series.photos.length / 3) }, (_, rowIndex) => {
+						let start = rowIndex * 3;
+						let end = start + 3;
+						// Share the final four photos across two rows when one would sit alone.
+						if (series.photos.length % 3 === 1) {
+							if (series.photos.length - start === 4) end -= 1;
+							if (series.photos.length - start === 1 && start > 0) start -= 1;
+						}
+						const row = series.photos.slice(start, end);
+						const totalRatio = row.reduce((sum, photo) => sum + photo.width / photo.height, 0);
+
+						return <ul class="photo-row">
+							{row.map((photo, index) => {
+								const base = `/images/photography/${photo.image}`;
+								const full = `${base}.webp`;
+								const variants = photo.width > 1200 ? [480, 960] : photo.width > 600 ? [480] : [];
+								const ratio = photo.width / photo.height;
+								const lead = start === 0 && index === 0 && series.photos.length % 2 === 1;
+								const desktopWidth = Math.ceil(1180 * ratio / totalRatio);
+								const mobileLeadSize = lead ? '(max-width: 480px) 92vw, ' : '';
+
+								return <li class:list={{ 'photo-lead': lead }} style={`--photo-ratio: ${ratio}`}>
+									<a href={full} target="_blank" rel="noopener noreferrer" data-screenshot data-fit
+										data-title={photo.title} data-width={photo.width} data-height={photo.height} aria-label={'View ' + photo.title}>
+										<img
+											src={variants.length ? `${base}-480.webp` : full}
+											srcset={variants.length ? [...variants.map(width => `${base}-${width}.webp ${width}w`), `${full} ${photo.width}w`].join(', ') : undefined}
+											sizes={variants.length ? `${mobileLeadSize}(max-width: 640px) 44vw, (max-width: 1200px) ${Math.ceil(90 * ratio / totalRatio)}vw, ${desktopWidth}px` : undefined}
+											width={photo.width} height={photo.height} alt={photo.alt}
+											loading={photo.image === 'river-at-dusk' ? 'eager' : 'lazy'} decoding="async"
+										/>
+										<span class="photo-label">{photo.title}<span aria-hidden="true">↗</span></span>
+									</a>
+								</li>;
+							})}
+						</ul>;
+					})}
+				</div>
+			</section>
+		))}
+	</div>
+</BaseLayout>
+
+<style>
+	.photography-page { padding-bottom: clamp(1.75rem, 5vw, 3.25rem); }
+	.photography-intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 0.5rem 1.5rem; padding: clamp(0.95rem, 2.6vw, 1.85rem); border: 0; background: var(--color-tint); }
+	.photography-intro h1 { font-size: clamp(2.3rem, 1.6rem + 2.7vw, 4rem); line-height: 1; }
+	.photography-intro h1 span { color: var(--color-accent); }
+	.photography-intro p { max-width: 34ch; margin: 0; color: var(--color-muted); line-height: 1.55; }
+	.series-index { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(0.65rem, 1.5vw, 1.15rem); }
+	.series-index a { display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; min-height: 44px; padding-block: 0.35rem; border-bottom: 1px solid var(--color-border); font-size: 0.85rem; line-height: 1.35; }
+	.series-index a:is(:hover, :focus-visible) { color: var(--color-accent); border-color: currentColor; }
+	.photo-series { padding-top: clamp(1.1rem, 2.4vw, 1.8rem); }
+	.photo-series + .photo-series { margin-top: clamp(1.05rem, 2.1vw, 1.7rem); border-top: 1px solid var(--color-border); }
+	.photo-series h2 { margin: 0 0 clamp(0.6rem, 1.3vw, 0.95rem); font-size: var(--text-section); }
+	.photo-series:target h2 { color: var(--color-accent); }
+	.photo-grid { --photo-gap: clamp(0.45rem, 1.2vw, 0.85rem); display: grid; gap: var(--photo-gap); }
+	.photo-row { display: flex; gap: var(--photo-gap); margin: 0; padding: 0; list-style: none; }
+	.photo-row li { flex: var(--photo-ratio) 1 0; min-width: 0; }
+	.photo-grid a { display: block; }
+	.photo-grid img { display: block; width: 100%; height: auto; box-shadow: 0 0.24rem 0.65rem #20222326; }
+	.photo-label { display: flex; align-items: baseline; justify-content: space-between; gap: 0.25rem; padding-block: 0.35rem 0.2rem; color: var(--color-muted); font-size: 0.82rem; line-height: 1.35; }
+	.photo-grid a:is(:hover, :focus-visible) .photo-label { color: var(--color-accent); }
+	@media (min-width: 1340px) {
+		:global(body:has(.photography-page)) { --page-width: clamp(60rem, 70vw, 76rem); }
+	}
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.photo-grid img { transition: transform 280ms var(--motion-ease), filter 240ms ease; }
+		.photo-grid a:is(:hover, :focus-visible) img { transform: perspective(850px) translateY(-0.2rem) rotateX(4deg); }
+	}
+	@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view(block)) {
+			.photo-row {
+				animation: photo-row-arrive linear both;
+				animation-timeline: view(block);
+				animation-range: entry 0% entry 65%;
+			}
+		}
+	}
+	@keyframes photo-row-arrive {
+		from { opacity: 0.82; transform: translateY(0.65rem); }
+		to { opacity: 1; transform: none; }
+	}
+	@media (max-width: 640px) {
+		.photography-intro { grid-template-columns: minmax(0, 1fr); }
+		.series-index { display: flex; flex-wrap: wrap; }
+		.series-index a { flex: 1 0 auto; gap: 0.45rem; }
+		.photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.photo-row { display: contents; }
+	}
+	@media (max-width: 480px) {
+		.photo-lead { grid-column: 1 / -1; }
+	}
+	@media (max-width: 370px) {
+		.series-index { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+		.series-index a { grid-column: span 2; }
+		.series-index a:nth-child(-n + 2) { grid-column: span 3; }
+	}
+</style>

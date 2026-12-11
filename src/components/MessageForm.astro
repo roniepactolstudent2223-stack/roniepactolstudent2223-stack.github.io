@@ -1,3 +1,7 @@
+---
+import '../styles/contact.css';
+---
+
 <form class="message-form" action="https://formsubmit.co/roniepactol@gmail.com" method="POST" enctype="multipart/form-data" target="_blank" rel="noopener" data-astro-reload>
 	<input type="hidden" name="_subject" value="New portfolio message for Ronie Pactol" />
 	<input type="hidden" name="_template" value="table" />
@@ -8,12 +12,14 @@
 	<label>Message<textarea name="message" rows="5" maxlength="10000" placeholder="Tell me about the role or project." required></textarea></label>
 	<details class="attachments">
 		<summary>Attach files <span class="attachment-count">(optional)</span></summary>
-		<p id="attachment-help">Images, PDFs, documents, and other files. Maximum 10 MB combined.</p>
+		<p id="attachment-help">Up to 10 MB total. Messages with files open in a new tab to finish sending.</p>
 		<div class="attachment-list"><div class="attachment-field"><input id="message-attachment" type="file" name="attachment" aria-label="Attachment 1" aria-describedby="attachment-help" /></div></div>
 		<button class="add-attachment" type="button" hidden>+ Add another file</button>
 	</details>
-	<button class="send-message" type="submit">Send message <span aria-hidden="true">↗</span></button>
-	<p class="delivery-note" role="status" aria-live="polite">Attachments finish in a new tab on FormSubmit.</p>
+	<div class="delivery">
+		<button class="message-button send-message" type="submit"><span class="send-label">Send message</span><span class="message-arrow" aria-hidden="true">↗</span></button>
+		<p class="delivery-note" role="status" aria-live="polite"></p>
+	</div>
 </form>
 
 <script>
@@ -36,25 +42,36 @@
 	form?.addEventListener('change', () => { validateAttachments(); });
 	const note = form?.querySelector<HTMLElement>('.delivery-note');
 	const send = form?.querySelector<HTMLButtonElement>('.send-message');
+	const sendLabel = send?.querySelector<HTMLElement>('.send-label');
 	form?.addEventListener('submit', async (event) => {
+		if (send?.disabled) return event.preventDefault();
 		validateAttachments();
 		if (!form.reportValidity()) return event.preventDefault();
 		const hasFiles = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="file"]')).some((input) => input.files?.length);
-		if (hasFiles || !note || !send) return;
+		if (!note || !send || !sendLabel) return;
+		delete note.dataset.state;
+		if (hasFiles) {
+			note.textContent = 'Finish sending your message in the new tab.';
+			return;
+		}
 		event.preventDefault();
 		send.disabled = true;
+		sendLabel.textContent = 'Sending…';
 		note.textContent = 'Sending…';
 		try {
 			const response = await fetch('https://formsubmit.co/ajax/roniepactol@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
 			const result = await response.json();
-			if (!response.ok || result.success === 'false') throw new Error();
+			if (!response.ok || result.success === false || result.success === 'false') throw new Error();
 			form.reset();
 			validateAttachments();
 			note.textContent = 'Message sent. Thank you, I will reply by email.';
+			note.dataset.state = 'success';
 		} catch {
 			note.textContent = 'Could not send. Please try again or use the email link.';
+			note.dataset.state = 'error';
 		} finally {
 			send.disabled = false;
+			sendLabel.textContent = 'Send message';
 		}
 	});
 	if (add && list) {
@@ -81,14 +98,20 @@
 </script>
 
 <style>
-	.message-form { display: grid; gap: 0.75rem; min-width: 0; }
-	.sender-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-	label { display: grid; gap: 0.35rem; color: var(--color-ink); font-family: var(--font-ui); font-size: 0.9375rem; font-weight: 600; line-height: 1.45; }
+	.message-form { display: grid; gap: 0.95rem; min-width: 0; }
+	.sender-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+	label { display: grid; gap: 0.35rem; color: var(--color-ink); font-family: var(--font-ui); font-size: 0.9rem; font-weight: 600; line-height: 1.45; }
 	input:not([type="hidden"]), textarea { box-sizing: border-box; width: 100%; min-width: 0; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid var(--color-control-border); border-radius: 0.25rem; background: var(--color-surface); color: var(--color-ink); font-family: var(--font-ui); font-size: 1rem; font-weight: 400; line-height: 1.4; letter-spacing: normal; text-transform: none; }
 	textarea { min-height: 8rem; resize: vertical; }
-	input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
-	.attachments p, .delivery-note { margin: 0.35rem 0 0; color: var(--color-muted); font-size: var(--text-meta); line-height: 1.6; overflow-wrap: anywhere; }
-	.attachments summary { min-height: 44px; padding-block: 0.65rem; font-size: var(--text-meta); font-weight: 500; cursor: pointer; }
+	textarea::placeholder { color: var(--color-muted); opacity: 1; }
+	input:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+	.attachments p, .delivery-note { margin: 0; color: var(--color-muted); font-size: var(--text-meta); line-height: 1.6; overflow-wrap: anywhere; }
+	.attachments { border-top: 1px solid var(--color-control-border); }
+	.attachments summary { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; min-height: 44px; padding-block: 0.35rem; font-size: var(--text-meta); font-weight: 500; cursor: pointer; list-style: none; }
+	.attachments summary::-webkit-details-marker { display: none; }
+	.attachments summary::after { content: ""; inline-size: 0.45rem; block-size: 0.45rem; margin-inline-start: auto; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+	.attachments[open] summary::after { transform: rotate(225deg); }
+	.attachments summary:is(:hover, :focus-visible) { color: var(--color-accent); }
 	.attachment-count { color: var(--color-muted); font-weight: 400; }
 	.attachment-list { display: grid; gap: 0.5rem; margin-top: 0.6rem; }
 	/* Added file fields share these rules without requiring Astro scope attributes. */
@@ -97,10 +120,19 @@
 	.attachment-list :global(input::file-selector-button) { margin-right: 0.5rem; padding: 0.35rem 0.5rem; border: 1px solid var(--color-control-border); background: var(--color-paper); color: var(--color-ink); cursor: pointer; }
 	.add-attachment, .attachment-list :global(button) { min-height: var(--control-height); padding: 0; border: 0; background: none; color: var(--color-ink); font: inherit; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
 	.add-attachment[hidden] { display: none; }
-	.send-message { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.75rem; padding: 0.45rem 1.1rem; border: 0; border-radius: 0.3rem; background: var(--color-accent); color: var(--color-paper); font-family: var(--font-ui); font-size: 0.95rem; font-weight: 500; line-height: 1.45; cursor: pointer; }
-	.send-message:hover { background: #7a471b; }
-	.send-message:active { background: var(--color-accent); }
-	.send-message:disabled { opacity: 0.6; cursor: progress; }
-	@media (min-width: 480px) { .send-message { justify-self: start; } }
-	@media (max-width: 479px) { .sender-fields { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } }
+	.send-message { min-inline-size: 10rem; }
+	.send-message:disabled { opacity: 0.7; cursor: progress; }
+	.delivery-note:not(:empty) { padding-top: 0.45rem; }
+	.delivery-note[data-state] { font-weight: 500; }
+	.delivery-note[data-state="success"] { color: var(--message-success, #376046); }
+	.delivery-note[data-state="error"] { color: var(--message-error, #9b3c30); }
+	@media (prefers-reduced-motion: no-preference) {
+		.attachments summary::after { transition: transform 240ms var(--motion-ease, var(--studio-ease, ease-out)); }
+		.delivery-note[data-state] { animation: message-status-in 230ms ease-out both; }
+	}
+	@keyframes message-status-in { from { opacity: 0; transform: translateY(0.2rem); } }
+	@media (max-width: 479px) {
+		.sender-fields { grid-template-columns: minmax(0, 1fr); }
+		.send-message { inline-size: 100%; }
+	}
 </style>

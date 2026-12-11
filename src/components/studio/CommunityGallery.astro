@@ -1,5 +1,6 @@
 ---
-import { events } from '../../content/community';
+import { communitySummary, events } from '../../content/community';
+import OutreachGallery from '../OutreachGallery.astro';
 import StudioDialog from './StudioDialog.astro';
 
 const entries = events.map(event => ({ id: `studio-event-${event.id}`, title: event.title }));
@@ -7,8 +8,11 @@ const entries = events.map(event => ({ id: `studio-event-${event.id}`, title: ev
 
 <header class="studio-heading">
 	<h2 id="studio-title-community">Community<span>.</span></h2>
-	<p>I volunteer as an event photographer for local WordPress and open-source communities.</p>
+	<p>{communitySummary}</p>
 </header>
+<OutreachGallery studio />
+<section class="studio-tech-community" aria-labelledby="studio-tech-community-title">
+	<h3 id="studio-tech-community-title">Tech community events</h3>
 <div class="studio-community">
 	{events.map((event, index) => (
 		<article class="studio-event">
@@ -19,13 +23,14 @@ const entries = events.map(event => ({ id: `studio-event-${event.id}`, title: ev
 			</a>
 			<div class="studio-event-copy">
 				<time class="studio-kicker studio-mono" datetime={event.datetime}>{event.date}</time>
-				<h3>{event.title}</h3>
+				<h4>{event.title}</h4>
 				<p>{event.description}</p>
 				<a class="studio-detail-action" href={`/community/#${event.id}`} data-studio-detail={entries[index].id}>View event <span aria-hidden="true">→</span></a>
 			</div>
 		</article>
 	))}
 </div>
+</section>
 
 {events.map((event, index) => (
 	<StudioDialog id={entries[index].id} label="Community" kind="community" previousEntry={entries[index - 1]} nextEntry={entries[index + 1]}>
@@ -53,6 +58,9 @@ const entries = events.map(event => ({ id: `studio-event-${event.id}`, title: ev
 ))}
 
 <style>
+	.studio-tech-community { margin-top: clamp(1.5rem, 3vw, 2.75rem); }
+	.studio-tech-community > h3 { font: 500 clamp(1.85rem, 3vw, 2.75rem)/1.1 var(--studio-editorial); }
+	.studio-event-copy h4 { margin: 0.3rem 0 0.45rem; font: 600 clamp(1.15rem, 2vw, 1.55rem)/1.2 var(--studio-display); }
 	.studio-community {
 		display: grid;
 		grid-template-columns: minmax(0, 1.17fr) repeat(2, minmax(0, 1fr));

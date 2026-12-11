@@ -1,0 +1,38 @@
+.message-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.85rem;
+	min-height: 46px;
+	padding: 0.45rem 0.55rem 0.45rem 0.95rem;
+	border: 0;
+	border-radius: 0.3rem;
+	background: var(--color-accent);
+	color: var(--color-paper);
+	font: 600 0.9rem/1.25 var(--font-ui);
+	text-align: left;
+	cursor: pointer;
+}
+
+.message-button:is(:hover, :focus-visible):not(:disabled) {
+	background: var(--message-button-hover, #794717);
+}
+
+.message-arrow {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 50%;
+	background: color-mix(in srgb, currentColor 18%, transparent);
+	font-size: 1rem;
+	line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.message-button { transition: background-color 180ms ease, transform 180ms ease; }
+	.message-arrow { transition: transform 280ms var(--motion-ease, var(--studio-ease, ease-out)); }
+	.message-button:is(:hover, :focus-visible):not(:disabled) .message-arrow { transform: translateX(0.16rem); }
+	.message-button:active:not(:disabled) { transform: translateY(1px); }
+}

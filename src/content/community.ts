@@ -1,3 +1,19 @@
+export const communitySummary = 'I volunteer with my church and photograph gatherings for local WordPress and open-source communities.';
+
+export const churchOutreach = {
+	title: 'Church outreach',
+	organization: 'Word of Hope Caloocan',
+	description: 'I volunteer as a photographer and help organize events at Word of Hope Caloocan. Each year, our church serves the community through gift-giving, medical missions, and other outreach events.',
+	photos: [
+		{ image: 'outreach-04', height: 900, title: 'Neighborhood outreach', alt: 'Church volunteers and families gathered for a group photo under a tent in Caloocan.', caption: 'Volunteers and families gather during a neighborhood outreach in Caloocan.' },
+		{ image: 'outreach-01', height: 1200, title: 'Gift-giving', alt: 'Children holding up their gift bags during a church outreach event.', caption: 'Children hold up their gifts during a church outreach event.' },
+		{ image: 'medical-mission', height: 1066, title: 'Medical mission', alt: 'A volunteer assists a family at a table stocked with supplies during the medical mission.', caption: 'Volunteers assist families at the church’s medical mission.' },
+		{ image: 'outreach-02', height: 1200, title: 'Gift-giving group photo', alt: 'A group of children posing together with gift bags raised.', caption: 'A group photo from the gift-giving outreach.' },
+		{ image: 'outreach-03', height: 1066, title: 'A moment of prayer', alt: 'Children with their hands clasped in prayer during a church event.', caption: 'A moment of prayer during a church outreach activity.' },
+		{ image: 'outreach-05', height: 1066, title: 'Outreach welcome desk', alt: 'Volunteers with paperwork helping families at a table during a church outreach event.', caption: 'Volunteers welcome families and help them at the sign-in table.' },
+	],
+};
+
 export const events = [
 	{
 		id: 'wordpress-manila', title: 'WordPress Manila Meetup', date: 'July 2026', datetime: '2026-07',

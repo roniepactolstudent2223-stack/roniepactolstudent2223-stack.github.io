@@ -4,13 +4,13 @@ import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
 
 <footer class="site-footer" transition:persist="site-footer" transition:animate="none">
 	<section class="footer-invitation" id="get-in-touch" aria-labelledby="footer-contact-title">
-		<div>
+		<div class="footer-intro">
 			<h2 id="footer-contact-title">Have a role or project in mind?</h2>
 			<p>Open to full-stack roles and freelance projects.</p>
-		</div>
-		<div class="footer-contact">
 			<div class="footer-contact-actions">
-				<button class="button footer-message" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contact">Send a message</button>
+				<button class="message-button footer-message" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contact">
+					Send a message <span class="message-arrow" aria-hidden="true">→</span>
+				</button>
 				<a class="footer-email" href="mailto:roniepactol@gmail.com">roniepactol@gmail.com</a>
 			</div>
 		</div>
@@ -51,6 +51,7 @@ import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
 			<a href="/projects/">Projects</a>
 			<a href="/experience/">Experience</a>
 			<a href="/community/">Community</a>
+			<a href="/photography/">Photography</a>
 			<a href="/certificates/">Certificates</a>
 			<a href="#main-content" data-top>Back to top <span aria-hidden="true">↑</span></a>
 		</nav>
@@ -59,13 +60,25 @@ import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
 
 <style>
 	.site-footer { padding-block: 1.5rem 0.75rem; }
-	.footer-invitation { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; gap: 1rem 2rem; padding: clamp(1rem, 3vw, 1.75rem); background: var(--color-sage); }
-	h2 { max-width: 24ch; margin: 0; font-size: var(--text-section); line-height: 1.12; text-wrap: initial; }
-	.footer-invitation p { margin: 0.5rem 0 0; color: var(--color-muted); font-size: var(--text-meta); }
-	.footer-contact { display: grid; gap: 0.4rem; min-width: 0; }
-	.footer-contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.85rem; }
-	.footer-socials { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
-	.footer-social { display: inline-flex; align-items: center; gap: 0.5rem; min-block-size: 44px; padding-inline: 0.8rem; border-radius: 0.4rem; background: var(--color-paper); color: var(--social-color); }
+	.footer-invitation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); background: var(--color-sage); }
+	.footer-intro {
+		min-width: 0;
+		padding: clamp(1.15rem, 4vw, 2.75rem);
+		background-image: radial-gradient(ellipse at 100% 116%, transparent 42%, #69735324 42.2% 42.5%, transparent 42.7% 55%, #69735324 55.2% 55.5%, transparent 55.7% 67%, #69735324 67.2% 67.5%, transparent 67.7%);
+	}
+	h2 { max-width: 17ch; margin: 0; font-size: clamp(2rem, 1.25rem + 2vw, 3.1rem); line-height: 1.04; text-wrap: initial; }
+	.footer-invitation p { margin: 0.65rem 0 0; color: var(--color-muted); font-size: var(--text-meta); }
+	.footer-contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.95rem; margin-top: 1.15rem; }
+	.footer-socials {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-content: center;
+		gap: 1px;
+		padding: clamp(0.75rem, 2.8vw, 1.5rem);
+		background: color-mix(in srgb, var(--color-sage) 55%, var(--color-paper));
+	}
+	.footer-social { display: flex; min-width: 0; align-items: center; gap: 0.52rem; min-block-size: 50px; padding-inline: clamp(0.4rem, 1.1vw, 0.75rem); color: var(--social-color); }
+	.footer-social::after { content: "↗"; margin-inline-start: auto; font-size: 0.8rem; }
 	.social-label { color: var(--color-ink); font-size: var(--text-meta); font-weight: 500; line-height: 1; }
 	.footer-social svg { flex: none; inline-size: 21px; block-size: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 	.footer-social:is(:hover, :focus-visible) { background: var(--social-color); color: var(--color-paper); }
@@ -76,8 +89,6 @@ import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
 	.github { --social-color: #202223; }
 	.linkedin { --social-color: #1f5a8a; }
 	.resume { --social-color: #62694e; }
-	.footer-message { background: var(--color-accent); color: var(--color-paper); }
-	.footer-message:is(:hover, :active) { background: #7a471b; }
 	.footer-email, .footer-bottom a { display: inline-flex; align-items: center; min-height: var(--control-height); }
 	.footer-email { min-width: 0; font-size: var(--text-meta); text-decoration: underline; text-underline-offset: 0.25em; overflow-wrap: anywhere; }
 	.footer-email:is(:hover, :focus-visible), .footer-bottom a:is(:hover, :focus-visible) { color: var(--color-accent); }
@@ -86,13 +97,16 @@ import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
 	.footer-identity { color: var(--color-muted); }
 	.footer-identity span:first-child { color: var(--color-ink); font-weight: 500; }
 	.footer-bottom a { text-underline-offset: 0.25em; }
-	.footer-bottom a:hover { text-decoration: underline; }
+	.footer-bottom a:is(:hover, :focus-visible) { text-decoration: underline; }
+	@media (prefers-reduced-motion: no-preference) {
+		.footer-social { transition: background-color 180ms ease, color 180ms ease; }
+		.footer-social :is(svg, .social-label), .footer-social::after { transition: transform 260ms var(--motion-ease), color 180ms ease; }
+		.footer-social:is(:hover, :focus-visible) svg { transform: translateY(-0.14rem) rotate(-7deg); }
+		.footer-social:is(:hover, :focus-visible)::after { transform: translate(0.1rem, -0.12rem); }
+	}
 	@media (max-width: 640px) {
 		.footer-invitation { grid-template-columns: minmax(0, 1fr); }
 		.footer-contact-actions { display: grid; gap: 0.25rem; }
-		.footer-message { width: 100%; justify-content: start; }
-		.footer-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.footer-social { min-width: 0; padding-inline: 0.55rem; }
 		.footer-bottom { align-items: start; flex-direction: column; }
 	}
 </style>

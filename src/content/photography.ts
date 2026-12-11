@@ -1,0 +1,65 @@
+export const photoSeries = [
+	{
+		id: 'city-walks',
+		title: 'City walks',
+		photos: [
+			{ image: 'river-at-dusk', title: 'River at dusk', width: 918, height: 588, alt: 'A river reflecting the evening sky, with buildings and an arched bridge in the distance.' },
+			{ image: 'stone-gateway', title: 'Stone gateway', width: 840, height: 613, alt: 'An ornate stone gateway framed by trees, with visitors passing through.' },
+			{ image: 'riverfront-towers', title: 'Riverfront towers', width: 869, height: 604, alt: 'High-rise buildings along a river under a cloudy sky.' },
+			{ image: 'courtyard-reflection', title: 'Courtyard reflection', width: 1074, height: 605, alt: 'A circular street mirror reflecting a photographer and a cobblestone courtyard.' },
+			{ image: 'clock-tower', title: 'Clock tower', width: 414, height: 502, alt: 'A domed stone clock tower against an overcast sky.' },
+			{ image: 'bicycle-sign', title: 'Bicycle sign', width: 413, height: 504, alt: 'A yellow bicycle sign in front of a pale stone building.' },
+			{ image: 'painted-balcony', title: 'Painted balcony', width: 923, height: 606, alt: 'A painted scene of two people standing on a balcony.' },
+			{ image: 'philippine-flag', title: 'Flag in the trees', width: 419, height: 423, alt: 'The Philippine flag flying against dark green leaves.' },
+			{ image: 'theater-doorway', title: 'Theater doorway', width: 411, height: 486, alt: 'A Teatro sign above a dark red doorway set in a stone wall.' },
+			{ image: 'skyline-over-the-trees', title: 'Skyline over the trees', width: 1600, height: 1066, alt: 'High-rise buildings beyond a canopy of trees beneath a gray sky.' },
+		],
+	},
+	{
+		id: 'behind-the-camera',
+		title: 'Behind the camera',
+		photos: [
+			{ image: 'under-the-trees', title: 'Framing a shot', width: 904, height: 615, alt: 'A photographer raising a camera beneath a canopy of trees.' },
+			{ image: 'photographer-portrait', title: 'Looking up', width: 416, height: 464, alt: 'A photographer looking upward with a camera hanging from a strap.' },
+			{ image: 'blue-light-portrait', title: 'Blue-light portrait', width: 1366, height: 2048, alt: 'A person holding a camera in a mirror framed by blue light.' },
+		],
+	},
+	{
+		id: 'details',
+		title: 'Details & textures',
+		photos: [
+			{ image: 'pale-blossom', title: 'Pale blossom', width: 889, height: 601, alt: 'A pale pink flower set against soft green foliage.' },
+			{ image: 'orchid', title: 'Orchid', width: 407, height: 415, alt: 'A pink orchid against softly blurred greenery.' },
+			{ image: 'new-growth', title: 'New growth', width: 413, height: 487, alt: 'Small green leaves lit from behind at ground level.' },
+			{ image: 'small-wildflower', title: 'Small wildflower', width: 416, height: 499, alt: 'A small white flower emerging from dark green foliage.' },
+			{ image: 'street-cat', title: 'Street cat', width: 413, height: 544, alt: 'A cat sitting on the pavement and looking toward the camera.' },
+			{ image: 'wall-painting', title: 'Wall painting', width: 421, height: 497, alt: 'A colorful painting of a figure carrying a basket, displayed on a wall.' },
+			{ image: 'hooded-statue', title: 'Hooded statue', width: 416, height: 506, alt: 'A hooded sculpture surrounded by green leaves.' },
+			{ image: 'carved-relief', title: 'Carved relief', width: 370, height: 393, alt: 'A richly carved relief set inside a recessed panel.' },
+			{ image: 'stone-arch', title: 'Stone arch', width: 413, height: 460, alt: 'A shadowed opening in a weathered stone wall.' },
+		],
+	},
+	{
+		id: 'interiors',
+		title: 'Interiors',
+		photos: [
+			{ image: 'lounge-seating', title: 'Lounge seating', width: 1600, height: 1200, alt: 'Colorful chairs and couches arranged beneath warm ceiling lights.' },
+			{ image: 'cafe-tables', title: 'Café tables', width: 1536, height: 2048, alt: 'Wooden tables and upholstered chairs in a warmly lit café interior.' },
+			{ image: 'bookshelves', title: 'Bookshelves', width: 904, height: 594, alt: 'Rows of books on dark shelves with angled strips of light.' },
+			{ image: 'framed-prints', title: 'Framed prints', width: 1082, height: 625, alt: 'Framed prints and colorful illustrations arranged together on a display.' },
+			{ image: 'meeting-room', title: 'Meeting room', width: 842, height: 615, alt: 'An empty meeting table and chairs lit by a bright window.' },
+		],
+	},
+	{
+		id: 'after-dark',
+		title: 'After dark',
+		photos: [
+			{ image: 'river-reflections', title: 'River reflections', width: 861, height: 560, alt: 'Warm lights from a riverside building reflected in dark water.' },
+			{ image: 'illuminated-bridge', title: 'Illuminated bridge', width: 891, height: 560, alt: 'An arched bridge outlined by warm light at night.' },
+			{ image: 'lamp-at-blue-hour', title: 'Lamp at blue hour', width: 917, height: 540, alt: 'A single street lamp against deep blue evening clouds.' },
+			{ image: 'lantern-lit-tree', title: 'Lantern-lit tree', width: 413, height: 536, alt: 'Warm lanterns hanging in the branches of a tree at night.' },
+			{ image: 'entrance-sign', title: 'Entrance light', width: 435, height: 436, alt: 'A small warm light illuminating an entrance sign at night.' },
+			{ image: 'lamplit-tree', title: 'Lamplit tree', width: 412, height: 508, alt: 'A lamplit tree trunk and leaves against a dark background.' },
+		],
+	},
+];

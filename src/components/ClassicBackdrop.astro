@@ -66,6 +66,7 @@
 		background:
 			repeating-linear-gradient(90deg, #878c6912 0 1px, transparent 1px 1.35rem),
 			linear-gradient(145deg, #fffefa 15%, var(--paper-tint));
+		box-shadow: inset 0 2px #fffefa, inset 0 -2px #b2ab933b, 0 1.1rem 2.5rem #7e795728;
 	}
 
 	/* Feather the relief through the central reading area. */
@@ -86,10 +87,12 @@
 	@media (prefers-reduced-motion: no-preference) {
 		.paper-stack { animation: paper-settle 1050ms var(--motion-ease) both; }
 
-		@supports (animation-timeline: scroll(root block)) {
-			.paper-study {
-				animation: paper-drift auto linear both;
-				animation-timeline: scroll(root block);
+		@media (min-width: 761px) and (pointer: fine) {
+			@supports (animation-timeline: scroll(root block)) {
+				.paper-study {
+					animation: paper-drift auto linear both;
+					animation-timeline: scroll(root block);
+				}
 			}
 		}
 	}

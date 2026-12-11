@@ -9,7 +9,10 @@ import { education, toolkit } from '../content/site';
 			<p>I’m a full-stack developer based in Quezon City. I work across interfaces, APIs, and databases, with a focus on the day-to-day tasks people need to complete.</p>
 			<p>At Word of Hope Caloocan, I maintain church software and build tools requested by ministry teams. One example is the attendance system, which connects QR check-in records with pastoral follow-up.</p>
 			<p>At Wilcon Depot, I contributed to accounting and dashboard modules for month-end closing and added transaction drill-downs to Treasury reports. Outside development, I help organize church events and volunteer as an event photographer.</p>
-			<a class="community-link" href="/community/">See my community volunteering <span aria-hidden="true">↗</span></a>
+			<div class="about-links">
+				<a class="community-link" href="/community/">See my community volunteering <span aria-hidden="true">↗</span></a>
+				<a class="community-link" href="/photography/">View my photography <span aria-hidden="true">↗</span></a>
+			</div>
 		</div>
 		<dl class="background-list">
 			<div><dt class="field-label">Education</dt><dd>{education.degree}<br /><span>{education.school} · {education.years}</span></dd></div>
@@ -28,6 +31,7 @@ import { education, toolkit } from '../content/site';
 	.about-profile h2 span { color: var(--color-accent); }
 	.profile-story p { max-width: 58ch; margin: 0 0 0.7rem; color: var(--color-muted); font-size: 0.95rem; line-height: var(--line-body); }
 	.profile-story p:first-child { color: var(--color-ink); }
+	.about-links { display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
 	.community-link { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; color: var(--color-ink); font-size: var(--text-meta); text-decoration: underline; text-underline-offset: 0.25em; }
 	.background-list { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin: 0.75rem 0 0; }
 	dd { margin: 0; font-size: var(--text-meta); line-height: 1.55; }

@@ -3,6 +3,7 @@ const isExperiencePage = Astro.url.pathname.startsWith('/experience');
 const isCommunityPage = Astro.url.pathname.startsWith('/community');
 const isProjectsPage = Astro.url.pathname.startsWith('/projects');
 const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
+const isPhotographyPage = Astro.url.pathname.startsWith('/photography');
 ---
 
 <header class="site-header" transition:persist="site-header" transition:animate="none">
@@ -13,6 +14,7 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 			<a class:list={['nav-link', { 'is-active': isProjectsPage }]} href="/projects/" aria-current={isProjectsPage ? 'page' : undefined}>Projects</a>
 			<a class:list={['nav-link', { 'is-active': isExperiencePage }]} href="/experience/" aria-current={isExperiencePage ? 'page' : undefined}>Experience</a>
 			<a class:list={['nav-link', { 'is-active': isCommunityPage }]} href="/community/" aria-current={isCommunityPage ? 'page' : undefined}>Community</a>
+			<a class:list={['nav-link', { 'is-active': isPhotographyPage }]} href="/photography/" aria-current={isPhotographyPage ? 'page' : undefined}>Photography</a>
 			<a class:list={['nav-link', { 'is-active': isCertificatesPage }]} href="/certificates/" aria-current={isCertificatesPage ? 'page' : undefined}>Certificates</a>
 			<span class="nav-indicator" aria-hidden="true" hidden></span>
 		</div>
@@ -26,6 +28,7 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 				<a class:list={{ 'is-active': isProjectsPage }} href="/projects/" aria-current={isProjectsPage ? 'page' : undefined}>Projects <span aria-hidden="true">↗</span></a>
 				<a class:list={{ 'is-active': isExperiencePage }} href="/experience/" aria-current={isExperiencePage ? 'page' : undefined}>Experience <span aria-hidden="true">↗</span></a>
 				<a class:list={{ 'is-active': isCommunityPage }} href="/community/" aria-current={isCommunityPage ? 'page' : undefined}>Community <span aria-hidden="true">↗</span></a>
+				<a class:list={{ 'is-active': isPhotographyPage }} href="/photography/" aria-current={isPhotographyPage ? 'page' : undefined}>Photography <span aria-hidden="true">↗</span></a>
 				<a class:list={{ 'is-active': isCertificatesPage }} href="/certificates/" aria-current={isCertificatesPage ? 'page' : undefined}>Certificates <span aria-hidden="true">↗</span></a>
 			</div>
 		</details>
@@ -101,7 +104,7 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 		const path = window.location.pathname;
 		document.querySelectorAll<HTMLAnchorElement>('.site-header .nav-link, .mobile-menu-panel a').forEach((link) => {
 			const href = link.getAttribute('href');
-			const active = href === '/#home' ? path === '/' : (href === '/experience/' || href === '/community/' || href === '/projects/' || href === '/certificates/') && path.startsWith(href);
+			const active = href === '/#home' ? path === '/' : Boolean(href?.startsWith('/') && path.startsWith(href));
 			link.classList.toggle('is-active', active);
 			if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
 		});

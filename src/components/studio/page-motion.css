@@ -63,7 +63,7 @@
 	}
 
 	@supports (animation-timeline: view(inline)) {
-		.studio-panel .studio-heading,
+		.studio-panel:not(#contact) .studio-heading,
 		.studio-project-featured {
 			animation: studio-recede linear both;
 			animation-timeline: --studio-panel;
@@ -77,7 +77,7 @@
 			animation-range: entry 12% exit 88%;
 		}
 
-		.studio-intro-copy, .studio-contact > div:first-child {
+		.studio-intro-copy {
 			animation: studio-page-lift linear both;
 			animation-timeline: --studio-panel;
 			animation-range: entry 12% exit 88%;

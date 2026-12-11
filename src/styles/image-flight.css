@@ -3,7 +3,8 @@
 	z-index: 2;
 	max-width: none;
 	pointer-events: none;
-	transform-origin: top left;
+	transform-origin: center;
+	backface-visibility: hidden;
 	border-radius: 0.3rem;
 	box-shadow: var(--image-flight-shadow, 0 1rem 2.6rem #0a051bbb);
 }

@@ -29,11 +29,11 @@
 
 /* The native details state remains authoritative, including rapid reversals. */
 @supports (interpolate-size: allow-keywords) and selector(::details-content) {
-	:where(.experience-disclosure, .event-context, .other-contact-methods, .attachments) {
+	:where(.experience-disclosure, .event-context, .attachments) {
 		interpolate-size: allow-keywords;
 	}
 
-	:where(.experience-disclosure, .event-context, .other-contact-methods, .attachments)::details-content {
+	:where(.experience-disclosure, .event-context, .attachments)::details-content {
 		block-size: 0;
 		overflow: clip;
 		overflow-clip-margin: 6px;
@@ -41,7 +41,7 @@
 		transition-behavior: allow-discrete;
 	}
 
-	:where(.experience-disclosure, .event-context, .other-contact-methods, .attachments)[open]::details-content {
+	:where(.experience-disclosure, .event-context, .attachments)[open]::details-content {
 		block-size: auto;
 	}
 
@@ -96,17 +96,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.contact-modal { transform: translateY(12px); }
+	.contact-modal { --contact-entrance: perspective(1000px) translateY(1.15rem) rotateX(3deg) scale(0.985); transform: var(--contact-entrance); }
 	.contact-modal[open] { transform: none; }
 	.experience-sheet { transform: translateX(100%); }
 	.experience-sheet[open] { transform: none; }
 
 	@starting-style {
-		.contact-modal[open] { transform: translateY(12px); }
+		.contact-modal[open] { transform: var(--contact-entrance); }
 		.experience-sheet[open] { transform: translateX(100%); }
 	}
 }
 @media (max-width: 540px) and (prefers-reduced-motion: no-preference) {
+	.contact-modal { --contact-entrance: translateY(2.75rem); }
 	.experience-sheet:not([open]) { transform: translateY(100%); }
 	@starting-style {
 		.experience-sheet[open] { transform: translateY(100%); }
@@ -134,7 +135,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	:where(.experience-disclosure, .event-context, .other-contact-methods, .attachments, .mobile-menu)::details-content,
+	:where(.experience-disclosure, .event-context, .attachments, .mobile-menu)::details-content,
 	:is(.contact-modal, .experience-sheet),
 	:is(.contact-modal, .experience-sheet)::backdrop,
 	.experience-disclosure summary svg,
