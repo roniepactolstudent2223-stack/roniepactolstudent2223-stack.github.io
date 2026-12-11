@@ -33,12 +33,6 @@ const workflows: Record<string, string[]> = {
 			<p class="studio-kicker studio-mono">{churchAttendance.role} · {churchAttendance.organization}</p>
 			<h3 id="studio-attendance-title">{churchAttendance.title}</h3>
 		</div>
-		<figure class="studio-project-shot studio-project-cover">
-			<a data-studio-tilt data-project-image={churchAttendance.screenshots[0].title} data-project-caption={churchAttendance.screenshots[0].caption} href={churchAttendance.screenshots[0].src} target="_blank" rel="noopener noreferrer">
-				<Image class="studio-paper-print" src={dashboard} widths={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 91vw, 52vw" format="webp" alt={churchAttendance.screenshots[0].alt} loading="lazy" decoding="async" fetchpriority="low" />
-			</a>
-			<figcaption class="studio-mono">{churchAttendance.screenshots[0].title}</figcaption>
-		</figure>
 		<div class="studio-project-intro">
 			<p>{churchAttendance.summary}</p>
 			<ul class="studio-project-stack" aria-label="Technologies">
@@ -49,6 +43,12 @@ const workflows: Record<string, string[]> = {
 				<a class="studio-text-link" href={churchAttendance.liveUrl} target="_blank" rel="noopener noreferrer">Live system <span aria-hidden="true">↗</span></a>
 			</div>
 		</div>
+		<figure class="studio-project-shot studio-project-cover">
+			<a data-studio-tilt data-project-image={churchAttendance.screenshots[0].title} data-project-caption={churchAttendance.screenshots[0].caption} href={churchAttendance.screenshots[0].src} target="_blank" rel="noopener noreferrer">
+				<Image class="studio-paper-print" src={dashboard} widths={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 91vw, 52vw" format="webp" alt={churchAttendance.screenshots[0].alt} loading="lazy" decoding="async" fetchpriority="low" />
+			</a>
+			<figcaption class="studio-mono">{churchAttendance.screenshots[0].title}</figcaption>
+		</figure>
 		<div class="studio-project-body">
 			<h4>What it does</h4>
 			<dl class="studio-project-features studio-feature-notes">
@@ -76,6 +76,7 @@ const workflows: Record<string, string[]> = {
 				<h3 id={`studio-project-${project.slug}`}>{project.title}</h3>
 				<p class="studio-project-context">{project.organization}</p>
 				<p>{project.summary}</p>
+				<a class="studio-button" href={`/projects/${project.slug}/`} data-studio-detail={`studio-detail-${project.slug}`}>View full project <span aria-hidden="true">→</span></a>
 			</div>
 
 			{project.screenshots ? (
@@ -106,7 +107,6 @@ const workflows: Record<string, string[]> = {
 					))}
 				</dl>
 				<p class="studio-project-outcome"><strong>Outcome</strong> {project.outcome}</p>
-				<a class="studio-button" href={`/projects/${project.slug}/`} data-studio-detail={`studio-detail-${project.slug}`}>View full project <span aria-hidden="true">→</span></a>
 			</div>
 		</article>
 	))}

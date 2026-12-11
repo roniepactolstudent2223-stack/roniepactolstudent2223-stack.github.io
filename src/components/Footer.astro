@@ -89,6 +89,10 @@ import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
 	.footer-bottom a:hover { text-decoration: underline; }
 	@media (max-width: 640px) {
 		.footer-invitation { grid-template-columns: minmax(0, 1fr); }
+		.footer-contact-actions { display: grid; gap: 0.25rem; }
+		.footer-message { width: 100%; justify-content: start; }
+		.footer-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.footer-social { min-width: 0; padding-inline: 0.55rem; }
 		.footer-bottom { align-items: start; flex-direction: column; }
 	}
 </style>

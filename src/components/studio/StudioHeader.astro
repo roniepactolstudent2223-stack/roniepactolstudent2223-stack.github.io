@@ -3,9 +3,13 @@ import { chapters } from './chapters';
 ---
 
 <header class="studio-header">
-	<a class="studio-brand" href="#intro" aria-label="Ronie Pactol Studio, intro"><span aria-hidden="true">✳</span>Ronie Pactol</a>
-	<nav class="studio-nav" aria-label="Studio chapters">
+	<a class="studio-brand" href="#intro" aria-label="Ronie Pactol Studio, intro"><span aria-hidden="true">✳</span><span>Ronie<span class="studio-brand-surname"> Pactol</span></span></a>
+	<button class="studio-chapter-trigger" type="button" aria-controls="studio-chapters" aria-expanded="false" hidden>
+		<span class="studio-sr-only">Chapters, current chapter</span>
+		<span data-current-chapter>Intro</span><span aria-hidden="true">⌄</span>
+	</button>
+	<nav class="studio-nav" id="studio-chapters" aria-label="Studio chapters">
 		{chapters.map(chapter => <a href={`#${chapter.id}`} data-studio-chapter>{chapter.label}</a>)}
 	</nav>
-	<a class="studio-exit" data-mode-switch href="/"><span aria-hidden="true">↖</span>Classic mode</a>
+	<a class="studio-exit" data-mode-switch href="/" aria-label="Classic mode"><span aria-hidden="true">↖</span><span>Classic<span class="studio-exit-suffix"> mode</span></span></a>
 </header>

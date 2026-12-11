@@ -16,7 +16,7 @@ import { events } from '../content/community';
 		<article class:list={['community-event', { 'lead-event': index === 0 }]} id={event.id} aria-labelledby={`${event.id}-title`}>
 			<figure>
 				<a href={`/images/${event.image}-1600.webp`} data-screenshot data-fit data-caption={event.description} data-title={event.title} data-alt={event.alt} data-width="1600" data-height="900" target="_blank" rel="noopener noreferrer" aria-label={`View the ${event.title} group photo`}>
-					<img src={`/images/${event.image}-1600.webp`} srcset={`/images/${event.image}-800.webp 800w, /images/${event.image}-1600.webp 1600w`} sizes={index === 0 ? '(max-width: 760px) 92vw, (max-width: 1100px) 66vw, 720px' : '(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 510px'} width="1600" height="900" alt={event.alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+					<img src={`/images/${event.image}-1600.webp`} srcset={`/images/${event.image}-800.webp 800w, /images/${event.image}-1600.webp 1600w`} sizes={index === 0 ? '(max-width: 640px) 92vw, (max-width: 900px) 49vw, (max-width: 1100px) 66vw, 720px' : '(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 510px'} width="1600" height="900" alt={event.alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
 					<span class="photo-action">View photo <span aria-hidden="true">↗</span></span>
 				</a>
 			</figure>
@@ -65,10 +65,14 @@ import { events } from '../content/community';
 	@media (max-width: 900px) {
 		.community-intro { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 		.community-summary { max-width: 60ch; }
+		.lead-event { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 	}
-	@media (max-width: 760px) { .lead-event { grid-template-columns: minmax(0, 1fr); } }
 	@media (max-width: 640px) {
-		.community-intro h1 { font-size: var(--mobile-title); line-height: 1.15; }
-		.community-events { grid-template-columns: minmax(0, 1fr); }
+		.community-intro h1 { font-size: clamp(2.6rem, 9.8vw, 4rem); line-height: 0.98; }
+		.community-events { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+		.lead-event { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; background: transparent; }
+		.lead-event .event-copy { padding: 1rem; background: var(--color-tint); }
+		.community-event:not(.lead-event) { padding-top: 1rem; border-top: 1px solid var(--color-border); }
+		.event-copy h2 { font-size: clamp(1.6rem, 6.35vw, 2.2rem); }
 	}
 </style>

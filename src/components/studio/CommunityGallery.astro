@@ -99,10 +99,19 @@ const entries = events.map(event => ({ id: `studio-event-${event.id}`, title: ev
 		from { transform: translateY(0.25rem) rotate(var(--photo-roll, -1deg)); }
 		to { transform: translateY(-0.4rem) rotate(0.5deg); }
 	}
-	@media (max-width: 980px) {
+	@media (min-width: 601px) and (max-width: 1000px) {
 		.studio-community { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.studio-event:first-child {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+			align-items: center;
+			gap: clamp(1.1rem, 4vw, 2.7rem);
+		}
+		.studio-event:first-child .studio-event-copy { padding-top: 0; }
 	}
 	@media (max-width: 600px) {
 		.studio-community { grid-template-columns: minmax(0, 1fr); }
+		.studio-event-copy { padding-top: 1rem; }
 	}
 </style>

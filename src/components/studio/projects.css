@@ -37,6 +37,7 @@
 .studio-project-intro :where(p:not(.studio-kicker)) { max-width: 59ch; color: var(--color-muted); font-size: clamp(1.02rem, 1.43vw, 1.24rem); }
 .studio-project-intro .studio-project-context { color: #c5bad5; font-size: 0.95rem; }
 .studio-project-intro .studio-actions { margin: 0.25rem 0 0; }
+.studio-project-intro > .studio-button { justify-self: start; margin-top: 0.35rem; }
 .studio-project-stack { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; list-style: none; }
 .studio-project-stack li { padding: 0.28rem 0.66rem; border-radius: 100vw; background: #d8c2ff17; color: var(--color-ink); font-size: 0.84rem; }
 
@@ -123,15 +124,22 @@
 	to { clip-path: inset(0); }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 680px) {
 	.studio-project-gallery { grid-template-columns: minmax(0, 1fr); }
-	.studio-project-featured { grid-template: "heading" "cover" "intro" "body" / minmax(0, 1fr); }
+	.studio-project-featured { grid-template: "heading" "intro" "cover" "body" / minmax(0, 1fr); }
 }
 @media (max-width: 650px) {
 	.studio-project-screens, .studio-project-features, .studio-project-card:last-child .studio-project-features { grid-template-columns: minmax(0, 1fr); }
 	.studio-project-with-screens .studio-project-shot img { max-height: none; }
 }
 @media (max-width: 520px) {
+	.studio-project-card { padding: 1.15rem 0.95rem; }
+	.studio-project-featured h3 { font-size: clamp(2.3rem, 9.5vw, 3.5rem); }
+	.studio-project-card > .studio-project-body > :is(h4, .studio-project-features) { display: none; }
+	.studio-project-featured .studio-project-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+	.studio-project-featured .studio-project-screens figcaption { font-size: 0.66rem; }
+	.studio-project-intro .studio-actions { display: grid; grid-template-columns: minmax(0, auto) auto; }
+	.studio-project-intro .studio-actions a { min-width: 0; gap: 0.45rem; }
 	.studio-project-workflow { --workflow-motion: studio-workflow-connect-down; }
 	.studio-project-workflow ol { grid-template-columns: minmax(0, 1fr); }
 	.studio-project-workflow li { grid-template-columns: 2ch minmax(0, 1fr); align-items: baseline; }
@@ -145,4 +153,9 @@
 @keyframes studio-workflow-connect-down {
 	from { clip-path: inset(0 0 100% 0); }
 	to { clip-path: inset(0); }
+}
+@media (min-width: 681px) and (max-width: 1000px) and (max-height: 540px) {
+	.studio-project-featured h3 { font-size: clamp(1.95rem, 4.3vw, 2.9rem); }
+	.studio-project-featured .studio-project-intro > p { font-size: 1rem; line-height: 1.4; }
+	.studio-project-featured .studio-project-stack { display: none; }
 }

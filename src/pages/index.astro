@@ -45,12 +45,15 @@ import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
 	.availability { margin: 0; color: var(--color-olive); font-size: var(--text-meta); font-weight: 600; line-height: 1.5; }
 	.hero-location { margin: 0.25rem 0 0; color: var(--color-muted); font-size: var(--text-meta); }
 	@media (max-width: 760px) {
-		.home-hero { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem; }
-		h1 { font-size: var(--mobile-title); max-width: 24ch; }
+		.home-hero { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; padding-block: 1.55rem; }
+		h1 { font-size: clamp(2.5rem, 9.6vw, 3.85rem); max-width: 20ch; line-height: 0.99; }
 		.hero-description { font-size: var(--mobile-body); }
 		.hero-eyebrow { margin-bottom: 0.75rem; }
-		.hero-actions { gap: 0.4rem; }
-		.github-button { padding-inline: 0.4rem; }
+		.hero-context { padding: 0.8rem 0.9rem; background: var(--color-sage); border-inline-start: 2px solid #8da084; }
 	}
-	@media (max-width: 380px) { .hero-actions > .button { flex-basis: 100%; } }
+	@media (max-width: 520px) {
+		.hero-actions { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 0.25rem 0.65rem; }
+		.hero-actions .button { justify-content: space-between; gap: 0.3rem; }
+		.hero-resume, .github-button { padding-inline: 0.55rem; font-size: 0.87rem; }
+	}
 </style>

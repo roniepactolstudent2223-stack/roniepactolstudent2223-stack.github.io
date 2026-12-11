@@ -151,10 +151,7 @@ import wilconOffice from '../../public/images/wilconDepotOffice.png';
 	.experience-summary { max-width: 56ch; margin: 0.7rem 0 0; color: var(--color-muted); font-size: var(--text-body); line-height: var(--line-body); }
 	.experience-open { display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 44px; margin-top: 0.8rem; padding: 0.4rem 0.7rem; border: 0; background: var(--color-sage); color: var(--color-ink); font: 600 var(--text-meta)/1.5 var(--font-ui); text-align: left; cursor: pointer; }
 	.experience-open[hidden] { display: none; }
-	.experience-open::after { content: ""; position: absolute; inset: 0; }
 	.experience-open svg { width: 18px; height: 18px; flex: none; }
-	.experience-open:focus-visible { outline: none; }
-	.experience-open:focus-visible::after { outline: 2px solid var(--color-ink); outline-offset: 3px; }
 	.experience-section[data-sheet-ready] .experience-disclosure { display: none; }
 	.experience-disclosure { min-width: 0; }
 	.experience-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding-block: 0.5rem; font-size: var(--text-meta); cursor: pointer; list-style: none; }
@@ -220,8 +217,8 @@ import wilconOffice from '../../public/images/wilconDepotOffice.png';
 		.experience-page-heading { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem 1rem; }
 		.experience-page-heading h1 { font-size: var(--mobile-title); }
 		.experience-page-summary { font-size: var(--mobile-body); }
-		.experience-contents { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
-		.experience-contents a { justify-content: start; }
+		.experience-contents { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 0.9rem; }
+		.experience-contents a { min-width: 0; }
 		.experience-section { display: block; margin-top: 0.9rem; padding: 1rem; border: 0; background: var(--color-paper); }
 		.experience-section:last-of-type { margin-bottom: 1rem; }
 		.experience-record { margin-bottom: 0.65rem; padding: 0; }
@@ -238,6 +235,19 @@ import wilconOffice from '../../public/images/wilconDepotOffice.png';
 		.church-experience .experience-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
 		.church-experience .experience-list li { padding-block: 0.75rem; border-bottom: 1px solid var(--color-border); }
 		.experience-image { aspect-ratio: 16 / 9; }
+	}
+	@media (max-width: 540px) {
+		.experience-contents { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.experience-sheet {
+			inset: auto 0 0;
+			width: 100%;
+			height: auto;
+			max-height: calc(100dvh - max(1rem, env(safe-area-inset-top)));
+			margin: 0;
+			border: 0;
+			border-radius: 0.9rem 0.9rem 0 0;
+		}
+		.sheet-toolbar { padding-block: 0.3rem; }
 	}
 </style>
 
@@ -324,7 +334,6 @@ import wilconOffice from '../../public/images/wilconDepotOffice.png';
 		}, { signal });
 
 		const setLayout = () => {
-			if (!phoneLayout.matches && active) closeSheet(true);
 			sections.forEach(section => {
 				const details = section.querySelector<HTMLDetailsElement>('.experience-disclosure')!;
 				details.open = !phoneLayout.matches;

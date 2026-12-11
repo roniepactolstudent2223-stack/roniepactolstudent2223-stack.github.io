@@ -19,18 +19,16 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 		<a class="studio-switch" href="/studio/#intro" data-mode-switch data-astro-reload>
 			<span class="studio-switch-icon" aria-hidden="true">◫</span> Studio mode
 		</a>
-		<div class="mobile-nav-actions">
-		<a class:list={['mobile-icon-button', { 'is-active': Astro.url.pathname === '/' }]} href="/#home" aria-label="Home" title="Home" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z" /><path d="M9 21v-7h6v7" /></svg></a>
 		<details class="mobile-menu">
-			<summary aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span class="visually-hidden">Menu</span></summary>
+			<summary>Menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
 			<div class="mobile-menu-panel">
-			<a class:list={{ 'is-active': isProjectsPage }} href="/projects/" aria-current={isProjectsPage ? 'page' : undefined}>Projects <span aria-hidden="true">↗</span></a>
-			<a class:list={{ 'is-active': isExperiencePage }} href="/experience/" aria-current={isExperiencePage ? 'page' : undefined}>Experience <span aria-hidden="true">↗</span></a>
-			<a class:list={{ 'is-active': isCommunityPage }} href="/community/" aria-current={isCommunityPage ? 'page' : undefined}>Community <span aria-hidden="true">↗</span></a>
-			<a class:list={{ 'is-active': isCertificatesPage }} href="/certificates/" aria-current={isCertificatesPage ? 'page' : undefined}>Certificates <span aria-hidden="true">↗</span></a>
+				<a class:list={{ 'is-active': Astro.url.pathname === '/' }} href="/#home" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home <span aria-hidden="true">↗</span></a>
+				<a class:list={{ 'is-active': isProjectsPage }} href="/projects/" aria-current={isProjectsPage ? 'page' : undefined}>Projects <span aria-hidden="true">↗</span></a>
+				<a class:list={{ 'is-active': isExperiencePage }} href="/experience/" aria-current={isExperiencePage ? 'page' : undefined}>Experience <span aria-hidden="true">↗</span></a>
+				<a class:list={{ 'is-active': isCommunityPage }} href="/community/" aria-current={isCommunityPage ? 'page' : undefined}>Community <span aria-hidden="true">↗</span></a>
+				<a class:list={{ 'is-active': isCertificatesPage }} href="/certificates/" aria-current={isCertificatesPage ? 'page' : undefined}>Certificates <span aria-hidden="true">↗</span></a>
 			</div>
 		</details>
-		</div>
 	</nav>
 </header>
 
@@ -40,26 +38,31 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 	.nav-indicator { position: absolute; bottom: 0; left: 0; height: 2px; background: var(--color-accent); transform-origin: left; pointer-events: none; }
 	.nav-indicator[hidden] { display: none; }
 	.nav-links[data-indicator-ready] .nav-link.is-active::after { display: none; }
-	.mobile-nav-actions { display: none; }
 	.studio-switch { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; flex: none; color: var(--color-accent); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
 	.studio-switch:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 	.studio-switch-icon { font-size: 1.15em; }
-	@media (max-width: 900px) {
+	@media (min-width: 761px) and (max-width: 900px) {
+		.site-nav { gap: 0.55rem; }
+		.nav-links { gap: clamp(0.55rem, 1.5vw, 0.9rem); }
+	}
+	@media (max-width: 760px) {
 		.nav-links { display: none; }
 		.mobile-menu { display: block; }
-		.mobile-nav-actions { display: flex; align-items: center; gap: clamp(0.125rem, 1vw, 0.4rem); }
 		.studio-switch { margin-inline-start: auto; }
-		.mobile-icon-button, .mobile-menu summary { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--color-ink); }
-		.mobile-icon-button svg, .mobile-menu summary svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
-		.mobile-menu summary { cursor: pointer; font-size: 0; list-style: none; }
-		.mobile-menu summary::-webkit-details-marker { display: none; }
-		.mobile-menu summary::after { display: none; }
-		.mobile-icon-button.is-active { color: var(--color-accent); }
-		.mobile-menu[open] summary, .mobile-icon-button:hover, .mobile-menu summary:hover { color: var(--color-accent); }
-		.mobile-menu-panel a { position: relative; }
-		.mobile-menu-panel a.is-active { background: var(--color-sage); color: var(--color-ink); font-weight: 600; }
-		.mobile-menu-panel a.is-active::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--color-accent); }
-		.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+		.mobile-menu summary { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 44px; padding-inline: 0.28rem; color: var(--color-ink); cursor: pointer; font-size: 0.86rem; font-weight: 600; }
+		.mobile-menu summary svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+		.mobile-menu summary::-webkit-details-marker, .mobile-menu summary::after { display: none; }
+		.mobile-menu[open] summary, .mobile-menu summary:hover { color: var(--color-accent); }
+		.mobile-menu-panel {
+			width: min(23rem, calc(100vw - 2 * var(--page-gutter)));
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.2rem;
+			padding: 0.55rem;
+			background: linear-gradient(140deg, var(--color-paper), var(--color-tint));
+		}
+		.mobile-menu-panel a { gap: 0.25rem; font: 500 clamp(1.12rem, 4.4vw, 1.4rem)/1.15 var(--font-display); }
+		.mobile-menu-panel a span { color: var(--color-olive); font: 500 0.77rem/1 var(--font-ui); }
+		.mobile-menu-panel a.is-active { background: var(--color-sage); color: var(--color-ink); text-decoration: underline; text-underline-offset: 0.2em; }
 	}
 </style>
 
@@ -109,7 +112,7 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 	const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
 	menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
 	document.addEventListener('astro:before-preparation', () => { if (menu) menu.open = false; });
-	window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { if (event.matches && menu) menu.open = false; });
+	window.matchMedia('(min-width: 761px)').addEventListener('change', (event) => { if (event.matches && menu) menu.open = false; });
 	document.addEventListener('keydown', (event) => {
 		if (event.key === 'Escape' && menu?.open) {
 			menu.open = false;

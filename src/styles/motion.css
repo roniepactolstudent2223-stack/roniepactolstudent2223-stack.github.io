@@ -106,6 +106,12 @@
 		.experience-sheet[open] { transform: translateX(100%); }
 	}
 }
+@media (max-width: 540px) and (prefers-reduced-motion: no-preference) {
+	.experience-sheet:not([open]) { transform: translateY(100%); }
+	@starting-style {
+		.experience-sheet[open] { transform: translateY(100%); }
+	}
+}
 
 :is(.case-link, .live-link, .organization-link, .project-link, .view-all, .hero-actions a, .site-footer a, .explore-projects) [aria-hidden="true"]:not(svg) {
 	display: inline-block;

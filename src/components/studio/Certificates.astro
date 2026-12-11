@@ -21,6 +21,7 @@ const entries = certificates.map(certificate => ({
 				<span class="studio-certificate-float">
 					<img data-detail-origin src={entries[index].image} alt="" loading="lazy" decoding="async" fetchpriority="low" />
 				</span>
+				<span class="studio-certificate-label">{certificate.title}</span>
 			</a>
 		</li>
 	))}

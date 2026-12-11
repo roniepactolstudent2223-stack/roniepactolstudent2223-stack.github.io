@@ -1,8 +1,10 @@
 <dialog class="studio-image-viewer studio-overlay" aria-labelledby="studio-image-title" aria-describedby="studio-image-caption">
 	<header class="studio-image-toolbar">
 		<h2 id="studio-image-title"></h2>
-		<a target="_blank" rel="noopener noreferrer">Open original <span aria-hidden="true">↗</span></a>
-		<form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+		<div class="studio-image-actions">
+			<a target="_blank" rel="noopener noreferrer">Open original <span aria-hidden="true">↗</span></a>
+			<form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form>
+		</div>
 	</header>
 	<img class="studio-image-preview" alt="" />
 	<p class="studio-image-caption" id="studio-image-caption"></p>
@@ -133,6 +135,7 @@
 		gap: clamp(0.4rem, 2vw, 1.3rem);
 	}
 	.studio-image-toolbar h2 { margin-inline-end: auto; font: 500 clamp(1.15rem, 3vw, 2rem)/1 var(--studio-detail-display); }
+	.studio-image-actions { display: flex; align-items: center; gap: clamp(0.25rem, 1vw, 0.9rem); }
 	.studio-image-toolbar :is(a, button) {
 		display: inline-flex;
 		align-items: center;
@@ -164,5 +167,15 @@
 		font-size: clamp(0.8rem, 1.5vw, 0.95rem);
 		line-height: 1.35;
 		text-align: center;
+	}
+	@media (max-width: 600px) {
+		.studio-image-viewer { padding: max(0.75rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom)); }
+		.studio-image-viewer[open] { grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.8rem; }
+		.studio-image-toolbar { position: static; display: grid; justify-content: stretch; width: 100%; gap: 0.2rem; }
+		.studio-image-toolbar h2 { font-size: clamp(1.6rem, 6.1vw, 2.35rem); overflow-wrap: anywhere; }
+		.studio-image-actions { justify-content: space-between; }
+		.studio-image-toolbar :is(a, button) { padding-inline: 0.25rem; }
+		.studio-image-preview { width: min(100%, calc(var(--image-ratio, 1.6) * 62dvh)); max-height: 100%; }
+		.studio-image-caption { position: static; margin: 0; text-align: start; line-height: 1.45; }
 	}
 </style>

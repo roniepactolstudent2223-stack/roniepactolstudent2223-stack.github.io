@@ -9,15 +9,24 @@ const status = controls.querySelector<HTMLElement>('[data-studio-status]')!;
 const announcement = controls.querySelector<HTMLElement>('[data-studio-announcement]')!;
 const chapterLinks = document.querySelectorAll<HTMLAnchorElement>('[data-studio-chapter]');
 const chapterNav = document.querySelector<HTMLElement>('.studio-nav')!;
+const chapterTrigger = document.querySelector<HTMLButtonElement>('.studio-chapter-trigger')!;
+const currentChapterLabel = chapterTrigger.querySelector<HTMLElement>('[data-current-chapter]')!;
 const dust = document.querySelector<HTMLElement>('.studio-dissolve-dust')!;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const readingLayout = window.matchMedia('(max-width: 760px), (max-width: 1000px) and (max-height: 540px)');
 const supportsScrollEnd = 'onscrollend' in track;
 
 const last = panels.length - 1;
 const clampIndex = (value: number) => Math.max(0, Math.min(last, value));
 const indexFromHash = (hash: string) => chapters.findIndex(({ id }) => hash === `#${id}`);
 const hashFor = (position: number) => `#${chapters[position].id}`;
-const visibleIndex = () => clampIndex(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
+const readingOffset = () => parseFloat(getComputedStyle(track).scrollPaddingTop) || 0;
+const visibleIndex = () => {
+	if (!readingLayout.matches) return clampIndex(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)));
+	if (track.scrollTop > 0 && track.scrollHeight - track.clientHeight - track.scrollTop < 2) return last;
+	const readingLine = track.scrollTop + readingOffset() + Math.min(80, track.clientHeight * 0.12);
+	return Math.max(0, panels.findLastIndex(panel => panel.offsetTop <= readingLine));
+};
 const formatNumber = (value: number) => String(value).padStart(2, '0');
 const sceneLabel = (position: number) => `${formatNumber(position + 1)} / ${formatNumber(panels.length)} · ${chapters[position].label}`;
 
@@ -27,6 +36,7 @@ let target: number | null = null;
 let frame = 0;
 let settleTimer = 0;
 let trackWidth = track.clientWidth;
+let activeReadingLayout = readingLayout.matches;
 let wheelFrame = 0;
 let wheelDirection = 0;
 let wheelOrigin = 0;
@@ -39,9 +49,11 @@ function updateControls(position: number) {
 }
 
 function updateProgress() {
-	const extent = track.scrollWidth - track.clientWidth;
-	const progress = extent > 0 ? track.scrollLeft / extent : 0;
-	controls.style.setProperty('--studio-progress', String((1 + progress * last) / panels.length));
+	const isReading = readingLayout.matches;
+	const extent = isReading ? track.scrollHeight - track.clientHeight : track.scrollWidth - track.clientWidth;
+	const offset = isReading ? track.scrollTop : track.scrollLeft;
+	const progress = extent > 0 ? Math.min(1, Math.max(0, offset / extent)) : 0;
+	document.body.style.setProperty('--studio-progress', String((1 + progress * last) / panels.length));
 }
 
 function updateScene(position: number) {
@@ -49,6 +61,7 @@ function updateScene(position: number) {
 	current = position;
 	const chapter = chapters[position];
 	document.body.dataset.scene = chapter.id;
+	currentChapterLabel.textContent = chapter.label;
 	status.textContent = sceneLabel(position);
 	chapterLinks.forEach(link => {
 		if (link.hash === hashFor(position)) link.setAttribute('aria-current', 'location');
@@ -68,7 +81,7 @@ function revealChapterLink() {
 }
 
 function animateDuringTravel() {
-	if (reducedMotion.matches || settled < 0 || dustFrom === settled) return;
+	if (readingLayout.matches || reducedMotion.matches || settled < 0 || dustFrom === settled) return;
 	const distance = track.scrollLeft - panels[settled].offsetLeft;
 	if (Math.abs(distance) < track.clientWidth * 0.045) return;
 	dustFrom = settled;
@@ -83,6 +96,7 @@ function animateDuringTravel() {
 }
 
 function finishScroll() {
+	if (syncReadingLayout()) return;
 	if (wheelFrame) return;
 	window.clearTimeout(settleTimer);
 	const position = visibleIndex();
@@ -110,8 +124,14 @@ function moveTo(position: number, behavior: ScrollBehavior) {
 	target = position;
 	window.clearTimeout(settleTimer);
 	updateControls(position);
+	if (readingLayout.matches) {
+		const top = Math.max(0, panels[position].offsetTop - readingOffset());
+		track.scrollTo({ top, left: 0, behavior });
+		if (behavior === 'auto' || Math.abs(track.scrollTop - top) < 2) finishScroll();
+		return;
+	}
 	if (Math.abs(track.scrollLeft - panels[position].offsetLeft) < 2 || behavior === 'auto') {
-		track.scrollTo({ left: panels[position].offsetLeft, behavior: 'auto' });
+		track.scrollTo({ left: panels[position].offsetLeft, top: 0, behavior: 'auto' });
 		finishScroll();
 		return;
 	}
@@ -174,14 +194,36 @@ function restoreChapter() {
 }
 
 controls.hidden = false;
+chapterTrigger.hidden = false;
 document.body.dataset.enhanced = '';
 restoreChapter();
 previous.addEventListener('click', () => step(-1));
 next.addEventListener('click', () => step(1));
 
+const chapterMenuOpen = () => chapterTrigger.getAttribute('aria-expanded') === 'true';
+function setChapterMenu(open: boolean) {
+	chapterTrigger.setAttribute('aria-expanded', String(open));
+}
+function syncReadingLayout() {
+	if (activeReadingLayout === readingLayout.matches) return false;
+	activeReadingLayout = readingLayout.matches;
+	setChapterMenu(false);
+	dustAnimation?.cancel();
+	moveTo(Math.max(0, target ?? settled), 'auto');
+	return true;
+}
+chapterTrigger.addEventListener('click', () => setChapterMenu(!chapterMenuOpen()));
+document.addEventListener('keydown', event => {
+	if (event.key !== 'Escape' || !chapterMenuOpen()) return;
+	setChapterMenu(false);
+	chapterTrigger.focus();
+});
+
 document.addEventListener('click', (event) => {
 	if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-	const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+	if (!(event.target instanceof Element)) return;
+	if (chapterMenuOpen() && !chapterTrigger.contains(event.target) && !chapterNav.contains(event.target)) setChapterMenu(false);
+	const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
 	if (link?.hash === '#studio-track') {
 		event.preventDefault();
 		track.focus({ preventScroll: true });
@@ -190,13 +232,14 @@ document.addEventListener('click', (event) => {
 	const position = indexFromHash(link?.hash ?? '');
 	if (position === -1) return;
 	event.preventDefault();
+	setChapterMenu(false);
 	chooseChapter(position, true);
 });
 
 new ResizeObserver(revealChapterLink).observe(chapterNav);
 
 track.addEventListener('keydown', (event) => {
-	if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
+	if (readingLayout.matches || event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
 	const actions = {
 		ArrowLeft: () => step(-1),
 		ArrowRight: () => step(1),
@@ -212,7 +255,7 @@ track.addEventListener('keydown', (event) => {
 });
 
 track.addEventListener('wheel', (event) => {
-	if (event.ctrlKey || event.shiftKey || !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+	if (readingLayout.matches || event.ctrlKey || event.shiftKey || !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
 	if (!event.cancelable || (event.target instanceof Element && event.target.closest('textarea, select, .studio-dialog'))) return;
 
 	const direction = Math.sign(event.deltaY);
@@ -233,9 +276,11 @@ track.addEventListener('wheel', (event) => {
 }, { passive: false });
 
 track.addEventListener('scroll', () => {
+	if (syncReadingLayout()) return;
 	if (!frame) {
 		frame = requestAnimationFrame(() => {
 			frame = 0;
+			if (syncReadingLayout()) return;
 			animateDuringTravel();
 			const position = visibleIndex();
 			updateScene(position);
@@ -252,6 +297,7 @@ if (supportsScrollEnd) track.addEventListener('scrollend', finishScroll);
 
 window.addEventListener('popstate', restoreChapter);
 window.addEventListener('pageshow', (event) => { if (event.persisted) restoreChapter(); });
+readingLayout.addEventListener('change', syncReadingLayout);
 reducedMotion.addEventListener('change', () => {
 	if (!reducedMotion.matches) return;
 	dustAnimation?.cancel();
@@ -259,7 +305,8 @@ reducedMotion.addEventListener('change', () => {
 });
 
 new ResizeObserver(() => {
+	if (syncReadingLayout()) return;
 	if (trackWidth === track.clientWidth) return;
 	trackWidth = track.clientWidth;
-	moveTo(target ?? settled, 'auto');
+	if (!readingLayout.matches) moveTo(target ?? settled, 'auto');
 }).observe(track);

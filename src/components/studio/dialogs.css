@@ -166,7 +166,12 @@ body:has(.studio-overlay[data-returning]) :is(.studio-certificate-float, .studio
 
 @media (max-width: 550px) {
 	.studio-dialog {
-		width: calc(100% - 0.9rem);
-		max-height: calc(100dvh - 0.9rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+		width: 100%;
+		max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
 	}
+	.studio-dialog-toolbar { padding: 0.15rem 1rem; }
+	.studio-dialog-scroll { scrollbar-gutter: auto; padding: 0.85rem 1rem 1.65rem; }
+	.studio-dialog-heading h2, .studio-role-detail .studio-dialog-heading h2, .studio-community-detail .studio-dialog-heading h2 { font-size: clamp(2.1rem, 8vw, 3.3rem); }
+	.studio-dialog-photo img { --detail-photo-height: 42dvh; }
+	.studio-dialog .studio-role-photos-pair img { --detail-photo-height: 36dvh; }
 }
