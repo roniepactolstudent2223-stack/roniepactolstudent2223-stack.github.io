@@ -1,0 +1,105 @@
+<script is:inline>
+(() => {
+	if (window.__portfolioModeMotion) return;
+	window.__portfolioModeMotion = true;
+
+	const root = document.documentElement;
+	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+	const storageKey = 'portfolio-mode-reveal';
+	const isStudio = url => /\/studio\/?$/.test(new URL(url).pathname);
+	const previousPage = window.navigation?.activation?.from?.url;
+	if (root.dataset.portfolioView === 'studio' && location.hash === '#intro' && previousPage && !isStudio(previousPage)) {
+		root.setAttribute('data-mode-entry', '');
+	}
+	let reveal;
+	let snapshot;
+
+	const markSnapshot = (transition, phase) => {
+		snapshot = transition;
+		root.dataset.modeReveal = phase;
+		transition.finished.then(() => {
+			if (snapshot !== transition) return;
+			snapshot = undefined;
+			root.removeAttribute('data-mode-reveal');
+		});
+	};
+
+	window.addEventListener('click', event => {
+		// The native snapshot can receive the click before the real links are hit-testable.
+		if (!reveal || event.target !== root || event.button !== 0 || !event.detail ||
+			event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+		const control = document.querySelector('[data-mode-switch]');
+		const bounds = control?.getBoundingClientRect();
+		reveal.skipTransition();
+		if (bounds && event.clientX >= bounds.left && event.clientX <= bounds.right &&
+			event.clientY >= bounds.top && event.clientY <= bounds.bottom) {
+			control.click();
+		}
+	}, { capture: true });
+	window.addEventListener('resize', () => reveal?.skipTransition());
+	reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) reveal?.skipTransition(); });
+
+	window.addEventListener('pageswap', event => {
+		const transition = event.viewTransition;
+		if (!transition) return;
+		const destination = event.activation?.entry?.url;
+		const control = document.querySelector('[data-mode-switch]');
+		if (!destination || isStudio(destination) === isStudio(location.href) || !control || reducedMotion.matches) {
+			transition.skipTransition();
+			return;
+		}
+
+		const bounds = control.getBoundingClientRect();
+		try {
+			sessionStorage.setItem(storageKey, JSON.stringify({
+				destination,
+				source: location.href,
+				x: (bounds.left + bounds.width / 2) / innerWidth,
+				y: (bounds.top + bounds.height / 2) / innerHeight,
+			}));
+		} catch {
+			transition.skipTransition();
+			return;
+		}
+		markSnapshot(transition, 'outgoing');
+	});
+
+	window.addEventListener('pagereveal', event => {
+		const transition = event.viewTransition;
+		let origin;
+		try {
+			origin = JSON.parse(sessionStorage.getItem(storageKey) ?? 'null');
+			sessionStorage.removeItem(storageKey);
+		} catch {
+			transition?.skipTransition();
+			return;
+		}
+		if (!transition) return;
+		const previousUrl = window.navigation?.activation?.from?.url;
+		if (!origin || origin.destination !== location.href || (previousUrl && origin.source !== previousUrl) || reducedMotion.matches) {
+			transition.skipTransition();
+			return;
+		}
+
+		const x = Math.min(innerWidth, Math.max(0, origin.x * innerWidth));
+		const y = Math.min(innerHeight, Math.max(0, origin.y * innerHeight));
+		const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+		const edge = document.createElement('div');
+		edge.className = 'mode-reveal-edge';
+		edge.setAttribute('aria-hidden', 'true');
+		document.body?.append(edge);
+		root.style.setProperty('--mode-reveal-origin', `${x}px ${y}px`);
+		root.style.setProperty('--mode-reveal-radius', `${Math.ceil(radius) + 2}px`);
+		if (root.dataset.portfolioView === 'studio' && location.hash === '#intro') root.setAttribute('data-mode-entry', '');
+		reveal = transition;
+		markSnapshot(transition, 'incoming');
+		transition.finished.then(() => {
+			edge.remove();
+			if (reveal !== transition) return;
+			reveal = undefined;
+			root.style.removeProperty('--mode-reveal-origin');
+			root.style.removeProperty('--mode-reveal-radius');
+		});
+	});
+})();
+</script>

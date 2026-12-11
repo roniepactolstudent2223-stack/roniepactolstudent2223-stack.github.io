@@ -10,12 +10,11 @@
 	gap: clamp(1.1rem, 2.4vw, 2.3rem);
 	min-width: 0;
 	padding: clamp(1.05rem, 2.6vw, 2.8rem);
-	border-radius: clamp(1rem, 2vw, 2rem);
-	background: var(--color-surface);
-	box-shadow: 0 20px 58px #0b081850;
+	border-radius: 0.45rem;
+	background: linear-gradient(145deg, #342a44, #241c32 72%);
+	box-shadow: 0 0.8rem 0 -0.5rem #191025, 0 1.35rem 2.8rem -0.65rem #0b0718aa;
 }
 
-.studio-project-card:nth-child(2n + 3) { background: #292137; }
 .studio-project-with-screens, .studio-project-featured, .studio-project-card:last-child { grid-column: 1 / -1; }
 .studio-project-featured {
 	grid-template: "heading cover" auto "intro cover" auto "body body" auto / minmax(0, 0.92fr) minmax(0, 1.15fr);
@@ -30,7 +29,7 @@
 .studio-project-heading { display: grid; align-self: end; gap: 0.65rem; }
 .studio-project-intro { display: grid; gap: 0.62rem; }
 .studio-project-card h3 {
-	font: 750 clamp(1.8rem, 3.4vw, 3.75rem)/0.99 var(--studio-display);
+	font: 500 clamp(2.1rem, 3.6vw, 4.2rem)/0.99 var(--studio-editorial);
 	letter-spacing: -0.049em;
 	text-wrap: balance;
 }
@@ -39,59 +38,67 @@
 .studio-project-intro .studio-project-context { color: #c5bad5; font-size: 0.95rem; }
 .studio-project-intro .studio-actions { margin: 0.25rem 0 0; }
 .studio-project-stack { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; list-style: none; }
-.studio-project-stack li { padding: 0.28rem 0.66rem; border: 1px solid #c9b6ed62; border-radius: 100vw; color: var(--color-ink); font-size: 0.84rem; }
+.studio-project-stack li { padding: 0.28rem 0.66rem; border-radius: 100vw; background: #d8c2ff17; color: var(--color-ink); font-size: 0.84rem; }
 
-.studio-project-shot { display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; min-width: 0; border-radius: 0.85rem; background: #171221; }
-.studio-project-shot a { display: grid; place-items: center; min-height: 0; }
-.studio-project-shot a:focus-visible { z-index: 1; outline-offset: -4px; }
+.studio-project-shot { display: grid; align-content: start; min-width: 0; }
+.studio-project-shot a { display: grid; justify-items: center; min-width: 0; }
+.studio-project-shot a:is(:hover, :focus-visible) { z-index: 1; }
 .studio-project-shot img { width: 100%; height: auto; }
-.studio-project-shot figcaption { padding: 0.55rem 0.78rem; background: #3c3150; color: var(--color-ink); }
-.studio-project-cover { box-shadow: 0 16px 37px #0b081875; }
-.studio-project-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.65rem, 1.7vw, 1.5rem); align-items: stretch; }
-.studio-project-with-screens .studio-project-shot img { width: 100%; height: min(36dvh, 25rem); object-fit: contain; }
+.studio-project-shot img[data-lifted] { visibility: hidden; }
+.studio-project-shot figcaption { padding-block: 1rem 0.3rem; color: var(--color-muted); }
+.studio-project-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.05rem, 2.5vw, 2rem); align-items: start; }
+.studio-project-with-screens .studio-project-shot img { width: auto; max-height: min(39dvh, 26rem); }
+.studio-project-dialog-gallery .studio-project-shot:first-child { grid-column: 1 / -1; }
+.studio-project-dialog-gallery .studio-project-shot:first-child img { width: auto; max-height: min(58dvh, 42rem); }
 
 .studio-project-workflow {
+	--step-gap: clamp(0.65rem, 1.5vw, 1.15rem);
 	padding: clamp(0.95rem, 2vw, 1.6rem);
-	border-radius: 1.05rem;
-	background: radial-gradient(ellipse at 100% 0, #5b4574, transparent 85%), #322940;
+	border-radius: 0.4rem;
+	background: radial-gradient(ellipse at 0 0, #684f7f7a, transparent 80%), #211a2e;
+	box-shadow: inset 0 0.55rem 1.55rem #0c071843;
 }
 .studio-project-workflow > p { color: var(--color-accent); }
 .studio-project-workflow ol {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0.48rem;
+	gap: var(--step-gap);
 	margin-top: 0.7rem;
 	padding: 0;
 	list-style: none;
 	counter-reset: project-step;
 }
 .studio-project-workflow li {
+	position: relative;
 	display: grid;
 	align-content: start;
-	gap: 0.35rem;
-	padding: 0.65rem;
-	border-radius: 0.55rem;
-	background: #191222af;
+	gap: 0.55rem;
+	min-width: 0;
+	padding: clamp(0.65rem, 1.2vw, 1rem);
+	border-radius: 0.3rem;
+	background: linear-gradient(145deg, #594369, #352744 80%);
+	box-shadow: 0 0.6rem 1.05rem -0.45rem #0c071be0;
 	color: var(--color-ink);
-	font-size: clamp(0.84rem, 1.28vw, 1.12rem);
+	font-size: clamp(0.9rem, 1.28vw, 1.12rem);
 	font-weight: 600;
 	line-height: 1.25;
 	counter-increment: project-step;
 }
-.studio-project-workflow li::before { content: counter(project-step, decimal-leading-zero); color: var(--color-accent); font: 500 0.76rem/1 var(--studio-mono); }
+.studio-project-workflow li::before { content: counter(project-step, decimal-leading-zero) / ""; color: #e9ccff; font: 600 0.78rem/1 var(--studio-mono); }
+.studio-project-workflow li:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	inset: 50% auto auto 100%;
+	inline-size: var(--step-gap);
+	block-size: 2px;
+	background: linear-gradient(90deg, #a87ccc, #e4c6ff);
+}
 
 .studio-project-body { display: grid; justify-items: start; gap: 1rem; }
-.studio-project-body h4 { margin: 0; font: 730 clamp(1.25rem, 1.9vw, 1.85rem)/1 var(--studio-display); letter-spacing: -0.035em; }
+.studio-project-body h4 { margin: 0; font: 500 clamp(1.45rem, 2.15vw, 2.2rem)/1 var(--studio-editorial); letter-spacing: -0.035em; }
 .studio-project-features {
-	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.65rem;
-	width: 100%;
-	margin: 0;
 }
-.studio-project-features > div { padding: 0.9rem; border-radius: 0.75rem; background: #ffffff12; }
-.studio-project-features dt { color: var(--color-accent); font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: 650; line-height: 1.23; }
-.studio-project-features dd { margin: 0.35rem 0 0; color: var(--color-muted); font-size: 0.99rem; line-height: 1.48; }
 .studio-project-card:not(.studio-project-featured, .studio-project-with-screens) .studio-project-features { grid-template-columns: minmax(0, 1fr); }
 .studio-project-card:last-child .studio-project-features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .studio-project-outcome { color: var(--color-muted); }
@@ -99,9 +106,21 @@
 .studio-project-body .studio-project-screens { width: 100%; }
 
 @media (prefers-reduced-motion: no-preference) {
-	.studio-project-shot img { transition: transform 550ms var(--studio-ease); }
-	.studio-project-shot a:is(:hover, :focus-visible) img { transform: scale(1.045); }
 	#projects[data-entered] .studio-project-cover { animation: studio-lift 420ms var(--studio-ease) both; }
+	@supports (animation-timeline: view(block)) {
+		.studio-project-workflow ol { view-timeline: --studio-workflow block; }
+		.studio-project-workflow li::after {
+			animation: var(--workflow-motion, studio-workflow-connect) linear both;
+			animation-timeline: --studio-workflow;
+			animation-range: entry 0% entry 65%;
+		}
+		.studio-project-workflow li:nth-child(2)::after { animation-range: entry 35% entry 100%; }
+	}
+}
+
+@keyframes studio-workflow-connect {
+	from { clip-path: inset(0 100% 0 0); }
+	to { clip-path: inset(0); }
 }
 
 @media (max-width: 900px) {
@@ -110,8 +129,20 @@
 }
 @media (max-width: 650px) {
 	.studio-project-screens, .studio-project-features, .studio-project-card:last-child .studio-project-features { grid-template-columns: minmax(0, 1fr); }
-	.studio-project-with-screens .studio-project-shot img { height: auto; }
+	.studio-project-with-screens .studio-project-shot img { max-height: none; }
 }
-@media (max-width: 380px) {
-	.studio-project-workflow li { padding: 0.5rem 0.3rem; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+	.studio-project-workflow { --workflow-motion: studio-workflow-connect-down; }
+	.studio-project-workflow ol { grid-template-columns: minmax(0, 1fr); }
+	.studio-project-workflow li { grid-template-columns: 2ch minmax(0, 1fr); align-items: baseline; }
+	.studio-project-workflow li:not(:last-child)::after {
+		inset: 100% auto auto 1rem;
+		inline-size: 2px;
+		block-size: var(--step-gap);
+		background: linear-gradient(#a87ccc, #e4c6ff);
+	}
+}
+@keyframes studio-workflow-connect-down {
+	from { clip-path: inset(0 0 100% 0); }
+	to { clip-path: inset(0); }
 }

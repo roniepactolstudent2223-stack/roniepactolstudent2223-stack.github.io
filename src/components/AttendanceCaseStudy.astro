@@ -1,6 +1,5 @@
 ---
 import { churchAttendance as project } from '../content/projects/church-attendance';
-import ScreenshotViewer from './ScreenshotViewer.astro';
 ---
 
 <article class="attendance-case">
@@ -33,13 +32,12 @@ import ScreenshotViewer from './ScreenshotViewer.astro';
 		<div class="screens-heading"><div><p class="field-label">Product views</p><h2 id="screens-title">Inside the system</h2></div><p>Four original images. Select a screenshot to inspect it at 100% size.</p></div>
 		<div class="screens-grid">{project.screenshots.map((screen, index) => <figure class:list={['screen-figure', { 'launch-figure': screen.id === 'launch' }]}>
 			<div class="screen-description"><div><p class="field-label">Screen {String(index + 1).padStart(2, '0')}</p><h3>{screen.title}</h3></div><p>{screen.caption}</p><a href={screen.src} data-screenshot data-title={screen.title} data-alt={screen.alt} data-width={screen.width} data-height={screen.height} target="_blank" rel="noopener noreferrer" aria-label={`View ${screen.title} at actual size`}>View at 100% <span aria-hidden="true">↗</span></a></div>
-			<a class="screen-image-link" href={screen.src} data-screenshot data-title={screen.title} data-alt={screen.alt} data-width={screen.width} data-height={screen.height} target="_blank" rel="noopener noreferrer" aria-label={`Inspect ${screen.title} at actual size`}><img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" /></a>
+			<a class="screen-image-link" href={screen.src} data-screenshot data-fit data-caption={screen.caption} data-title={screen.title} data-alt={screen.alt} data-width={screen.width} data-height={screen.height} target="_blank" rel="noopener noreferrer" aria-label={`Inspect ${screen.title} at actual size`}><img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" /></a>
 		</figure>)}</div>
 	</section>
 	<footer class="case-end"><a href="/projects/">← Back to projects</a><a href="/experience/#word-of-hope">My developer ministry role <span aria-hidden="true">↗</span></a></footer>
 </article>
 
-<ScreenshotViewer />
 
 <style>
 	.attendance-case { padding-block: 0 2.5rem; }

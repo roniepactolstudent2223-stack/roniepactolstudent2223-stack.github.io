@@ -19,7 +19,9 @@ import wilconOffice from '../../public/images/wilconDepotOffice.png';
 	<p class="experience-record">Ministry</p>
 	<div class="ministry-intro">
 	<figure class="ministry-photo">
-		<img src="/images/word-of-hope-1200.webp" srcset="/images/word-of-hope-600.webp 600w, /images/word-of-hope-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 2rem), 480px" width="1200" height="675" alt="Word of Hope Caloocan church building beside EDSA" class="church-image" decoding="async" />
+		<a class="experience-photo-link" href="/images/word-of-hope-1200.webp" target="_blank" rel="noopener noreferrer" data-screenshot data-fit data-title="Word of Hope Caloocan Church" data-width="1200" data-height="675" data-image-origin>
+			<img src="/images/word-of-hope-1200.webp" srcset="/images/word-of-hope-600.webp 600w, /images/word-of-hope-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 2rem), 480px" width="1200" height="675" alt="Word of Hope Caloocan church building beside EDSA" class="church-image" decoding="async" />
+		</a>
 	</figure>
 	<div class="experience-heading">
 		<div>
@@ -63,7 +65,9 @@ import wilconOffice from '../../public/images/wilconDepotOffice.png';
 		<summary aria-label="Responsibilities & photos at Wilcon Depot"><span>Responsibilities &amp; photos</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h12" /><path class="disclosure-plus" d="M10 4v12" /></svg></summary>
 		<div class="experience-body">
 			<div class="experience-image-wrap">
-				<Image src={wilconOffice} widths={[480, 800, 1200]} sizes="(max-width: 760px) calc(100vw - 2rem), 420px" format="webp" alt="Wilcon Depot office" class="experience-image" loading="lazy" />
+				<a class="experience-photo-link" href="/images/wilconDepotOffice.png" target="_blank" rel="noopener noreferrer" data-screenshot data-fit data-title="Wilcon Depot office" data-width={wilconOffice.width} data-height={wilconOffice.height} data-image-origin>
+					<Image src={wilconOffice} widths={[480, 800, 1200]} sizes="(max-width: 760px) calc(100vw - 2rem), 420px" format="webp" alt="Wilcon Depot office" class="experience-image" loading="lazy" />
+				</a>
 			</div>
 			<div class="experience-details">
 				<ul class="experience-list">
@@ -97,8 +101,8 @@ import wilconOffice from '../../public/images/wilconDepotOffice.png';
 			<div>
 				<a class="organization-link" href="https://www.jollibee.com.ph/" target="_blank" rel="noopener noreferrer">Jollibee Philippines <span aria-hidden="true">↗</span></a>
 				<div class="service-photos">
-					<figure><a href="/images/JollibbeeSelfie.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Ronie’s Jollibee uniform photo at original size"><img src="/images/JollibbeeSelfie.webp" width="562" height="749" alt="Ronie wearing his Jollibee service crew uniform." loading="lazy" decoding="async" /></a><figcaption>In uniform</figcaption></figure>
-					<figure><a href="/images/Jollibee.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the Jollibee restaurant photo at original size"><img src="/images/Jollibee.webp" width="250" height="187" alt="Exterior of a Jollibee restaurant." loading="lazy" decoding="async" /></a><figcaption>Jollibee restaurant</figcaption></figure>
+					<figure><a href="/images/JollibbeeSelfie.webp" target="_blank" rel="noopener noreferrer" data-screenshot data-fit data-title="In uniform"><img src="/images/JollibbeeSelfie.webp" width="562" height="749" alt="Ronie wearing his Jollibee service crew uniform." loading="lazy" decoding="async" /></a><figcaption>In uniform</figcaption></figure>
+					<figure><a href="/images/Jollibee.webp" target="_blank" rel="noopener noreferrer" data-screenshot data-fit data-title="Jollibee restaurant"><img src="/images/Jollibee.webp" width="250" height="187" alt="Exterior of a Jollibee restaurant." loading="lazy" decoding="async" /></a><figcaption>Jollibee restaurant</figcaption></figure>
 				</div>
 			</div>
 			<ul class="experience-list">
@@ -184,13 +188,15 @@ import wilconOffice from '../../public/images/wilconDepotOffice.png';
 	.service-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 0.75rem; max-width: 30rem; margin-top: 0.75rem; }
 	.service-photos figure { min-width: 0; margin: 0; }
 	.service-photos a { display: block; }
+	.experience-photo-link { display: block; overflow: hidden; }
+	.experience-photo-link:focus-visible { outline-offset: -3px; }
 	.service-photos img { display: block; width: 100%; height: auto; }
 	.service-photos figure:last-child img { max-width: 250px; }
 	.service-photos figcaption { padding-top: 0.5rem; color: var(--color-muted); font-family: var(--font-label); font-size: var(--text-label); line-height: 1.6; }
 
 	.experience-sheet { box-sizing: border-box; position: fixed; inset: 0 0 0 auto; width: min(calc(100% - 0.75rem), 32rem); max-width: none; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--color-border); border-radius: 0.65rem 0 0 0.65rem; background: var(--color-paper); color: var(--color-ink); overflow: hidden; box-shadow: -1rem 0 3rem #0002; }
 	.experience-sheet[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
-	.experience-sheet::backdrop { background: rgb(20 22 23 / 55%); }
+	.experience-sheet::backdrop { background: rgb(20 22 23 / 55%); backdrop-filter: blur(6px); }
 	:global(html:has(.experience-sheet[open])) { overflow: hidden; }
 	.sheet-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: max(0.375rem, env(safe-area-inset-top)) 1rem 0.375rem; background: var(--color-sage); }
 	.sheet-toolbar p { margin: 0; color: var(--color-muted); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }

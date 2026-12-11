@@ -3,9 +3,9 @@ import { chapters } from './chapters';
 ---
 
 <header class="studio-header">
-	<a class="studio-brand" href="#intro" aria-label="Ronie Pactol Studio, intro"><span aria-hidden="true">✳</span><strong>Ronie<span class="studio-brand-last"> Pactol</span></strong></a>
+	<a class="studio-brand" href="#intro" aria-label="Ronie Pactol Studio, intro"><span aria-hidden="true">✳</span>Ronie Pactol</a>
 	<nav class="studio-nav" aria-label="Studio chapters">
 		{chapters.map(chapter => <a href={`#${chapter.id}`} data-studio-chapter>{chapter.label}</a>)}
 	</nav>
-	<a class="studio-exit" data-studio-exit href="/"><span aria-hidden="true">↖</span> Classic<span class="studio-exit-mode"> mode</span></a>
+	<a class="studio-exit" data-mode-switch href="/"><span aria-hidden="true">↖</span>Classic mode</a>
 </header>

@@ -1,43 +1,65 @@
 @view-transition {
 	navigation: auto;
-	types: portfolio-mode;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	html:active-view-transition-type(portfolio-mode) {
-		--mode-direction: -1;
-		--mode-edge: inset(0 100% 0 0);
+	html[data-mode-reveal] {
+		--mode-duration: 820ms;
+		--mode-ease: cubic-bezier(0.33, 0.3, 0.25, 1);
+		--mode-depth: clamp(3.5rem, 8vw, 7rem);
+		--mode-shutter: #1b151a;
+		--mode-edge-light: #594035;
+	}
+	html[data-mode-reveal][data-portfolio-view="studio"] {
+		--mode-shutter: #140e24;
+		--mode-edge-light: #483158;
+	}
+	html[data-mode-reveal="outgoing"] { view-transition-name: mode-outgoing !important; }
+	html[data-mode-reveal="incoming"] { view-transition-name: mode-incoming !important; }
+	html[data-mode-reveal]:not([data-portfolio-view="studio"]) [data-astro-transition-scope] {
+		view-transition-name: none !important;
+	}
+	.mode-reveal-edge {
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		pointer-events: none;
+		view-transition-name: mode-edge;
 	}
 
-	html[data-portfolio-view="studio"]:active-view-transition-type(portfolio-mode) {
-		--mode-direction: 1;
-		--mode-edge: inset(0 0 0 100%);
+	html[data-mode-reveal]::view-transition {
+		pointer-events: none;
 	}
 
-	html:active-view-transition-type(portfolio-mode)::view-transition-group(root) {
-		animation-duration: 430ms;
+	html[data-mode-reveal]::view-transition-group(*) {
+		animation: none;
 	}
 
-	html:active-view-transition-type(portfolio-mode)::view-transition-old(root) {
+	html[data-mode-reveal]::view-transition-old(mode-outgoing),
+	html[data-mode-reveal]::view-transition-new(mode-incoming),
+	html[data-mode-reveal]::view-transition-new(mode-edge) {
 		animation: none;
 		mix-blend-mode: normal;
 	}
 
-	html:active-view-transition-type(portfolio-mode)::view-transition-new(root) {
-		animation: mode-arrive 430ms cubic-bezier(0.25, 0.8, 0.25, 1) both;
-		mix-blend-mode: normal;
+	html[data-mode-reveal]::view-transition-group(mode-edge) {
+		z-index: 1;
+		background: radial-gradient(circle at var(--mode-reveal-origin),
+			var(--mode-shutter) 20%, var(--mode-edge-light) 100%);
+		animation: mode-shutter var(--mode-duration) var(--mode-ease) both;
+	}
+	html[data-mode-reveal]::view-transition-group(mode-incoming) { z-index: 2; }
+	html[data-mode-reveal]::view-transition-new(mode-incoming) {
+		animation: mode-reveal var(--mode-duration) var(--mode-ease) both;
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	html::view-transition-group(root),
-	html::view-transition-old(root),
-	html::view-transition-new(root) {
-		animation-duration: 0s;
-	}
+@keyframes mode-reveal {
+	from { clip-path: circle(0px at var(--mode-reveal-origin)); }
+	to { clip-path: circle(var(--mode-reveal-radius) at var(--mode-reveal-origin)); }
 }
 
-@keyframes mode-arrive {
-	from { clip-path: var(--mode-edge); transform: translateX(calc(6% * var(--mode-direction))); }
-	to { clip-path: inset(0); transform: none; }
+@keyframes mode-shutter {
+	from { clip-path: circle(12px at var(--mode-reveal-origin)); }
+	to { clip-path: circle(calc(var(--mode-reveal-radius) + var(--mode-depth)) at var(--mode-reveal-origin)); }
 }

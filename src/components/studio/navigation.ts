@@ -7,7 +7,6 @@ const previous = controls.querySelector<HTMLButtonElement>('[data-studio-prev]')
 const next = controls.querySelector<HTMLButtonElement>('[data-studio-next]')!;
 const status = controls.querySelector<HTMLElement>('[data-studio-status]')!;
 const announcement = controls.querySelector<HTMLElement>('[data-studio-announcement]')!;
-const exit = document.querySelector<HTMLAnchorElement>('[data-studio-exit]')!;
 const chapterLinks = document.querySelectorAll<HTMLAnchorElement>('[data-studio-chapter]');
 const chapterNav = document.querySelector<HTMLElement>('.studio-nav')!;
 const dust = document.querySelector<HTMLElement>('.studio-dissolve-dust')!;
@@ -50,7 +49,6 @@ function updateScene(position: number) {
 	current = position;
 	const chapter = chapters[position];
 	document.body.dataset.scene = chapter.id;
-	exit.href = chapter.classicUrl;
 	status.textContent = sceneLabel(position);
 	chapterLinks.forEach(link => {
 		if (link.hash === hashFor(position)) link.setAttribute('aria-current', 'location');
@@ -90,6 +88,7 @@ function finishScroll() {
 	const position = visibleIndex();
 	if (settled !== position) {
 		panels[settled]?.removeAttribute('data-entered');
+		if (settled === 0) document.documentElement.removeAttribute('data-mode-entry');
 		panels[position].style.setProperty('--studio-enter-turn', position < settled ? '-7deg' : '7deg');
 		panels[position].setAttribute('data-entered', '');
 		settled = position;

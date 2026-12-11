@@ -56,7 +56,7 @@
 	text-decoration: none;
 }
 .studio-chapter-end .studio-kicker { display: block; }
-.studio-chapter-end strong { display: block; margin-top: 0.35rem; font: 800 clamp(1.7rem, 4vw, 3.7rem)/1 var(--studio-display); letter-spacing: -0.045em; }
+.studio-chapter-end strong { display: block; margin-top: 0.35rem; font: 500 clamp(1.9rem, 4vw, 3.7rem)/1 var(--studio-editorial); letter-spacing: -0.045em; }
 .studio-chapter-end > span:last-child {
 	display: grid;
 	place-items: center;
@@ -69,36 +69,18 @@
 }
 .studio-chapter-end:hover { border-color: var(--color-accent); }
 
-.studio-project-card, .studio-role, .studio-event, .studio-education, .studio-contact .message-form {
+.studio-education, .studio-contact .message-form {
 	box-shadow: inset 0 1px #ddc6ff23, 0 0.82rem 0 -0.48rem #100b1c, 0 1.2rem 2.9rem #08061065;
 }
 .studio-education, .studio-contact .message-form {
 	background-image: radial-gradient(ellipse at 100% 0%, #59416e73, transparent 70%);
 }
 
-.studio-certificate-list a {
-	border: 1px solid #dcc7f628;
-	box-shadow: inset 0 1px #eedaff27, 0 0.75rem 0 -0.43rem #130c20, 0 1.2rem 2rem #0b061a8a;
-}
-.studio-certificate-preview {
-	perspective: 1100px;
-	background:
-		repeating-linear-gradient(140deg, #e2d2f817 0 1px, transparent 1px 1.4rem),
-		linear-gradient(135deg, #1c1628, #4a395b);
-}
-.studio-certificate-preview img {
-	filter: drop-shadow(0 0.38rem 0.36rem #0d061a9c);
-	transform: translateZ(14px);
-}
-.studio-project-shot {
-	border: 1px solid #d9c5f146;
-	box-shadow: 0 0.55rem 0 -0.28rem #110b20, 0 0.7rem 1.9rem #100a1d86;
-}
 
 @media (prefers-reduced-motion: no-preference) {
 	.studio-panel[data-entered] .studio-depth-shape { animation: studio-orbit-arrive 4.5s var(--studio-ease) both; }
-	.studio-certificate-preview img, .studio-chapter-end > span:last-child { transition: transform 600ms var(--studio-ease); }
-	.studio-certificate-list a:is(:hover, :focus-visible) .studio-certificate-preview img { transform: rotateY(-9deg) rotateX(4deg) translateZ(29px) scale(0.98); }
+	html[data-mode-entry] #intro .studio-depth-shape { animation: none; }
+	.studio-chapter-end > span:last-child { transition: transform 600ms var(--studio-ease); }
 	.studio-chapter-end:is(:hover, :focus-visible) > span:last-child { transform: translateX(0.2rem) rotate(-9deg); }
 }
 @keyframes studio-orbit-arrive {

@@ -6,6 +6,7 @@ import schedules from '../../../public/images/ProjectAttendanceSchedule.png';
 import { churchAttendance } from '../../content/projects/church-attendance';
 import { writtenProjects } from '../../content/projects/written-projects';
 import ProjectDialog from './ProjectDialog.astro';
+import ProjectImageViewer from './ProjectImageViewer.astro';
 import './projects.css';
 
 const attendanceUrl = '/projects/church-attendance/';
@@ -33,8 +34,8 @@ const workflows: Record<string, string[]> = {
 			<h3 id="studio-attendance-title">{churchAttendance.title}</h3>
 		</div>
 		<figure class="studio-project-shot studio-project-cover">
-			<a href={`${attendanceUrl}#project-screens`} data-studio-detail="studio-detail-church-attendance" aria-label="View attendance system screenshots and case study">
-				<Image src={dashboard} widths={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 91vw, 52vw" format="webp" alt={churchAttendance.screenshots[0].alt} loading="eager" decoding="sync" />
+			<a data-studio-tilt data-project-image={churchAttendance.screenshots[0].title} data-project-caption={churchAttendance.screenshots[0].caption} href={churchAttendance.screenshots[0].src} target="_blank" rel="noopener noreferrer">
+				<Image class="studio-paper-print" src={dashboard} widths={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 91vw, 52vw" format="webp" alt={churchAttendance.screenshots[0].alt} loading="lazy" decoding="async" fetchpriority="low" />
 			</a>
 			<figcaption class="studio-mono">{churchAttendance.screenshots[0].title}</figcaption>
 		</figure>
@@ -50,7 +51,7 @@ const workflows: Record<string, string[]> = {
 		</div>
 		<div class="studio-project-body">
 			<h4>What it does</h4>
-			<dl class="studio-project-features">
+			<dl class="studio-project-features studio-feature-notes">
 				{churchAttendance.features.map(feature => (
 					<div><dt>{feature.title}</dt><dd>{feature.description}</dd></div>
 				))}
@@ -58,8 +59,8 @@ const workflows: Record<string, string[]> = {
 			<div class="studio-project-screens">
 				{churchAttendance.screenshots.slice(1, 3).map((screen, index) => (
 					<figure class="studio-project-shot">
-						<a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`View full ${screen.title.toLowerCase()} screenshot (new tab)`}>
-							<Image src={attendanceImages[index]} widths={[480, 800, 1200]} sizes="(max-width: 650px) 90vw, 43vw" format="webp" alt={screen.alt} loading="eager" decoding="sync" />
+						<a data-studio-tilt data-project-image={screen.title} data-project-caption={screen.caption} href={screen.src} target="_blank" rel="noopener noreferrer">
+							<Image class="studio-paper-print" src={attendanceImages[index]} widths={[480, 800, 1200]} sizes="(max-width: 650px) 90vw, 43vw" format="webp" alt={screen.alt} loading="lazy" decoding="async" fetchpriority="low" />
 						</a>
 						<figcaption class="studio-mono">{screen.title}</figcaption>
 					</figure>
@@ -81,8 +82,8 @@ const workflows: Record<string, string[]> = {
 				<div class="studio-project-screens">
 					{project.screenshots.map(screen => (
 						<figure class="studio-project-shot">
-							<a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`View full ${screen.title.toLowerCase()} screenshot (new tab)`}>
-								<img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} decoding="sync" />
+							<a data-studio-tilt data-project-image={screen.title} data-project-caption={screen.caption} href={screen.src} target="_blank" rel="noopener noreferrer">
+								<img class="studio-paper-print" src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" fetchpriority="low" />
 							</a>
 							<figcaption class="studio-mono">{screen.title}</figcaption>
 						</figure>
@@ -99,7 +100,7 @@ const workflows: Record<string, string[]> = {
 
 			<div class="studio-project-body">
 				<h4>What it does</h4>
-				<dl class="studio-project-features">
+				<dl class="studio-project-features studio-feature-notes">
 					{project.features.map(feature => (
 						<div><dt>{feature.title}</dt><dd>{feature.description}</dd></div>
 					))}
@@ -114,3 +115,5 @@ const workflows: Record<string, string[]> = {
 {projectDetails.map((project, index) => (
 	<ProjectDialog project={project} previousProject={projectDetails[index - 1]} nextProject={projectDetails[index + 1]} />
 ))}
+
+<ProjectImageViewer />

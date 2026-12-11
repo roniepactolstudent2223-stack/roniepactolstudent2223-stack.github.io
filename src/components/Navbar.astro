@@ -1,6 +1,4 @@
 ---
-import { studioUrl } from './studio/chapters';
-
 const isExperiencePage = Astro.url.pathname.startsWith('/experience');
 const isCommunityPage = Astro.url.pathname.startsWith('/community');
 const isProjectsPage = Astro.url.pathname.startsWith('/projects');
@@ -18,7 +16,7 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 			<a class:list={['nav-link', { 'is-active': isCertificatesPage }]} href="/certificates/" aria-current={isCertificatesPage ? 'page' : undefined}>Certificates</a>
 			<span class="nav-indicator" aria-hidden="true" hidden></span>
 		</div>
-		<a class="studio-switch" href={studioUrl(Astro.url.pathname)} data-astro-reload>
+		<a class="studio-switch" href="/studio/#intro" data-mode-switch data-astro-reload>
 			<span class="studio-switch-icon" aria-hidden="true">◫</span> Studio mode
 		</a>
 		<div class="mobile-nav-actions">
@@ -66,18 +64,10 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 </style>
 
 <script>
-	import { studioUrl } from './studio/chapters';
-
 	const navigation = document.querySelector<HTMLElement>('.nav-links');
-	const studioSwitch = document.querySelector<HTMLAnchorElement>('.studio-switch');
 	const indicator = navigation?.querySelector<HTMLElement>('.nav-indicator');
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	let indicatorMotion: Animation | undefined;
-
-	const updateStudioLink = () => {
-		if (studioSwitch) studioSwitch.href = studioUrl(window.location.pathname, window.location.hash);
-	};
-	window.addEventListener('hashchange', updateStudioLink);
 
 	const updateIndicator = (animate = false) => {
 		const active = navigation?.querySelector<HTMLElement>('.nav-link.is-active');
@@ -105,7 +95,6 @@ const isCertificatesPage = Astro.url.pathname.startsWith('/certificates');
 	};
 
 	document.addEventListener('astro:page-load', () => {
-		updateStudioLink();
 		const path = window.location.pathname;
 		document.querySelectorAll<HTMLAnchorElement>('.site-header .nav-link, .mobile-menu-panel a').forEach((link) => {
 			const href = link.getAttribute('href');

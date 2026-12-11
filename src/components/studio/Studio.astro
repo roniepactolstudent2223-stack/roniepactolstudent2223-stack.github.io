@@ -3,11 +3,13 @@ import Chapter from './Chapter.astro';
 import ExperienceGallery from './ExperienceGallery.astro';
 import StudioHeader from './StudioHeader.astro';
 import Projects from './Projects.astro';
+import ModeMotion from './ModeMotion.astro';
 import MessageForm from '../MessageForm.astro';
-import { certificates, driveUrl } from '../../content/certificates';
+import Certificates from './Certificates.astro';
 import CommunityGallery from './CommunityGallery.astro';
 import { githubUrl, linkedinUrl, resumeUrl } from '../../content/site';
 import '../../styles/fonts.css';
+import '../../styles/image-flight.css';
 import './mode-transition.css';
 import './studio.css';
 import './dissolve.css';
@@ -29,13 +31,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 		<meta name="theme-color" content="#12101a" />
 		<link rel="canonical" href={canonical.href} />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-		<link rel="preload" href="/fonts/bricolage-grotesque-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/newsreader-latin-italic-400.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/images/studio-chrome-asterisk.webp" as="image" fetchpriority="high" />
 		<title>{title}</title>
+		<ModeMotion />
 	</head>
 	<body class="studio">
 		<a class="studio-skip" href="#studio-track">Skip to chapter content</a>
 		<StudioHeader />
-		<div class="studio-cursor" aria-hidden="true" data-studio-cursor></div>
 		<div class="studio-dissolve" aria-hidden="true" data-studio-dissolve>
 			<div class="studio-dissolve-dust">
 				{Array.from({ length: 30 }, (_, index) => (
@@ -76,25 +80,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 			</Chapter>
 
 			<Chapter id="certificates">
-				<header class="studio-heading">
-					<h2 id="studio-title-certificates">Certificates<span>.</span></h2>
-					<p>Course completions, training, and qualifications.</p>
-				</header>
-				<ul class="studio-certificate-list">
-					{certificates.map(certificate => (
-						<li>
-							<a href={driveUrl(certificate.id)} target="_blank" rel="noopener noreferrer" aria-labelledby={`studio-certificate-${certificate.id}`}>
-								<span class="studio-certificate-preview">
-									<img src={`/images/studio/certificates/${certificate.id}.webp`} width="900" height="650" alt={`${certificate.title} certificate preview`} loading="lazy" decoding="async" />
-								</span>
-								<span class="studio-certificate-meta">
-									<span><strong id={`studio-certificate-${certificate.id}`}>{certificate.title}</strong><small>{certificate.issuer ?? certificate.kind}{certificate.date && ` · ${certificate.date}`}</small></span>
-									<span class="studio-mono">{certificate.fileType} <span aria-hidden="true">↗</span></span>
-								</span>
-							</a>
-						</li>
-					))}
-				</ul>
+				<Certificates />
 			</Chapter>
 
 			<Chapter id="contact">
@@ -129,7 +115,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 			</div>
 		</footer>
 		<script src="./navigation.ts"></script>
-		<script src="./cursor.ts"></script>
+		<script src="./photo-tilt.ts"></script>
 		<script src="./dialogs.ts"></script>
 	</body>
 </html>

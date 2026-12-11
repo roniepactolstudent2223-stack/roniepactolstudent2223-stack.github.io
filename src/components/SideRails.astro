@@ -52,10 +52,12 @@ const updated = new Date().toLocaleDateString('en-PH', { month: 'long', year: 'n
 	{showFeatured && (
 		<>
 			<p class="field-label">Featured work</p>
-			<a class="rail-card" href="/projects/church-attendance/">
-				<Image src={dashboard} width={352} alt="Church Attendance and Management System dashboard" format="webp" loading="lazy" />
-				<span>{churchAttendance.title}</span>
-			</a>
+			<div class="rail-card">
+				<a href={churchAttendance.screenshots[0].src} target="_blank" rel="noopener noreferrer" data-screenshot data-fit data-title={churchAttendance.screenshots[0].title} data-caption={churchAttendance.screenshots[0].caption} data-width={churchAttendance.screenshots[0].width} data-height={churchAttendance.screenshots[0].height}>
+					<Image src={dashboard} width={352} alt="Church Attendance and Management System dashboard" format="webp" loading="lazy" />
+				</a>
+				<a class="rail-card-title" href="/projects/church-attendance/">{churchAttendance.title}</a>
+			</div>
 		</>
 	)}
 	<p class="field-label">Elsewhere</p>
@@ -180,7 +182,7 @@ const updated = new Date().toLocaleDateString('en-PH', { month: 'long', year: 'n
 		.rail-text span { color: var(--color-muted); }
 		.rail-card { display: grid; gap: 0.4rem; line-height: 1.4; }
 		.rail-card img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); }
-		.rail-card:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
+		.rail-card-title:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 		.rail-status { display: flex; gap: 0.5rem; margin: 0; line-height: 1.5; }
 		.rail-dot { flex: none; width: 0.5rem; height: 0.5rem; margin-top: 0.5rem; border-radius: 50%; background: var(--color-olive); }
 		.rail-time { margin: 0; font: 500 1.25rem/1.3 var(--font-display); }

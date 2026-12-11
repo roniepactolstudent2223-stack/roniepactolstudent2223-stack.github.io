@@ -29,6 +29,20 @@ const dialogId = `studio-detail-${project.slug}`;
 				{project.liveUrl && <a class="studio-text-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live system <span aria-hidden="true">↗</span></a>}
 			</header>
 
+			{project.screenshots?.length && <section class="studio-dialog-section">
+				<h3>Screenshots</h3>
+				<div class="studio-project-screens studio-project-dialog-gallery">
+					{project.screenshots.map(screen => (
+						<figure class="studio-project-shot">
+							<a data-project-image={screen.title} data-project-caption={screen.caption} href={screen.src} target="_blank" rel="noopener noreferrer">
+								<img class="studio-paper-print" src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" />
+							</a>
+							<figcaption>{screen.caption}</figcaption>
+						</figure>
+					))}
+				</div>
+			</section>}
+
 			<div class="studio-dialog-outcome">
 				<h3>Outcome</h3>
 				<p>{project.outcome}</p>
@@ -43,7 +57,7 @@ const dialogId = `studio-detail-${project.slug}`;
 
 			<section class="studio-dialog-section">
 				<h3>{project.experienceUrl ? 'My contributions' : 'What I built'}</h3>
-				<dl class="studio-project-features">
+				<dl class="studio-project-features studio-feature-notes">
 					{project.features.map(feature => <div><dt>{feature.title}</dt><dd>{feature.description}</dd></div>)}
 				</dl>
 			</section>
@@ -51,18 +65,5 @@ const dialogId = `studio-detail-${project.slug}`;
 			{project.slug === 'treasury-collection-deposit' && <TreasuryDemo />}
 			{project.slug === 'ofb-sampling-automation' && <OfbValidator />}
 
-			{project.screenshots?.length && <section class="studio-dialog-section">
-				<h3>Screenshots</h3>
-				<div class="studio-project-screens">
-					{project.screenshots.map(screen => (
-						<figure class="studio-project-shot">
-							<a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size ${screen.title} image (new tab)`}>
-								<img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" />
-							</a>
-							<figcaption>{screen.caption}</figcaption>
-						</figure>
-					))}
-				</div>
-			</section>}
 			{project.experienceUrl && <a class="studio-text-link" href="#experience" data-studio-dialog-chapter>My role at Wilcon Depot <span aria-hidden="true">→</span></a>}
 </StudioDialog>

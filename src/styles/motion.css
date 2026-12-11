@@ -73,36 +73,36 @@
 }
 
 /* Keep native modal focus, Escape, and dismissal immediate. CSS owns the visuals. */
-:is(.contact-modal, .screenshot-viewer, .experience-sheet) {
+:is(.contact-modal, .experience-sheet) {
 	opacity: 0;
 	transition: opacity var(--motion-fast), transform var(--motion-panel) var(--motion-ease), display var(--motion-panel), overlay var(--motion-panel);
 	transition-behavior: allow-discrete;
 }
 
-:is(.contact-modal, .screenshot-viewer, .experience-sheet)[open] { opacity: 1; }
-:is(.contact-modal, .screenshot-viewer, .experience-sheet):not([open]) { pointer-events: none; }
+:is(.contact-modal, .experience-sheet)[open] { opacity: 1; }
+:is(.contact-modal, .experience-sheet):not([open]) { pointer-events: none; }
 
-:is(.contact-modal, .screenshot-viewer, .experience-sheet)::backdrop {
+:is(.contact-modal, .experience-sheet)::backdrop {
 	opacity: 0;
 	transition: opacity var(--motion-fast), display var(--motion-panel), overlay var(--motion-panel);
 	transition-behavior: allow-discrete;
 }
 
-:is(.contact-modal, .screenshot-viewer, .experience-sheet)[open]::backdrop { opacity: 1; }
+:is(.contact-modal, .experience-sheet)[open]::backdrop { opacity: 1; }
 
 @starting-style {
-	:is(.contact-modal, .screenshot-viewer, .experience-sheet)[open],
-	:is(.contact-modal, .screenshot-viewer, .experience-sheet)[open]::backdrop { opacity: 0; }
+	:is(.contact-modal, .experience-sheet)[open],
+	:is(.contact-modal, .experience-sheet)[open]::backdrop { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	:is(.contact-modal, .screenshot-viewer) { transform: translateY(12px); }
-	:is(.contact-modal, .screenshot-viewer)[open] { transform: none; }
+	.contact-modal { transform: translateY(12px); }
+	.contact-modal[open] { transform: none; }
 	.experience-sheet { transform: translateX(100%); }
 	.experience-sheet[open] { transform: none; }
 
 	@starting-style {
-		:is(.contact-modal, .screenshot-viewer)[open] { transform: translateY(12px); }
+		.contact-modal[open] { transform: translateY(12px); }
 		.experience-sheet[open] { transform: translateX(100%); }
 	}
 }
@@ -129,8 +129,8 @@
 
 @media (prefers-reduced-motion: reduce) {
 	:where(.experience-disclosure, .event-context, .other-contact-methods, .attachments, .mobile-menu)::details-content,
-	:is(.contact-modal, .screenshot-viewer, .experience-sheet),
-	:is(.contact-modal, .screenshot-viewer, .experience-sheet)::backdrop,
+	:is(.contact-modal, .experience-sheet),
+	:is(.contact-modal, .experience-sheet)::backdrop,
 	.experience-disclosure summary svg,
 	.mobile-menu summary svg {
 		transition: none;

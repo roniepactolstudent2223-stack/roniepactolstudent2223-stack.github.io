@@ -1,6 +1,5 @@
 ---
 import { writtenProjects, type WrittenProject } from '../content/projects/written-projects';
-import ScreenshotViewer from './ScreenshotViewer.astro';
 interface Props { project: WrittenProject; }
 const { project } = Astro.props;
 const nextProject = writtenProjects[(writtenProjects.findIndex(item => item.slug === project.slug) + 1) % writtenProjects.length];
@@ -41,7 +40,7 @@ const nextProject = writtenProjects[(writtenProjects.findIndex(item => item.slug
 			<h2 id="project-screens-title">Screens</h2>
 			{project.screenshots.map(screen => (
 				<figure>
-					<a href={screen.src} data-screenshot data-title={screen.title} data-alt={screen.alt} data-width={screen.width} data-height={screen.height} target="_blank" rel="noopener noreferrer" aria-label={`Inspect ${screen.title} at actual size`}><img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" /></a>
+					<a href={screen.src} data-screenshot data-fit data-caption={screen.caption} data-title={screen.title} data-alt={screen.alt} data-width={screen.width} data-height={screen.height} target="_blank" rel="noopener noreferrer" aria-label={`Inspect ${screen.title} at actual size`}><img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} loading="lazy" decoding="async" /></a>
 					<figcaption>{screen.caption}</figcaption>
 				</figure>
 			))}
@@ -50,7 +49,6 @@ const nextProject = writtenProjects[(writtenProjects.findIndex(item => item.slug
 	<nav class="next-project" aria-label="Continue exploring projects"><p class="field-label">Next project</p><a href={`/projects/${nextProject.slug}/`}><span>{nextProject.title}</span><span aria-hidden="true">→</span></a></nav>
 	<footer class="project-footer"><a href="/projects/">← Back to projects</a>{project.experienceUrl && <a href={project.experienceUrl}>My role at Wilcon Depot <span aria-hidden="true">↗</span></a>}</footer>
 </article>
-{project.screenshots && <ScreenshotViewer />}
 
 <style>
 	.written-project { max-width: 68rem; margin-inline: auto; padding-block: 0 2.5rem; }

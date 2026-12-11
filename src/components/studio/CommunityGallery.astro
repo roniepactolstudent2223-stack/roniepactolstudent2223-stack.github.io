@@ -11,10 +11,11 @@ const entries = events.map(event => ({ id: `studio-event-${event.id}`, title: ev
 </header>
 <div class="studio-community">
 	{events.map((event, index) => (
-		<article class="studio-event studio-detail-card">
-			<a class="studio-event-photo" href={`/community/#${event.id}`} data-studio-detail={entries[index].id} aria-label={`View ${event.title} and its photo`}>
-				<img src={`/images/${event.image}-800.webp`} srcset={`/images/${event.image}-800.webp 800w, /images/${event.image}-1600.webp 1600w`} sizes={index === 0 ? '(max-width: 800px) 90vw, 48vw' : '(max-width: 800px) 90vw, 25vw'} width="800" height="450" alt={event.alt} loading="lazy" decoding="async" />
-				<span aria-hidden="true">↗</span>
+		<article class="studio-event">
+			<a class="studio-event-photo" href={`/community/#${event.id}`} data-studio-tilt data-studio-detail={entries[index].id} aria-label={`View ${event.title} and its photo`}>
+				<span class="studio-event-float">
+					<img src={`/images/${event.image}-800.webp`} srcset={`/images/${event.image}-800.webp 800w, /images/${event.image}-1600.webp 1600w`} sizes="(max-width: 600px) 90vw, (max-width: 980px) 45vw, 34vw" width="800" height="450" alt={event.alt} data-detail-origin loading="lazy" decoding="async" fetchpriority="low" />
+				</span>
 			</a>
 			<div class="studio-event-copy">
 				<time class="studio-kicker studio-mono" datetime={event.datetime}>{event.date}</time>
@@ -28,21 +29,80 @@ const entries = events.map(event => ({ id: `studio-event-${event.id}`, title: ev
 
 {events.map((event, index) => (
 	<StudioDialog id={entries[index].id} label="Community" kind="community" previousEntry={entries[index - 1]} nextEntry={entries[index + 1]}>
-		<header class="studio-dialog-heading">
-			<time class="studio-kicker studio-mono" datetime={event.datetime}>{event.date}</time>
-			<h2 id={`${entries[index].id}-title`}>{event.title}</h2>
-			<p>{event.description}</p>
-		</header>
-		<figure class="studio-dialog-photo studio-event-large-photo">
-			<a href={`/images/${event.image}-1600.webp`} target="_blank" rel="noopener noreferrer" aria-label="Open the original group photo (new tab)">
-				<img src={`/images/${event.image}-1600.webp`} srcset={`/images/${event.image}-800.webp 800w, /images/${event.image}-1600.webp 1600w`} sizes="(max-width: 1070px) 88vw, 990px" width="1600" height="900" alt={event.alt} loading="lazy" decoding="async" />
-			</a>
-			<figcaption>Group photo <span aria-hidden="true">↗</span></figcaption>
-		</figure>
-		<section class="studio-dialog-section">
-			<h3>About the gathering</h3>
-			<p>{event.context}</p>
-			<dl class="studio-dialog-facts"><div><dt>{event.supportLabel}</dt><dd>{event.supporters}</dd></div></dl>
-		</section>
+		<div class="studio-community-detail">
+			<figure class="studio-dialog-photo studio-event-large-photo">
+				<a href={`/images/${event.image}-1600.webp`} target="_blank" rel="noopener noreferrer" aria-label="Open the original group photo (new tab)">
+					<img src={`/images/${event.image}-1600.webp`} srcset={`/images/${event.image}-800.webp 800w, /images/${event.image}-1600.webp 1600w`} sizes="(max-width: 760px) 88vw, 52vw" width="1600" height="900" alt={event.alt} data-detail-image loading="lazy" decoding="async" fetchpriority="low" />
+				</a>
+				<figcaption>Group photo <span aria-hidden="true">↗</span></figcaption>
+			</figure>
+			<div>
+				<header class="studio-dialog-heading">
+					<time class="studio-kicker studio-mono" datetime={event.datetime}>{event.date}</time>
+					<h2 id={`${entries[index].id}-title`}>{event.title}</h2>
+					<p>{event.description}</p>
+				</header>
+				<section class="studio-dialog-section">
+					<h3>About the gathering</h3>
+					<p>{event.context}</p>
+					<dl class="studio-dialog-facts"><div><dt>{event.supportLabel}</dt><dd>{event.supporters}</dd></div></dl>
+				</section>
+			</div>
+		</div>
 	</StudioDialog>
 ))}
+
+<style>
+	.studio-community {
+		display: grid;
+		grid-template-columns: minmax(0, 1.17fr) repeat(2, minmax(0, 1fr));
+		align-items: start;
+		gap: clamp(2rem, 5vw, 4.5rem) clamp(1.1rem, 3vw, 2.75rem);
+		padding: clamp(0.6rem, 2vw, 1.5rem) 0 clamp(1.5rem, 5vw, 4rem);
+	}
+	.studio-event { min-width: 0; }
+	.studio-event-copy { padding-top: clamp(1.25rem, 2.4vw, 2.35rem); }
+	.studio-event-copy p { max-width: 44ch; line-height: 1.55; }
+	.studio-event-photo { display: block; }
+	.studio-event-float { display: block; pointer-events: none; }
+	.studio-event-float img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid #e5d5fa75;
+		border-radius: 0.4rem;
+		box-shadow: 0 3px 0 #776089, 0 0.85rem 0 -0.45rem #322641, 0 1.25rem 2rem #08061099;
+	}
+	.studio-event-photo:is(:hover, :focus-visible) img {
+		border-color: #f5e8ff;
+		box-shadow: 0 3px 0 #b390d9, 0 0.55rem 2.3rem #b38de65c, 0 1.45rem 2.35rem #080610b3;
+	}
+
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		:global(#community[data-entered]) .studio-event-float { animation: studio-event-drift 9s ease-in-out var(--photo-delay, -1s) infinite alternate; }
+		.studio-event:nth-child(2) .studio-event-float { --photo-delay: -5s; --photo-roll: 2deg; }
+		.studio-event:nth-child(3) .studio-event-float { --photo-delay: -7s; --photo-roll: -1.7deg; }
+		.studio-event-photo img {
+			transform: perspective(950px) translateY(0) rotateX(0) rotateY(0) scale(1);
+			transition: transform 560ms cubic-bezier(0.22, 0.75, 0.24, 1), box-shadow 400ms ease, border-color 400ms ease;
+		}
+		.studio-event-photo:focus-visible img { transform: perspective(950px) translateY(-5px) rotateX(-4deg) rotateY(6deg) scale(1.025); }
+		.studio-event-photo:hover img {
+			transform: perspective(950px) translateY(-5px)
+				rotateX(calc(var(--paper-pointer-y, 0) * 12deg))
+				rotateY(calc(var(--paper-pointer-x, 0) * -14deg))
+				scale(1.03);
+			transition-duration: 180ms, 400ms, 400ms;
+		}
+	}
+	@keyframes studio-event-drift {
+		from { transform: translateY(0.25rem) rotate(var(--photo-roll, -1deg)); }
+		to { transform: translateY(-0.4rem) rotate(0.5deg); }
+	}
+	@media (max-width: 980px) {
+		.studio-community { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 600px) {
+		.studio-community { grid-template-columns: minmax(0, 1fr); }
+	}
+</style>

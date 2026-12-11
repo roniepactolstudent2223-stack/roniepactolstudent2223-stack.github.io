@@ -7,7 +7,7 @@ interface Entry {
 interface Props {
 	id: string;
 	label: string;
-	kind: 'project' | 'experience' | 'community';
+	kind: 'project' | 'experience' | 'community' | 'certificate';
 	previousEntry?: Entry;
 	nextEntry?: Entry;
 }
@@ -15,7 +15,7 @@ interface Props {
 const { id, label, kind, previousEntry, nextEntry } = Astro.props;
 ---
 
-<dialog class="studio-dialog" id={id} data-dialog-kind={kind} aria-labelledby={`${id}-title`}>
+<dialog class="studio-dialog studio-overlay" id={id} data-dialog-kind={kind} aria-labelledby={`${id}-title`}>
 	<div class="studio-dialog-shell">
 		<div class="studio-dialog-toolbar">
 			<p class="studio-mono">{label}</p>
@@ -29,7 +29,7 @@ const { id, label, kind, previousEntry, nextEntry } = Astro.props;
 				</form>
 			</div>
 		</div>
-		<div class="studio-dialog-scroll">
+		<div class="studio-dialog-scroll" tabindex="0" role="region" aria-labelledby={`${id}-title`}>
 			<slot />
 		</div>
 	</div>
