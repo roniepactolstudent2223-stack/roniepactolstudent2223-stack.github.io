@@ -1,12 +1,17 @@
 ---
-
-import ClassicHero from './ClassicHero.astro';
 import { communitySummary, events } from '../content/community';
 import OutreachGallery from './OutreachGallery.astro';
 ---
 
-<ClassicHero title="Community" kicker="Volunteering / Event photography" summary={communitySummary}>
-	<nav class="event-spread" aria-label="Explore community work">
+<header class="community-intro">
+	<div class="masthead">
+		<div>
+			<p class="eyebrow">Volunteering &amp; event photography</p>
+			<h1>Community<em>.</em></h1>
+		</div>
+		<p class="intro-summary">{communitySummary}</p>
+	</div>
+	<nav class="panorama" aria-label="Explore community work">
 		<a href="#church-outreach">
 			<img src="/images/community/word-of-hope/medical-mission-800.webp" alt="" />
 			<span>Church outreach</span>
@@ -16,7 +21,7 @@ import OutreachGallery from './OutreachGallery.astro';
 			<span>Tech meetups</span>
 		</a>
 	</nav>
-</ClassicHero>
+</header>
 
 <OutreachGallery />
 
@@ -47,13 +52,48 @@ import OutreachGallery from './OutreachGallery.astro';
 </section>
 
 <style>
-	.event-spread { display:grid; grid-template-columns:1fr 1fr; perspective:900px; padding:.4rem; }
-	.event-spread a { position:relative; padding:.5rem; background:#fffdf7; box-shadow:0 2px 3px #30241526,0 14px 24px -12px #38251066; transform-origin:right; transform:rotateY(14deg); }
-	.event-spread a + a { transform-origin:left; transform:rotateY(-14deg); }
-	.event-spread a::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 80%,#48331818); pointer-events:none; }
-	.event-spread a + a::after { transform:scaleX(-1); }
-	.event-spread img { width:100%; height:clamp(5.25rem,10vw,9rem); object-fit:cover; }
-	.event-spread span { display:block; margin:.65rem 0 .15rem; text-align:center; font:italic 400 clamp(.95rem,1.55vw,1.42rem)/1.05 var(--font-display); }
+	.community-intro { padding-block:clamp(1.5rem,3vw,3rem) 1rem; }
+	.masthead { display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:1.5rem; }
+	.eyebrow { margin:0 0 .65rem; color:var(--color-olive); }
+	h1 { margin:0; font-size:clamp(3rem,6.5vw,6.2rem); line-height:.97; letter-spacing:-.055em; }
+	em { color:var(--color-accent); }
+	.intro-summary { max-width:37ch; margin:0 0 .25rem; color:var(--color-muted); font-size:clamp(1rem,1.2vw,1.14rem); line-height:1.5; }
+	.panorama { display:flex; height:clamp(13rem,21vw,19rem); filter:drop-shadow(0 .65rem .55rem #30241522); }
+	.panorama a {
+		position:relative;
+		flex:1;
+		overflow:hidden;
+		display:flex;
+		align-items:end;
+		padding:clamp(1rem,2vw,2rem);
+		color:white;
+		background:#282820;
+	}
+	.panorama a:first-child { clip-path:polygon(0 0,100% 0,90% 100%,0 100%); }
+	.panorama a:last-child { margin-left:calc(-5.25% + .4rem); clip-path:polygon(10% 0,100% 0,100% 100%,0 100%); padding-left:6%; }
+	.panorama img, .panorama a::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+	.panorama a::before { content:""; z-index:1; background:linear-gradient(transparent 40%,#100f0ad9); }
+	.panorama span { position:relative; z-index:2; display:flex; align-items:center; gap:.6em; font:400 clamp(1.6rem,2.5vw,2.5rem)/1 var(--font-display); }
+	.panorama span::after { content:"\2193"; font:400 .7em var(--font-label); color:#ffda99; }
+	.panorama a:focus-visible span { outline:2px solid white; outline-offset:.3rem; }
+	@media (prefers-reduced-motion:no-preference) {
+		.panorama img { transition:transform .85s var(--motion-ease); animation:settle 1.2s var(--motion-ease); }
+		.panorama span::after { transition:transform .4s var(--motion-ease); }
+		.panorama a:is(:hover,:focus-visible) img { transform:scale(1.07); }
+		.panorama a:is(:hover,:focus-visible) span::after { transform:translateY(.22em); }
+		@keyframes settle { from { transform:scale(1.1); } }
+	}
+	@media (max-width:800px) {
+		.masthead { display:block; margin-bottom:1rem; }
+		h1 { font-size:clamp(2.7rem,12vw,4rem); }
+		.intro-summary { margin-top:.65rem; max-width:52ch; }
+	}
+	@media (max-width:560px) {
+		.panorama { flex-direction:column; height:clamp(18rem,80vw,23rem); }
+		.panorama a:first-child { clip-path:polygon(0 0,100% 0,100% calc(100% - 1.5rem),0 100%); padding-bottom:1.7rem; }
+		.panorama a:last-child { margin:-1.15rem 0 0; clip-path:polygon(0 1.5rem,100% 0,100% 100%,0 100%); padding-left:1rem; }
+		.panorama span { font-size:1.45rem; }
+	}
 
 	.tech-community { padding-top: clamp(1.5rem, 4vw, 2.75rem); }
 	.tech-community > h2 { margin: 0; font-size: var(--text-section); }
