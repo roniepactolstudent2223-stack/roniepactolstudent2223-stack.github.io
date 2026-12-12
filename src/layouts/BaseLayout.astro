@@ -1,13 +1,11 @@
 ---
 import '../styles/global.css';
 import '../styles/motion.css';
-import '../components/studio/mode-transition.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import Contact from '../components/Contact.astro';
 import SideRails from '../components/SideRails.astro';
 import ClassicBackdrop from '../components/ClassicBackdrop.astro';
-import ModeMotion from '../components/studio/ModeMotion.astro';
 import ScreenshotViewer from '../components/ScreenshotViewer.astro';
 import { ClientRouter } from 'astro:transitions';
 
@@ -45,7 +43,6 @@ const pageTransition = { forwards: pageAnimation, backwards: pageAnimation };
 		<link rel="preload" href="/fonts/plex-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/newsreader-latin-500.woff2" as="font" type="font/woff2" crossorigin />
 		<title>{title}</title>
-		<ModeMotion />
 		<ClientRouter fallback="swap" />
 	</head>
 	<body class="min-h-screen classic-page">

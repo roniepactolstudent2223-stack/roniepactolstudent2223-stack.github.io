@@ -18,9 +18,6 @@ const isPhotographyPage = Astro.url.pathname.startsWith('/photography');
 			<a class:list={['nav-link', { 'is-active': isCertificatesPage }]} href="/certificates/" aria-current={isCertificatesPage ? 'page' : undefined}>Certificates</a>
 			<span class="nav-indicator" aria-hidden="true" hidden></span>
 		</div>
-		<a class="studio-switch" href="/studio/#intro" data-mode-switch data-astro-reload>
-			<span class="studio-switch-icon" aria-hidden="true">◫</span> Studio mode
-		</a>
 		<details class="mobile-menu">
 			<summary>Menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
 			<div class="mobile-menu-panel">
@@ -41,9 +38,6 @@ const isPhotographyPage = Astro.url.pathname.startsWith('/photography');
 	.nav-indicator { position: absolute; bottom: 0; left: 0; height: 2px; background: var(--color-accent); transform-origin: left; pointer-events: none; }
 	.nav-indicator[hidden] { display: none; }
 	.nav-links[data-indicator-ready] .nav-link.is-active::after { display: none; }
-	.studio-switch { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; flex: none; color: var(--color-accent); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
-	.studio-switch:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-	.studio-switch-icon { font-size: 1.15em; }
 	@media (min-width: 761px) and (max-width: 900px) {
 		.site-nav { gap: 0.55rem; }
 		.nav-links { gap: clamp(0.55rem, 1.5vw, 0.9rem); }
@@ -51,7 +45,6 @@ const isPhotographyPage = Astro.url.pathname.startsWith('/photography');
 	@media (max-width: 760px) {
 		.nav-links { display: none; }
 		.mobile-menu { display: block; }
-		.studio-switch { margin-inline-start: auto; }
 		.mobile-menu summary { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 44px; padding-inline: 0.28rem; color: var(--color-ink); cursor: pointer; font-size: 0.86rem; font-weight: 600; }
 		.mobile-menu summary svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 		.mobile-menu summary::-webkit-details-marker, .mobile-menu summary::after { display: none; }

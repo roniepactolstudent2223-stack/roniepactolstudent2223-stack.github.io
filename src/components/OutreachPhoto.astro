@@ -3,11 +3,10 @@ import type { churchOutreach } from '../content/community';
 
 interface Props {
 	photo: (typeof churchOutreach.photos)[number];
-	studio: boolean;
 	cover?: boolean;
 }
 
-const { photo, studio, cover = false } = Astro.props;
+const { photo, cover = false } = Astro.props;
 const base = `/images/community/word-of-hope/${photo.image}`;
 const thumbnail = `${base}-800.webp`;
 const full = `${base}-1600.webp`;
@@ -17,35 +16,25 @@ const sizes = cover
 ---
 
 <a
-	class:list={['outreach-photo', { 'outreach-photo--studio': studio }]}
+	class="outreach-photo"
 	href={full}
 	target="_blank"
 	rel="noopener noreferrer"
 	aria-label={'View photo: ' + photo.title}
-	data-screenshot={!studio || undefined}
-	data-fit={!studio || undefined}
-	data-title={!studio ? photo.title : undefined}
-	data-caption={!studio ? photo.caption : undefined}
-	data-width={!studio ? 1600 : undefined}
-	data-height={!studio ? photo.height : undefined}
-	data-project-image={studio ? photo.title : undefined}
-	data-project-caption={studio ? photo.caption : undefined}
-	data-studio-tilt={studio || undefined}
+	data-screenshot
+	data-fit
+	data-title={photo.title}
+	data-caption={photo.caption}
+	data-width={1600}
+	data-height={photo.height}
 >
-	<img src={thumbnail} srcset={`${thumbnail} 800w, ${full} 1600w`} sizes={sizes} width="1600" height={photo.height} alt={photo.alt} loading={cover && !studio ? 'eager' : 'lazy'} decoding="async" />
+	<img src={thumbnail} srcset={`${thumbnail} 800w, ${full} 1600w`} sizes={sizes} width="1600" height={photo.height} alt={photo.alt} loading={cover ? 'eager' : 'lazy'} decoding="async" />
 	<span class="outreach-photo-label">{photo.title}<span aria-hidden="true">↗</span></span>
 </a>
 
 <style>
 	.outreach-photo { display: block; color: var(--color-ink); text-decoration: none; }
 	.outreach-photo img { display: block; width: 100%; height: auto; box-shadow: 0 0.35rem 0.8rem #15121922; }
-	.outreach-photo--studio img { box-shadow: 0 0.75rem 1.4rem #0b07196e; }
 	.outreach-photo-label { display: flex; justify-content: space-between; align-items: center; gap: 0.35rem; min-height: 44px; padding-block: 0.4rem; font-size: 0.875rem; font-weight: 500; line-height: 1.25; }
 	.outreach-photo:is(:hover, :focus-visible) .outreach-photo-label { color: var(--color-accent); }
-	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-		.outreach-photo--studio img { transition: transform 220ms var(--studio-ease); }
-		.outreach-photo--studio:is(:hover, :focus-visible) img {
-			transform: perspective(950px) translateY(-0.2rem) rotateX(calc(var(--paper-pointer-y, 0) * 8deg)) rotateY(calc(var(--paper-pointer-x, 0) * -10deg));
-		}
-	}
 </style>

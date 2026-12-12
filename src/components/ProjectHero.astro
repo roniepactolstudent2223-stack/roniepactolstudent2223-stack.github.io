@@ -1,19 +1,25 @@
 ---
+import ClassicHero from './ClassicHero.astro';
+import { Image } from 'astro:assets';
+import members from '../../public/images/ProjectAttendanecMember.png';
+import { writtenProjects } from '../content/projects/written-projects';
 ---
 
-<header class="projects-hero page-intro" aria-labelledby="projects-title">
-	<h1 id="projects-title">Projects<span>.</span></h1>
-	<p class="projects-introduction">Church software, accounting workflows, and developer tools.</p>
-</header>
+<ClassicHero title="Projects" kicker={String(writtenProjects.length + 1).padStart(2, '0') + ' projects / Software development'} summary="I build church software, accounting workflows, and tools that automate repetitive tasks.">
+	<nav aria-label="Jump to project type">
+		<a href="#project-list"><Image src={members} width={420} format="webp" loading="eager" fetchpriority="high" alt="" /><span>Featured</span></a>
+		<a href="#work-projects"><img src="/images/projects/wilcon/closing-process-dashboard.webp" alt="" /><span>Work</span></a>
+		<a href="#tools-projects"><img src="/images/kaizen-details.webp" alt="" /><span>Tools</span></a>
+	</nav>
+</ClassicHero>
 
 <style>
-	.projects-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 1rem 2rem; padding: 2rem 1.5rem 1.5rem; border: 0; background: var(--color-tint); }
-	h1 { max-width: 23ch; line-height: 1.08; }
-	h1 span { color: var(--color-accent); }
-	.projects-introduction { max-width: 42ch; margin: 0; color: var(--color-muted); line-height: var(--line-body); }
-	@media (max-width: 760px) {
-		.projects-hero { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; padding: 1.25rem 1rem; }
-		h1 { font-size: var(--mobile-title, 2rem); line-height: 1.15; }
-		.projects-introduction { max-width: 50ch; }
-	}
+	nav { display:flex; align-items:center; justify-content:center; perspective:800px; padding-block:.8rem; }
+	a { position:relative; width:34%; margin-inline:-1%; padding:.4rem; background:#25342f; color:#fffdf4; box-shadow:0 3px #141f1c,0 14px 22px -8px #121d1880; transform:rotateY(-18deg) rotateZ(3deg); }
+	a:nth-child(2) { z-index:1; transform:translateY(-.65rem) rotateY(-14deg); }
+	a:nth-child(3) { transform:rotateY(-12deg) rotateZ(-3deg); }
+	img { width:100%; height:clamp(4rem,9vw,7rem); object-fit:cover; object-position:top left; }
+	a:nth-child(2) img { object-position:center 34%; }
+	span { display:flex; justify-content:space-between; align-items:center; padding:.45rem .15rem .1rem; font-size:clamp(.75rem,1.1vw,.9rem); }
+	span::after { content:"\2193"; color:#f4cca2; }
 </style>

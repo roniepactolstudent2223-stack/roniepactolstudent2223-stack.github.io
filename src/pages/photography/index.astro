@@ -1,22 +1,26 @@
 ---
+import ClassicHero from '../../components/ClassicHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { photoSeries } from '../../content/photography';
 ---
 
 <BaseLayout title="Photography — Ronie Pactol" description="Ronie Pactol’s personal photography, from city walks and portraits to small details and scenes after dark.">
 	<div class="page-shell photography-page">
-		<header class="photography-intro page-intro">
-			<h1>Photography<span>.</span></h1>
-			<p>A personal collection of city scenes, people, and small details I notice along the way.</p>
-		</header>
-
-		<nav class="series-index" aria-label="Photography series">
-			{photoSeries.map(series => <a href={`#${series.id}`}>{series.title} <span aria-hidden="true">↓</span></a>)}
+		<ClassicHero title="Photography" kicker={photoSeries.reduce((sum, series) => sum + series.photos.length, 0) + ' photographs / ' + photoSeries.length + ' series'} summary="City walks, portraits, and the small details I notice along the way.">
+			<nav class="film" aria-label="Photography series">
+				{photoSeries.map((series, index) => <a href={'#' + series.id} aria-label={series.title}>
+					<img src={'/images/photography/' + series.photos[0].image + '-480.webp'} alt="" />
+					<span>0{index + 1}</span>
+				</a>)}
+			</nav>
+		</ClassicHero>
+		<nav class="series-index" aria-label="Jump to a series">
+			{photoSeries.map((series,index) => <a href={'#' + series.id}><span>0{index + 1}</span> {series.title}</a>)}
 		</nav>
 
 		{photoSeries.map(series => (
 			<section class="photo-series" id={series.id} aria-labelledby={`${series.id}-title`}>
-				<h2 id={`${series.id}-title`}>{series.title}</h2>
+				<h2 id={`${series.id}-title`}>{series.title} <small>{series.photos.length} photos</small></h2>
 				<div class="photo-grid">
 					{Array.from({ length: Math.ceil(series.photos.length / 3) }, (_, rowIndex) => {
 						let start = rowIndex * 3;
@@ -36,7 +40,7 @@ import { photoSeries } from '../../content/photography';
 								const variants = photo.width > 1200 ? [480, 960] : photo.width > 600 ? [480] : [];
 								const ratio = photo.width / photo.height;
 								const lead = start === 0 && index === 0 && series.photos.length % 2 === 1;
-								const desktopWidth = Math.ceil(1180 * ratio / totalRatio);
+								const desktopWidth = Math.ceil(1260 * ratio / totalRatio);
 								const mobileLeadSize = lead ? '(max-width: 480px) 92vw, ' : '';
 
 								return <li class:list={{ 'photo-lead': lead }} style={`--photo-ratio: ${ratio}`}>
@@ -63,15 +67,20 @@ import { photoSeries } from '../../content/photography';
 
 <style>
 	.photography-page { padding-bottom: clamp(1.75rem, 5vw, 3.25rem); }
-	.photography-intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 0.5rem 1.5rem; padding: clamp(0.95rem, 2.6vw, 1.85rem); border: 0; background: var(--color-tint); }
-	.photography-intro h1 { font-size: clamp(2.3rem, 1.6rem + 2.7vw, 4rem); line-height: 1; }
-	.photography-intro h1 span { color: var(--color-accent); }
-	.photography-intro p { max-width: 34ch; margin: 0; color: var(--color-muted); line-height: 1.55; }
+
+	.film { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.33rem; background:#222422; position:relative; padding:1rem .6rem; transform:rotate(-3deg); box-shadow:0 3px #101110,0 13px 20px -7px #26221066; }
+	.film::before, .film::after { content:""; position:absolute; inset:.25rem .5rem auto; height:.35rem; background:repeating-linear-gradient(90deg,#f3f0e4 0 .5rem,transparent .5rem .95rem); }
+	.film::after { top:auto; bottom:.25rem; }
+	.film a { position:relative; min-width:0; }
+	.film img { width:100%; height:clamp(4rem,9vw,7.5rem); object-fit:cover; }
+	.film span { position:absolute; left:.25rem; bottom:.25rem; padding:.05rem .2rem; color:white; background:#151412be; font:500 .68rem var(--font-label); }
+	.series-index span { color:var(--color-accent); font:500 .75rem var(--font-label); }
 	.series-index { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(0.65rem, 1.5vw, 1.15rem); }
-	.series-index a { display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; min-height: 44px; padding-block: 0.35rem; border-bottom: 1px solid var(--color-border); font-size: 0.85rem; line-height: 1.35; }
+	.series-index a { display: flex; align-items: center; gap: .55rem; min-height: 44px; padding-block: 0.35rem; border-bottom: 1px solid var(--color-border); font-size: 0.85rem; line-height: 1.35; }
 	.series-index a:is(:hover, :focus-visible) { color: var(--color-accent); border-color: currentColor; }
 	.photo-series { padding-top: clamp(1.1rem, 2.4vw, 1.8rem); }
 	.photo-series + .photo-series { margin-top: clamp(1.05rem, 2.1vw, 1.7rem); border-top: 1px solid var(--color-border); }
+	.photo-series small { color:var(--color-muted); margin-left:.45rem; font: 500 .73rem var(--font-label); letter-spacing:.02em; white-space:nowrap; }
 	.photo-series h2 { margin: 0 0 clamp(0.6rem, 1.3vw, 0.95rem); font-size: var(--text-section); }
 	.photo-series:target h2 { color: var(--color-accent); }
 	.photo-grid { --photo-gap: clamp(0.45rem, 1.2vw, 0.85rem); display: grid; gap: var(--photo-gap); }
@@ -81,9 +90,6 @@ import { photoSeries } from '../../content/photography';
 	.photo-grid img { display: block; width: 100%; height: auto; box-shadow: 0 0.24rem 0.65rem #20222326; }
 	.photo-label { display: flex; align-items: baseline; justify-content: space-between; gap: 0.25rem; padding-block: 0.35rem 0.2rem; color: var(--color-muted); font-size: 0.82rem; line-height: 1.35; }
 	.photo-grid a:is(:hover, :focus-visible) .photo-label { color: var(--color-accent); }
-	@media (min-width: 1340px) {
-		:global(body:has(.photography-page)) { --page-width: clamp(60rem, 70vw, 76rem); }
-	}
 	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 		.photo-grid img { transition: transform 280ms var(--motion-ease), filter 240ms ease; }
 		.photo-grid a:is(:hover, :focus-visible) img { transform: perspective(850px) translateY(-0.2rem) rotateX(4deg); }
@@ -102,7 +108,6 @@ import { photoSeries } from '../../content/photography';
 		to { opacity: 1; transform: none; }
 	}
 	@media (max-width: 640px) {
-		.photography-intro { grid-template-columns: minmax(0, 1fr); }
 		.series-index { display: flex; flex-wrap: wrap; }
 		.series-index a { flex: 1 0 auto; gap: 0.45rem; }
 		.photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

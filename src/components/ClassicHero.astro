@@ -1,0 +1,50 @@
+---
+interface Props {
+	title: string;
+	kicker: string;
+	summary: string;
+}
+const { title, kicker, summary } = Astro.props;
+---
+
+<header class="classic-hero">
+	<div class="intro-copy">
+		<p class="eyebrow">{kicker}</p>
+		<h1>{title}<em>.</em></h1>
+		<p class="summary">{summary}</p>
+	</div>
+	<div class="art"><slot /></div>
+</header>
+
+<style>
+	.classic-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		align-items: center;
+		gap: clamp(1rem, 3vw, 3rem);
+		padding-block: clamp(1.75rem, 3vw, 2.75rem);
+	}
+	.eyebrow { margin: 0 0 .8rem; color: var(--color-olive); }
+	h1 { font-size: clamp(3.2rem, 5.35vw, 5.45rem); letter-spacing: -.055em; line-height: .98; }
+	em { color: var(--color-accent); }
+	.summary { max-width: 43ch; color: var(--color-muted); margin: .7rem 0 0; font-size: clamp(1rem,1.2vw,1.14rem); line-height: 1.5; }
+	.art { min-width: 0; perspective: 1000px; padding-inline: .75rem; }
+	@media (prefers-reduced-motion: no-preference) {
+		.art :global(a) { transition: transform .55s var(--motion-ease); animation: lift-print .75s var(--motion-ease) backwards; }
+		.art :global(a:nth-child(2)) { animation-delay: .07s; }
+		.art :global(a:nth-child(3)) { animation-delay: .14s; }
+		.art :global(a:nth-child(4)) { animation-delay: .21s; }
+		.art :global(a:nth-child(5)) { animation-delay: .28s; }
+		@keyframes lift-print {
+			from { translate: 0 .8rem; rotate: -4deg; }
+			to { translate: 0 0; rotate: 0deg; }
+		}
+		.classic-hero .art :global(a:is(:hover,:focus-visible)) { z-index: 5; transform: perspective(750px) rotateX(3deg) translateY(-.4rem) scale(1.04); }
+	}
+	@media (max-width: 760px) {
+		.classic-hero { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding-block: 1.6rem; }
+		h1 { font-size: clamp(2.7rem, 12vw, 4rem); }
+		.eyebrow { margin-bottom: .6rem; }
+		.art { padding-inline: .35rem; width: min(100%, 30rem); margin-inline: auto; }
+	}
+</style>

@@ -127,7 +127,7 @@ import '../styles/contact.css';
 	.delivery-note[data-state="success"] { color: var(--message-success, #376046); }
 	.delivery-note[data-state="error"] { color: var(--message-error, #9b3c30); }
 	@media (prefers-reduced-motion: no-preference) {
-		.attachments summary::after { transition: transform 240ms var(--motion-ease, var(--studio-ease, ease-out)); }
+		.attachments summary::after { transition: transform 240ms var(--motion-ease); }
 		.delivery-note[data-state] { animation: message-status-in 230ms ease-out both; }
 	}
 	@keyframes message-status-in { from { opacity: 0; transform: translateY(0.2rem); } }

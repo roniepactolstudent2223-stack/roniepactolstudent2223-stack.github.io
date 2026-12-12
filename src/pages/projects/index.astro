@@ -24,11 +24,6 @@ const groups = [
 	<div class="page-shell projects-page">
 		<ProjectHero />
 
-		<nav class="project-index" aria-label="Jump to project type">
-			<a href="#project-list">Featured project <span aria-hidden="true">↓</span></a>
-			{groups.map(group => <a href={'#' + group.id}>{group.title} <span aria-hidden="true">↓</span></a>)}
-		</nav>
-
 		<article class="featured-project" id="project-list" aria-labelledby="attendance-project-title">
 			<div class="featured-copy">
 				<p class="section-kicker">Featured project</p>
@@ -130,25 +125,6 @@ const groups = [
 <style>
 	.projects-page { padding-bottom: clamp(2rem, 5vw, 4rem); }
 
-	.project-index {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: clamp(0.5rem, 2vw, 1.25rem);
-		margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
-	}
-	.project-index a {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.25rem;
-		min-height: 44px;
-		padding-block: 0.4rem;
-		border-bottom: 1px solid var(--color-border);
-		font-size: 0.85rem;
-		line-height: 1.35;
-	}
-	.project-index a:is(:hover, :focus-visible) { border-color: var(--color-olive); color: var(--color-olive); }
-
 	.featured-project {
 		display: grid;
 		gap: clamp(1.25rem, 3.5vw, 2.25rem);
@@ -235,10 +211,6 @@ const groups = [
 	.directory-gallery > :only-child .directory-image { height: clamp(9rem, 24vw, 12rem); }
 	.directory-gallery .shot-caption { min-height: 2.75rem; }
 
-	@media (max-width: 370px) {
-		.project-index a { font-size: 0.8rem; }
-		.project-index a span { display: none; }
-	}
 	@media (min-width: 600px) and (max-width: 879px) {
 		.project-gallery { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 		.project-gallery > .project-shot:first-child { grid-column: 1; grid-row: span 2; align-self: center; }

@@ -5,7 +5,8 @@ export const linkedinUrl = 'https://www.linkedin.com/in/ronie-pactol-6888092a6';
 
 export const toolkit = [
 	{ label: 'Backend', items: ['Laravel 7', 'PHP', 'Eloquent ORM', 'REST APIs'] },
-	{ label: 'Frontend', items: ['Vue.js 2', 'HTML', 'CSS', 'JavaScript'] },
+	{ label: 'Frontend', items: ['Vue.js 2', 'HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'Buefy'] },
+	{ label: 'Familiar with', items: ['Astro', 'Next.js'] },
 	{ label: 'Database', items: ['MySQL'] },
 	{ label: 'Languages', items: ['Python (basic)', 'Go (basic)'] },
 	{ label: 'Tools', items: ['Git', 'GitHub', 'System design', 'Obsidian (documentation & planning)'] },

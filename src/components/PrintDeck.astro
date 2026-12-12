@@ -1,41 +1,23 @@
 ﻿---
-import { Image } from 'astro:assets';
-import dashboard from '../../public/images/ProjectAttendanceDashbaord.png';
-import { writtenProjects } from '../content/projects/written-projects';
-
-interface Props { studio?: boolean }
-const { studio = false } = Astro.props;
 const photos = [
 	{ name: 'River at dusk', file: 'river-at-dusk' },
 	{ name: 'Under the trees', file: 'under-the-trees' },
 	{ name: 'Illuminated bridge', file: 'illuminated-bridge' },
-].map(photo => ({
-	name: photo.name, src: '/images/photography/' + photo.file + '-480.webp',
-	href: '/photography/', detail: undefined
-}));
-const treasury = writtenProjects.find(item => item.slug === 'treasury-collection-deposit')!;
-const slides = studio ? [
-	{ name: 'Church Attendance', src: '', href: '/projects/church-attendance/', detail: 'studio-detail-church-attendance' },
-	{ name: 'Treasury & Collection', src: treasury.screenshots![0].src, href: '/projects/' + treasury.slug + '/', detail: 'studio-detail-' + treasury.slug },
-	{ ...photos[0], name: 'Photography' }
-] : photos;
+];
 ---
 
-<print-deck class:list={{ exhibition: studio }} role="group" aria-label={studio ? 'Featured work' : 'Photography'}>
-	{studio && <div class="orbit" aria-hidden="true">
-		<img src="/images/studio-chrome-asterisk.webp" alt="" width="1536" height="1024" fetchpriority="high" />
-	</div>}
+<print-deck role="group" aria-label="Photography">
 	<div class="prints">
-		{slides.map((slide, index) => (
-			<a href={slide.href} data-studio-detail={slide.detail} data-place={index} inert={index !== 0}
-				aria-label={studio ? slide.name : 'Open photography gallery · ' + slide.name}>
-				{slide.src ? <img src={slide.src} alt="" /> : <Image src={dashboard} alt="" width={1000} format="webp" />}
-				<span>{slide.name} <b aria-hidden="true">↗</b></span>
+		{photos.map((photo, index) => (
+			<a href="/photography/" data-place={index} inert={index !== 0}
+				aria-label={'Open photography gallery · ' + photo.name}>
+				<img src={'/images/photography/' + photo.file + '-480.webp'} alt="" />
+				<span>{photo.name} <b aria-hidden="true">↗</b></span>
 			</a>
 		))}
 	</div>
 	<div class="controls">
-		<small aria-live="polite" aria-atomic="true"><span>{studio ? 'Selected work' : 'Photography'}</span> <output>01</output> / 03</small>
+		<small aria-live="polite" aria-atomic="true"><span>Photography</span> <output>01</output> / {String(photos.length).padStart(2, '0')}</small>
 		<button type="button" aria-label="Previous preview" value="-1">←</button>
 		<button type="button" aria-label="Next preview" value="1">→</button>
 	</div>
@@ -83,28 +65,12 @@ const slides = studio ? [
 	small span { margin-right:.65rem; }
 	button { width:44px; height:44px; border:0; background:transparent; color:inherit; cursor:pointer; border-radius:50%; font:400 1.5rem/1 system-ui; }
 	button:hover,button:focus-visible { background:var(--color-accent); color:white; }
-	.exhibition { padding-top:17%; }
-	.orbit { position:absolute; inset:-9% 0 14%; z-index:-1; background:radial-gradient(ellipse,#ab70ff99,transparent 70%); }
-	.orbit img { width:100%; height:100%; object-fit:cover; object-position:right; mask-image:radial-gradient(ellipse at 60% 48%,black 35%, transparent 73%); }
-	.orbit::before,.orbit::after { content:''; position:absolute; inset:25% -7%; border:1px solid #dec4ff70; border-radius:50%; transform:rotate(-29deg); }
-	.orbit::after { transform:rotate(20deg); border-style:dashed; }
-	.exhibition .prints { aspect-ratio:1.55; width:76%; }
-	.exhibition a { background:linear-gradient(125deg,#a98ec9,#322346 30%,#191328); color:#fff; transform:rotateY(-18deg) rotateX(7deg) rotateZ(4deg); box-shadow:3px 4px #9481ad,6px 8px #372849,14px 33px 45px #080215a6; }
-	.exhibition a img { object-fit:contain; background:#151022; }
-	.exhibition a span { font:500 clamp(.8rem,1.25vw,1.15rem)/1 var(--font-ui); }
-	.exhibition [data-place="1"] { transform:translate3d(18%,-14%,-130px) rotateY(-25deg) rotateZ(12deg); }
-	.exhibition [data-place="2"] { transform:translate3d(-19%,-10%,-160px) rotateY(21deg) rotateZ(-11deg); }
-	.exhibition button { background:#ffffff15; }
-	.exhibition button:is(:hover,:focus-visible) { background:#e1caff; color:#22182b; }
 	@media (prefers-reduced-motion:no-preference) {
 		a { transition:transform .75s cubic-bezier(.2,.8,.2,1),z-index .75s; }
 		[data-place="0"]:is(:hover,:focus-visible) { transform:translateY(-3%) rotateY(0deg); }
-		.orbit img { animation:drift 9s ease-in-out infinite alternate; }
-		@keyframes drift { to { transform:translateY(-5%) rotate(8deg); } }
 	}
 	@media(max-width:760px) {
 		print-deck { width:min(100%,26rem); margin:auto; }
 		.controls { margin-top:6%; }
-		.exhibition .prints { width:76%; }
 	}
 </style>

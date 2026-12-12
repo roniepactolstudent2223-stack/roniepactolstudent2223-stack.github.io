@@ -1,15 +1,22 @@
 ---
 
+import ClassicHero from './ClassicHero.astro';
 import { communitySummary, events } from '../content/community';
 import OutreachGallery from './OutreachGallery.astro';
 ---
 
-<section class="community-intro page-intro page-intro--dark" aria-labelledby="community-title">
-	<div>
-		<h1 id="community-title">Community &amp; <em>volunteering.</em></h1>
-	</div>
-	<p class="community-summary">{communitySummary}</p>
-</section>
+<ClassicHero title="Community" kicker="Volunteering / Event photography" summary={communitySummary}>
+	<nav class="event-spread" aria-label="Explore community work">
+		<a href="#church-outreach">
+			<img src="/images/community/word-of-hope/medical-mission-800.webp" alt="" />
+			<span>Church outreach</span>
+		</a>
+		<a href="#tech-community">
+			<img src={'/images/' + events[0].image + '-800.webp'} alt="" />
+			<span>Tech meetups</span>
+		</a>
+	</nav>
+</ClassicHero>
 
 <OutreachGallery />
 
@@ -39,12 +46,15 @@ import OutreachGallery from './OutreachGallery.astro';
 </div>
 </section>
 
-
 <style>
-	.community-intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: end; gap: 1.5rem; }
-	.community-intro h1 { max-width: 18ch; line-height: 1.06; }
-	.community-intro em { display: inline; padding: 0; background: none; color: var(--color-accent); }
-	.community-summary { max-width: 40ch; margin: 0; font-size: var(--text-body); line-height: var(--line-body); }
+	.event-spread { display:grid; grid-template-columns:1fr 1fr; perspective:900px; padding:.4rem; }
+	.event-spread a { position:relative; padding:.5rem; background:#fffdf7; box-shadow:0 2px 3px #30241526,0 14px 24px -12px #38251066; transform-origin:right; transform:rotateY(14deg); }
+	.event-spread a + a { transform-origin:left; transform:rotateY(-14deg); }
+	.event-spread a::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 80%,#48331818); pointer-events:none; }
+	.event-spread a + a::after { transform:scaleX(-1); }
+	.event-spread img { width:100%; height:clamp(5.25rem,10vw,9rem); object-fit:cover; }
+	.event-spread span { display:block; margin:.65rem 0 .15rem; text-align:center; font:italic 400 clamp(.95rem,1.55vw,1.42rem)/1.05 var(--font-display); }
+
 	.tech-community { padding-top: clamp(1.5rem, 4vw, 2.75rem); }
 	.tech-community > h2 { margin: 0; font-size: var(--text-section); }
 	.community-events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 2.5rem); padding-block: 1.25rem 2.5rem; }
@@ -63,7 +73,7 @@ import OutreachGallery from './OutreachGallery.astro';
 	dd { margin: 0.25rem 0 0; }
 	.community-event:not(.lead-event) figure { max-width: calc((var(--media-width) - 2.5rem) / 2); }
 	figure { min-width: 0; margin: 0; }
-	figure > a { display: block; position: relative; background: var(--color-paper); }
+	figure > a { box-shadow: 0 2px 3px #202a2324, 0 14px 24px -12px #202a2360; display: block; position: relative; background: var(--color-paper); }
 	figure img { display: block; width: 100%; height: auto; }
 	.photo-action { position: absolute; inset: auto 0.5rem 0.5rem auto; display: inline-flex; gap: 0.4rem; align-items: center; padding: 0.35rem 0.6rem; background: var(--color-paper); color: var(--color-ink); font-size: var(--text-meta); font-weight: 500; }
 	figure > a:is(:hover, :focus-visible) .photo-action { background: var(--color-ink); color: var(--color-paper); }
@@ -71,12 +81,9 @@ import OutreachGallery from './OutreachGallery.astro';
 		.photo-action { transition: background-color var(--motion-fast), color var(--motion-fast); }
 	}
 	@media (max-width: 900px) {
-		.community-intro { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-		.community-summary { max-width: 60ch; }
 		.lead-event { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 	}
 	@media (max-width: 640px) {
-		.community-intro h1 { font-size: clamp(2.6rem, 9.8vw, 4rem); line-height: 0.98; }
 		.community-events { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 		.lead-event { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; background: transparent; }
 		.lead-event .event-copy { padding: 1rem; background: var(--color-tint); }

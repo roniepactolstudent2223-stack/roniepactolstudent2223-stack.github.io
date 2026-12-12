@@ -32,7 +32,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
 	.message-button { transition: background-color 180ms ease, transform 180ms ease; }
-	.message-arrow { transition: transform 280ms var(--motion-ease, var(--studio-ease, ease-out)); }
+	.message-arrow { transition: transform 280ms var(--motion-ease); }
 	.message-button:is(:hover, :focus-visible):not(:disabled) .message-arrow { transform: translateX(0.16rem); }
 	.message-button:active:not(:disabled) { transform: translateY(1px); }
 }
