@@ -18,9 +18,13 @@ const updated = new Date().toLocaleDateString('en-PH', { month: 'long', year: 'n
 		<p class="field-label">On this page</p>
 		<ol class="rail-sections"></ol>
 	</div>
-	<p class="field-label">Reading progress</p>
-	<div class="rail-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-	<p class="rail-percent" data-progress-text>0%</p>
+	<div class="rail-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+		<div class="book" aria-hidden="true">
+			<span class="page"></span><span class="page"></span><span class="page leaf"></span>
+		</div>
+		<div><span class="field-label">Reading</span><span data-progress-text>0%</span></div>
+	</div>
+	<a class="section-jump" hidden>Next section <span aria-hidden="true">&#8595;</span></a>
 	<p class="field-label">Pages</p>
 	<a class="rail-link" data-prev-page href="/" hidden></a>
 	<a class="rail-link" data-next-page href="/" hidden></a>
@@ -29,10 +33,33 @@ const updated = new Date().toLocaleDateString('en-PH', { month: 'long', year: 'n
 </nav>
 
 <aside class="rail rail-right" aria-label="Availability and contact">
-	<p class="field-label">Status</p>
-	<p class="rail-status"><span class="rail-dot" aria-hidden="true"></span>Open to full-stack and freelance work</p>
-	<p class="field-label">Manila time</p>
-	<p class="rail-time" data-manila-time>--:--</p>
+	<div class="availability-note">
+		<p class="field-label"><span class="rail-dot" aria-hidden="true"></span>Status</p>
+		<p class="rail-status">Open to full-stack and freelance work</p>
+		<div class="city" aria-hidden="true">
+			<svg viewBox="0 0 180 90" preserveAspectRatio="xMidYMid slice" fill="currentColor">
+				<defs>
+					<pattern id="building-lights" width="9" height="8" patternUnits="userSpaceOnUse">
+						<path d="M2 1h3v3H2z" fill="var(--light)" />
+					</pattern>
+				</defs>
+				<circle class="sun" cx="125" cy="28" r="17" fill="var(--sun)" />
+				<path class="cloud" fill="#ffffff90" d="M8 23h50q-2-5-10-4c-5-12-21-10-23 0q-13-1-17 4M139 41h36q-6-4-10-3c-3-9-17-8-19 0z" />
+				<path opacity=".3" d="M0 48h19V33h13v19h15V28h10v17h11V36h10v19h16V40h7v12h12V42h13v17h10V48h13V34h11v18h20v38H0Z"/>
+				<path d="M0 64h10V43h13v17h10V36h12v16h12V24l7-5 8 5v35h10V38h6v-7h5v7h6v25h18V51h14v11h12V46h14v12h9V37h14v42H0Z"/>
+				<path fill="url(#building-lights)" d="M11 46h10v18H11zM34 39h10v22H34zM58 26h13v39H58zM83 40h15v23H83zM118 54h12v12h-12zM144 47h11v23h-11zM167 41h12v25h-12z"/>
+				<path fill="var(--near)" d="M0 70q12-9 24-5t20 2q9-10 26-2t22 3q10-4 20-1t24-1q14-10 24-2t20-2v17H0Z"/>
+				<path fill="var(--water)" d="M0 76h180v14H0z"/>
+				<path stroke="var(--sun)" opacity=".75" d="M104 79h34m-23 4h31m-42 4h21M14 81h20m8 4h22"/>
+			</svg>
+		</div>
+		<div class="rail-clock">
+			<span class="dial" aria-hidden="true"></span>
+			<div><span class="field-label">Manila</span><p class="rail-time" data-manila-time>--:--</p></div>
+		</div>
+		<button class="compare-time" type="button" aria-expanded="false" aria-controls="visitor-time">Compare time</button>
+		<p id="visitor-time" hidden></p>
+	</div>
 	<p class="field-label">Contact</p>
 	<button class="message-button rail-action" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contact">
 		Send a message <span class="message-arrow" aria-hidden="true">→</span>
@@ -71,19 +98,34 @@ const updated = new Date().toLocaleDateString('en-PH', { month: 'long', year: 'n
 <script>
 	const pages = [['/', 'Home'], ['/projects/', 'Projects'], ['/experience/', 'Experience'], ['/community/', 'Community'], ['/photography/', 'Photography'], ['/certificates/', 'Certificates']];
 	const clock = new Intl.DateTimeFormat('en-PH', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit' });
+	const localClock = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
 	const tick = () => {
 		const time = document.querySelector('[data-manila-time]');
-		if (time) time.textContent = clock.format(new Date());
+		if (!time) return;
+		const now = new Date();
+		time.textContent = clock.format(now);
+		const hour = (now.getUTCHours() + 8) % 24;
+		const city = document.querySelector<HTMLElement>('.city');
+		if (city) city.dataset.sky = hour < 6 || hour >= 19 ? 'night' : hour < 8 || hour >= 17 ? 'twilight' : 'day';
+		const visitor = document.getElementById('visitor-time');
+		if (visitor) visitor.textContent = 'Your time: ' + localClock.format(now);
+		const minutes = now.getUTCMinutes();
+		const dial = document.querySelector<HTMLElement>('.dial');
+		dial?.style.setProperty('--hour', (hour * 30 + minutes / 2) + 'deg');
+		dial?.style.setProperty('--minute', minutes * 6 + 'deg');
 	};
 	tick();
 	setInterval(tick, 30_000);
 
+	let updateSection = () => {};
 	const updateProgress = () => {
+		updateSection();
 		const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-		const percent = scrollable > 0 ? Math.min(100, Math.round((window.scrollY / scrollable) * 100)) : 100;
+		const percent = scrollable > 0 ? Math.max(0, Math.min(100, Math.round((window.scrollY / scrollable) * 100))) : 100;
 		const bar = document.querySelector<HTMLElement>('.rail-progress');
 		bar?.setAttribute('aria-valuenow', String(percent));
-		bar?.style.setProperty('--progress', `${percent}%`);
+		bar?.style.setProperty('--turn', (-165 * (percent === 100 ? 1 : (percent % 25) / 25)) + 'deg');
+		bar?.style.setProperty('--progress', percent + '%');
 		const text = document.querySelector('[data-progress-text]');
 		if (text) text.textContent = `${percent}%`;
 	};
@@ -99,12 +141,11 @@ const updated = new Date().toLocaleDateString('en-PH', { month: 'long', year: 'n
 		}
 	});
 
-	let observer: IntersectionObserver | undefined;
 	// Runs on every navigation, and straight away on a first visit in case Astro's page-load event already fired.
 	const init = () => {
 		tick();
 		updateProgress();
-		observer?.disconnect();
+		updateSection = () => {};
 
 		const current = pages.findIndex(([path]) => (path === '/' ? location.pathname === '/' : location.pathname.startsWith(path)));
 		([['[data-prev-page]', current - 1, '←'], ['[data-next-page]', current + 1, '→']] as const).forEach(([selector, index, arrow]) => {
@@ -116,29 +157,48 @@ const updated = new Date().toLocaleDateString('en-PH', { month: 'long', year: 'n
 			link.textContent = arrow === '←' ? `← ${page[1]}` : `${page[1]} →`;
 		});
 
+		const compare = document.querySelector<HTMLButtonElement>('.compare-time');
+		const visitor = document.getElementById('visitor-time');
+		if (compare && visitor) compare.onclick = () => {
+			visitor.hidden = !visitor.hidden;
+			compare.setAttribute('aria-expanded', String(!visitor.hidden));
+		};
+		const jump = document.querySelector<HTMLAnchorElement>('.section-jump');
 		const toc = document.querySelector<HTMLElement>('.rail-toc');
 		const list = toc?.querySelector('ol');
 		if (!toc || !list) return;
 		list.replaceChildren();
-		const headings = Array.from(document.querySelectorAll<HTMLElement>('main h2')).filter((heading) => !heading.closest('dialog') && heading.textContent?.trim());
+		const headings = Array.from(document.querySelectorAll<HTMLElement>('main .home-hero h1, main h2')).filter((heading) => !heading.closest('dialog') && heading.textContent?.trim());
 		toc.hidden = headings.length < 2;
 		const links = headings.map((heading) => {
 			heading.id ||= heading.textContent!.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 			const item = document.createElement('li');
 			const link = document.createElement('a');
 			link.href = `#${heading.id}`;
-			link.textContent = heading.textContent!.trim();
+			link.textContent = heading.id === 'intro-title' ? 'Introduction' : heading.textContent!.trim();
 			item.append(link);
 			list.append(item);
 			return link;
 		});
-		observer = new IntersectionObserver((entries) => {
-			entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
-				links.forEach((link) => link.removeAttribute('aria-current'));
-				links[headings.indexOf(entry.target as HTMLElement)]?.setAttribute('aria-current', 'true');
-			});
-		}, { rootMargin: '-10% 0px -75% 0px' });
-		headings.forEach((heading) => observer!.observe(heading));
+		let active = -1;
+		updateSection = () => {
+			if (!list.offsetWidth) return;
+			const last = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+			const index = last ? headings.length - 1 : Math.max(0, headings.findLastIndex(heading => heading.getBoundingClientRect().top <= innerHeight * .28));
+			if (index === active) return;
+			links[active]?.removeAttribute('aria-current');
+			links[index]?.setAttribute('aria-current', 'location');
+			if (jump) {
+				const next = links[index + 1];
+				jump.hidden = !next;
+				if (next) {
+					jump.href = next.href;
+					jump.setAttribute('aria-label', 'Next section: ' + next.textContent);
+				}
+			}
+			active = index;
+		};
+		updateSection();
 
 		const copy = document.querySelector<HTMLButtonElement>('[data-copy-email]');
 		if (copy && navigator.clipboard?.writeText) {
@@ -161,20 +221,48 @@ const updated = new Date().toLocaleDateString('en-PH', { month: 'long', year: 'n
 <style>
 	.rail { display: none; }
 	@media (min-width: 1280px) {
-		/* The rail takes the free space beside the page column, up to 11.5rem. */
-		.rail { --rail-width: min(11.5rem, calc((100vw - var(--page-width)) / 2 - 2.25rem)); position: fixed; top: 6rem; z-index: 5; display: grid; align-content: start; gap: 0.2rem; width: var(--rail-width); max-height: calc(100vh - 7rem); overflow-y: auto; font-size: var(--text-meta); }
-		.rail-left { right: calc(50% + var(--page-width) / 2 + 1.25rem); }
-		.rail-right { left: calc(50% + var(--page-width) / 2 + 1.25rem); }
+		.rail { --rail-width: min(13rem, calc((100% - var(--page-width)) / 2 - 1.85rem)); position: fixed; top: 6rem; z-index: 5; display: grid; align-content: start; gap: 0.2rem; grid-template-columns: minmax(0, 1fr); width: var(--rail-width); max-height: calc(100vh - 7rem); overflow-y: auto; font-size: var(--text-meta); }
+		.rail-left { right: calc(50% + var(--page-width) / 2 + 1.15rem); }
+		.rail-right { left: calc(50% + var(--page-width) / 2 + 1.15rem); }
 		.rail .field-label { margin-top: 1.1rem; }
 		.rail > .field-label:first-child, .rail-toc > .field-label { margin-top: 0; }
 		.rail-toc[hidden] { display: none; }
-		.rail-sections { margin: 0 0 0.25rem; padding: 0; list-style: none; border-left: 1px solid var(--color-border); }
-		.rail-sections :global(a) { display: block; padding: 0.35rem 0 0.35rem 0.75rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--color-muted); line-height: 1.4; }
-		.rail-sections :global(a:is(:hover, :focus-visible)) { color: var(--color-ink); }
-		.rail-sections :global(a[aria-current]) { border-left-color: var(--color-accent); color: var(--color-ink); }
-		.rail-progress { height: 3px; background: var(--color-border); }
-		.rail-progress span { display: block; width: var(--progress, 0%); height: 100%; background: var(--color-accent); }
-		.rail-percent { margin: 0.25rem 0 0; color: var(--color-muted); font: 500 var(--text-label)/1.4 var(--font-label); }
+		.rail-toc > .field-label { font: 500 1.35rem/1.15 var(--font-display); text-transform: none; letter-spacing: -.03em; color: var(--color-ink); }
+		.rail-sections { padding: 0; margin: .75rem 0; list-style: none; counter-reset: section; }
+		.rail-sections :global(li) { counter-increment: section; }
+		.rail-sections :global(a) { display: grid; grid-template-columns: 1.6rem 1fr; align-items: baseline; padding: .52rem .3rem .52rem .5rem; color: var(--color-muted); line-height: 1.35; overflow-wrap: anywhere; }
+		.rail-sections :global(a)::before { content: counter(section, decimal-leading-zero); font: 500 .7rem var(--font-label); color: var(--color-accent); }
+		.rail-sections :global(a:is(:hover, :focus-visible)) { background: var(--color-tint); color: var(--color-ink); }
+		.rail-sections :global(a[aria-current]) { box-shadow: inset 2px 0 var(--color-accent); background: linear-gradient(90deg,#f2e4d4,transparent); color: var(--color-ink); font-weight: 600; }
+		.rail-progress, .rail-clock { display:flex; gap: .7rem; align-items:center; }
+		.rail-progress { padding-block: .8rem; border-block: 1px solid var(--color-border); font: 500 1.25rem/1 var(--font-display); }
+		.rail-progress .field-label, .availability-note .field-label { margin: 0 0 .2rem; font-size: .68rem; }
+		.rail-progress { position: relative; justify-content: space-around; background: linear-gradient(120deg,#f3eee3,#eee7d9); border: 0; padding-block: 1.15rem; }
+		.rail-progress::after { content: ""; position:absolute; inset:auto 0 0; height:3px; background:linear-gradient(to right, var(--color-accent) var(--progress,0%), #dcd5c9 0); }
+		.book { position:relative; width:3.6rem; height:2.7rem; background:#86552e; transform:perspective(220px) rotateX(35deg) rotateZ(-13deg); transform-style:preserve-3d; box-shadow:0 3px #603d27,0 9px 10px #49230840; }
+		.page { position:absolute; inset:2px 50% 2px 2px; background:linear-gradient(90deg,#fffdf4 60%,#e2d7c1); transform-origin:right; transform:rotateY(13deg); box-shadow:0 2px #d1bfa4; }
+		.page::before { content:""; position:absolute; inset:20% 16%; background:repeating-linear-gradient(#a38e73 0 1px,transparent 1px 5px); }
+		.page:nth-child(2), .leaf { inset:2px 2px 2px 50%; transform-origin:left; transform:rotateY(-13deg); background:linear-gradient(90deg,#deceb7,#fffdf4 40%); }
+		.page:nth-child(2)::after { content:""; position:absolute; right:3px; top:-1px; width:5px; height:16px; background:#9b432e; clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%); }
+		.page.leaf { transform:rotateY(-42deg); box-shadow:0 1px 4px #51290d35; }
+		.section-jump:not([hidden]), .compare-time { display:flex; justify-content:space-between; align-items:center; min-height:32px; color:var(--color-accent); font-size:.8rem; font-weight:500; }
+		.compare-time { width:100%; margin-top:.3rem; color:#34543a; background:none; padding:0; border:0; }
+		.compare-time::after { content:"+"; font-size:1rem; }
+		.compare-time[aria-expanded=true]::after { content:"−"; }
+		#visitor-time { font-size:.8rem; margin:0; }
+		.city { --sun:#fff2bd; --light:#f0ecd49c; --near:#2e5249; --water:#68908a; margin:0 -.75rem; color:#55756c; background:linear-gradient(#9bc2c6,#ffe7bd); overflow:hidden; }
+		.city[data-sky="twilight"] { --water:#977678; --near:#432f43; --light:#ffda89; color:#745268; background:linear-gradient(#ab86a0,#ffb580 65%); }
+		.city[data-sky="night"] { --sun:#ebefff; --near:#172039; --water:#364561; --light:#fedd91; color:#323657; background:linear-gradient(#141d3e,#84628b); }
+		.city svg { display:block; width:100%; }
+		.city[data-sky="night"] .cloud { opacity:.26; }
+		@media (prefers-reduced-motion:no-preference) {
+			.page.leaf { transform:rotateY(clamp(-164deg,var(--turn, -42deg),-24deg)); transition: transform .32s ease-out; }
+			.cloud, .sun, .book, .rail-link, .rail-sections :global(a) { transition:transform .6s var(--motion-ease); }
+			.availability-note:is(:hover,:focus-within) .cloud { transform:translateX(10px); }
+			.availability-note:is(:hover,:focus-within) .sun { transform:translateY(-5px); }
+			.rail-progress:hover .book { transform:perspective(220px) translateY(-3px) rotateX(18deg) rotateZ(-6deg); }
+			.rail-link:hover, .rail-sections :global(a:hover) { transform:translateX(2px) scaleX(.97); }
+		}
 		.rail-updated { margin: 1.1rem 0 0; color: var(--color-muted); font: 500 var(--text-label)/1.5 var(--font-label); }
 		.rail-list { margin: 0; padding: 0; list-style: none; }
 		.rail-list a { display: block; padding: 0.3rem 0; color: var(--color-muted); line-height: 1.4; }
@@ -184,13 +272,24 @@ const updated = new Date().toLocaleDateString('en-PH', { month: 'long', year: 'n
 		.rail-card { display: grid; gap: 0.4rem; line-height: 1.4; }
 		.rail-card img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); }
 		.rail-card-title:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-		.rail-status { display: flex; gap: 0.5rem; margin: 0; line-height: 1.5; }
-		.rail-dot { flex: none; width: 0.5rem; height: 0.5rem; margin-top: 0.5rem; border-radius: 50%; background: var(--color-olive); }
-		.rail-time { margin: 0; font: 500 1.25rem/1.3 var(--font-display); }
-		.rail-link { justify-self: start; display: inline-flex; gap: 0.4rem; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+		.availability-note { padding: .85rem .75rem .3rem; background: linear-gradient(130deg,#ebeee5,#dce4d6); box-shadow: inset 0 -2px #34472724; color: #253527; }
+		.availability-note .field-label { color: #46593e; }
+		.rail-status { margin: .6rem 0 .8rem; font: 500 1.13rem/1.16 var(--font-display); }
+		.rail-dot { display:inline-block; width:.48rem; height:.48rem; border-radius:50%; background:#377449; box-shadow:0 0 0 3px #37744920; margin-right:.52rem; }
+		.rail-clock { padding-top:.8rem; }
+		.rail-time { margin:0; font: 500 1.05rem/1 var(--font-display); white-space: nowrap; }
+		.dial { position:relative; width: 2.2rem; aspect-ratio:1; border-radius:50%; background: radial-gradient(circle,#334630 6%,#fffdf5 8% 59%,transparent 61%), repeating-conic-gradient(#62745b 0 2deg,#fffdf5 2deg 30deg); box-shadow: 0 2px 4px #32402124; }
+		.dial::before, .dial::after { content:""; position:absolute; bottom:50%; left:calc(50% - 1px); width:2px; height:26%; background:#324630; transform-origin:bottom; transform:rotate(var(--hour)); }
+		.dial::after { height:38%; width:1px; background:var(--color-accent); transform:rotate(var(--minute)); }
+		.rail-link { justify-self: start; display: inline-flex; gap: 0.4rem; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; width: 100%; justify-content: space-between; cursor: pointer; }
 		.rail-link[hidden] { display: none; }
 		.rail-link:hover { color: var(--color-accent); }
-		.rail-action { gap: 0.35rem; padding-inline-start: 0.68rem; font-size: 0.85rem; }
-		.rail :is(a, button):focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+		@media (max-height: 780px) {
+			.rail { top: 4.5rem; max-height: calc(100vh - 5rem); }
+			.rail > .field-label { margin-top: .65rem; }
+			.city svg { height: 4rem; }
+		}
+		.rail-action { gap: 0.2rem; padding-inline: 0.4rem; font-size: 0.85rem; }
+		.rail :is(a, button):focus-visible { outline: 2px solid var(--color-ink); outline-offset: -2px; }
 	}
 </style>

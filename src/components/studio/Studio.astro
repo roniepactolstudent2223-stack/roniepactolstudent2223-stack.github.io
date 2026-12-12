@@ -2,7 +2,7 @@
 import Chapter from './Chapter.astro';
 import ExperienceGallery from './ExperienceGallery.astro';
 import StudioHeader from './StudioHeader.astro';
-import StudioIntroStage from './StudioIntroStage.astro';
+import PrintDeck from '../PrintDeck.astro';
 import Projects from './Projects.astro';
 import ModeMotion from './ModeMotion.astro';
 import MessageForm from '../MessageForm.astro';
@@ -62,7 +62,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 						</div>
 						<p class="studio-stack studio-mono">Laravel <span>✳</span> Vue.js <span>✳</span> PHP <span>✳</span> MySQL</p>
 					</div>
-					<StudioIntroStage />
+					<PrintDeck studio />
 				</div>
 			</Chapter>
 
@@ -86,7 +86,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 				<div class="studio-contact">
 					<div>
 						<header class="studio-heading">
-							<h2 id="studio-title-contact">Let’s <br />talk<span>.</span></h2>
+							<h2 id="studio-title-contact">Let’s <br /><em>talk.</em></h2>
 							<p>I’m open to freelance work and full-stack developer roles.</p>
 						</header>
 						<a class="studio-email" href="mailto:roniepactol@gmail.com">roniepactol@gmail.com <span aria-hidden="true">↗</span></a>
@@ -97,6 +97,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 						</nav>
 					</div>
 					<MessageForm />
+				</div>
+				<div class="studio-signoff">
+					<span>Ronie Pactol <i>·</i> Quezon City</span>
+					<a href="#intro">Back to intro ↑</a>
 				</div>
 			</Chapter>
 		</main>

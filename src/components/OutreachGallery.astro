@@ -62,4 +62,7 @@ const [cover, ...photos] = churchOutreach.photos;
 		.outreach-preview { grid-template-columns: minmax(0, 1fr); }
 		.outreach-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
+	@media (min-width: 961px) {
+		.outreach:not(.outreach--studio) .outreach-preview { grid-template-columns: minmax(0, 1fr) minmax(0, calc((var(--media-width) - 3rem) * .53)); }
+	}
 </style>

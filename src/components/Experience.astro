@@ -159,7 +159,7 @@ import wilconOffice from '../../public/images/wilconDepotOffice.png';
 	.experience-disclosure > summary svg { width: 20px; height: 20px; flex: none; }
 	.experience-disclosure[open] .disclosure-plus { display: none; }
 	.experience-disclosure[data-expanded-layout] > summary { display: none; }
-	.experience-body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; gap: 1.5rem; }
+	.experience-body { display: grid; grid-template-columns: minmax(0, calc((var(--media-width) - 8.75rem) * .45)) minmax(0, 1fr); align-items: start; gap: 1.5rem; }
 	.experience-image-wrap { min-width: 0; }
 	.experience-image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--color-border); }
 	.experience-list { margin: 0; padding: 0; list-style: none; }
@@ -167,7 +167,7 @@ import wilconOffice from '../../public/images/wilconDepotOffice.png';
 	.experience-list strong { font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; line-height: 1.45; }
 	.experience-list span { color: var(--color-muted); }
 	.experience-list li:first-child { padding-top: 0; border-top: 0; }
-	.ministry-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; margin-bottom: 1.25rem; }
+	.ministry-intro { display: grid; grid-template-columns: minmax(0, calc((var(--media-width) - 8.75rem) * .52)) minmax(0, 1fr); align-items: center; gap: 1.5rem; margin-bottom: 1.25rem; }
 	.ministry-photo { min-width: 0; margin: 0; overflow: hidden; background: #eeece5; }
 	/* The source cutout has transparent sides; the frame brings the building forward. */
 	.ministry-photo .church-image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 48% 50%; transform: scale(1.3); }

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ronie Pactol — Selected work / Design study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2e9;color:#183e33;font:16px/1.5 system-ui}
+section{padding:4vw 6vw 7vw;overflow:hidden}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header,small,footer{font:600 12px/1.5 monospace;letter-spacing:.11em;text-transform:uppercase}
+a{color:inherit;text-underline-offset:5px}
+h1,h2{font:normal clamp(52px,8vw,145px)/.96 Georgia;letter-spacing:-.065em;margin:.45em 0}
+h1 i{color:#7c4834}
+main{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:3vw}
+article{min-width:0}
+figure{margin:0 0 2rem;position:relative;background:#fffef8;padding:1vw;box-shadow:0 2px 3px #261a0f33,5px 18px 26px -10px #39291c55;transition:transform .55s}
+figure img{width:100%;height:20vw;object-fit:cover;display:block}
+article:first-child img{object-fit:contain;background:#e7ebe7}
+figure:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#fff3,transparent 42%);pointer-events:none}
+article:hover figure{transform:perspective(900px) rotateY(-5deg) translateY(-9px)}
+h3{font:normal clamp(26px,2.6vw,52px)/1.04 Georgia;letter-spacing:-.04em;margin:.4em 0}
+p{max-width:40ch;margin:.6em 0}
+#studio{background:radial-gradient(ellipse at 75% 47%,#714cbd,#281647 49%,#120d20 85%);color:#faf7ff;min-height:95vh}
+.exhibit{display:grid;grid-template-columns:38% 62%;align-items:center;min-height:68vh;padding:4vw 0}
+h2{font:600 clamp(54px,6.7vw,120px)/.93 system-ui;letter-spacing:-.075em;margin:.25em 0}
+#studio small,button[aria-pressed=true]{color:#ddff91}
+.screen{perspective:1200px;position:relative}
+.screen img{display:block;width:100%;aspect-ratio:1.65;object-fit:contain;background:#18112d;transform:rotateY(-19deg) rotateX(6deg) rotateZ(3deg);box-shadow:7px 6px #a290d9,11px 10px #382658,24px 40px 60px #0d001dbb;transition:transform .7s}
+.screen:hover img{transform:none}
+footer{justify-content:flex-start;flex-wrap:wrap}
+button{cursor:pointer;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;background:none;border:0;padding:12px 0;margin-right:2vw;border-bottom:2px solid currentColor}
+@media(max-width:760px){
+section{padding:26px 6vw 52px}
+main{grid-template-columns:1fr 1fr;gap:24px 16px}
+article:first-child{grid-column:1/-1}
+figure{padding:6px;margin-bottom:16px}
+figure img{height:39vw}
+article:first-child img{height:51vw}
+small,header,footer{font-size:10px}
+p{font-size:14px}
+.exhibit{display:flex;flex-direction:column;align-items:start;justify-content:center;gap:28px}
+.screen{width:94%}
+#studio{min-height:auto}
+}
+@media(prefers-reduced-motion:reduce){figure,.screen img{transition:none}article:hover figure{transform:none}}
+</style>
+<section id="classic">
+<header>Ronie Pactol / Classic <a href="#studio">Studio study ↓</a></header>
+<h1>Selected <i>work.</i></h1>
+<main>
+<article>
+<figure><img src="public/images/ProjectAttendanceDashbaord.png" alt="Church attendance dashboard"></figure>
+<small>01 / Church software</small>
+<h3>Church Attendance</h3>
+<p>Attendance tracking and reporting in one administration dashboard.</p>
+</article>
+<article>
+<figure><img src="public/images/projects/wilcon/treasury-collection-workstation.webp" alt="Treasury workstation"></figure>
+<small>02 / Wilcon Depot</small>
+<h3>Treasury &amp; Collection</h3>
+<p>From a deposit summary to the transactions behind it.</p>
+</article>
+<article>
+<figure><img src="public/images/projects/wilcon/closing-process-balance.webp" alt="Closing process balance screen"></figure>
+<small>03 / Wilcon Depot</small>
+<h3>Closing Process</h3>
+<p>A closer look at the balance screen used during closing.</p>
+</article>
+</main>
+</section>
+<section id="studio">
+<header>Ronie Pactol / Studio <a href="#classic">Classic study ↑</a></header>
+<div class="exhibit">
+<div aria-live="polite"><small></small><h2></h2><p></p></div>
+<div class="screen"><img alt=""></div>
+</div>
+<footer>
+<button>01 Attendance</button><button>02 Treasury</button><button>03 Closing</button>
+</footer>
+</section>
+<script>
+const buttons = document.querySelectorAll('button');
+const screenImage = document.querySelector('.screen img');
+function selectWork(index) {
+  const article = document.querySelectorAll('article')[index];
+  for (const tag of ['small','h2','p']) {
+    document.querySelector('.exhibit '+tag).textContent = article.querySelector(tag==='h2'?'h3':tag).textContent;
+  }
+  const image = article.querySelector('img');
+  screenImage.src = image.src;
+  screenImage.alt = image.alt;
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    screenImage.animate([{transform:'translateX(12%) rotateY(-35deg) scale(.85)'},{}],{duration:650,easing:'cubic-bezier(.2,.7,.2,1)'});
+  }
+}
+buttons.forEach((button,i)=>button.onclick=()=>selectWork(i));
+selectWork(0);
+</script>
+</html>

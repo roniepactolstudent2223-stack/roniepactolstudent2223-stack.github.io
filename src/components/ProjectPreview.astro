@@ -1,0 +1,40 @@
+---
+import type { WrittenProject } from '../content/projects/written-projects';
+interface Props { screens: NonNullable<WrittenProject['screenshots']> }
+const { screens } = Astro.props;
+---
+
+<div class:list={["project-preview", { portraits: screens.every(screen => screen.height > screen.width) }]} data-project-gallery role="group" aria-label="Project images">
+	{screens.map((screen, index) => (
+		<a href={screen.src} data-screenshot data-fit data-title={screen.title} data-caption={screen.caption}
+			data-width={screen.width} data-height={screen.height} aria-label={'Preview ' + screen.title}>
+			<img src={screen.src} width={screen.width} height={screen.height} alt={screen.alt} decoding="async" loading={index ? 'lazy' : 'eager'} />
+			{(!index || screen.height > screen.width) && <span>{screen.title} <b aria-hidden="true">&#8599;</b></span>}
+		</a>
+	))}
+</div>
+
+<style>
+	.project-preview { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; align-items: center; }
+	a { display: grid; place-items: center; background: #fffdf8; padding: .35rem; box-shadow: 0 2px 3px #221a1030, 0 12px 22px -12px #2b201977; }
+	a:first-child { grid-row: 1 / span 3; transform: perspective(950px) rotateY(-6deg) rotateZ(-2deg); padding: .6rem; }
+	img { width: 100%; max-height: 16rem; object-fit: contain; }
+	.project-preview:not(.portraits) a:not(:first-child) img { width: clamp(3rem, 6vw, 5rem); height: 3.5rem; }
+	.portraits { display:flex; justify-content:center; gap:clamp(.65rem, 1.4vw, 1.4rem); }
+	.portraits a { flex: 0 1 13rem; min-width: 0; padding: .5rem; }
+	.portraits a + a { transform: perspective(950px) rotateY(6deg) rotateZ(2deg); }
+	.portraits img { height: auto; }
+	.portraits span { font-size: .76rem; }
+	span { display:flex; width:100%; justify-content:space-between; gap:.3rem; padding-top:.5rem; font: 500 .8rem/1.3 var(--font-ui); }
+	b { color: var(--color-accent); }
+	@media (prefers-reduced-motion: no-preference) {
+		a { transition: transform .45s var(--motion-ease); }
+		.project-preview a:is(:hover, :focus-visible) { transform: translateY(-4px) scale(1.025); }
+	}
+	@media (max-width: 760px) {
+		.project-preview { width: min(100%, 28rem); margin-inline: auto; }
+		img { max-height: 12rem; }
+		.portraits a:only-child { flex-basis: 10rem; }
+		.project-preview:not(.portraits) a:not(:first-child) img { height: 2.5rem; }
+	}
+</style>

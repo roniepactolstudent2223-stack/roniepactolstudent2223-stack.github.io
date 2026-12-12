@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PrintDeck from '../components/PrintDeck.astro';
 import About from '../components/About.astro';
 import SelectedWork from '../components/SelectedWork.astro';
 
@@ -11,7 +12,7 @@ import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
 		<section class="home-hero" id="home" aria-labelledby="intro-title">
 			<div class="hero-copy">
 					<p class="hero-eyebrow eyebrow">Ronie Pactol · Full-stack developer</p>
-					<h1 id="intro-title">Web systems for <em>everyday work.</em></h1>
+					<h1 id="intro-title">Web systems <em>for everyday work.</em></h1>
 					<p class="hero-description">I build church software and accounting tools with Laravel, Vue.js, PHP, and MySQL.</p>
 					<div class="hero-actions">
 						<a class="button button-primary" href="#selected-work">See selected work <span aria-hidden="true">↓</span></a>
@@ -21,13 +22,7 @@ import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
 					</div>
 			</div>
 			<aside class="hero-context" aria-label="Photography and availability">
-				<a class="hero-print" href="/photography/">
-					<img src="/images/photography/river-at-dusk-480.webp"
-						srcset="/images/photography/river-at-dusk-480.webp 480w, /images/photography/river-at-dusk.webp 918w"
-						sizes="(max-width: 760px) 49vw, (max-width: 1100px) 34vw, 370px"
-						width="918" height="588" alt="" />
-					<span class="hero-print-caption">Photography <span aria-hidden="true">↗</span></span>
-				</a>
+				<PrintDeck />
 				<div class="hero-availability">
 					<p class="availability">Open to freelance work and full-stack roles</p>
 					<p class="hero-location">Quezon City, Metro Manila</p>
@@ -41,59 +36,26 @@ import { resumeUrl, githubUrl, linkedinUrl } from '../content/site';
 </BaseLayout>
 
 <style>
-	.home-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); align-items: center; gap: clamp(1.5rem, 5vw, 4rem); padding-block: clamp(2rem, 4vw, 3.75rem) clamp(1.8rem, 3vw, 2.75rem); }
+	.home-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, calc((var(--media-width) - 4rem) / 2.15)); align-items: center; gap: clamp(1.5rem, 5vw, 4rem); padding-block: clamp(2rem, 4vw, 3.75rem) clamp(1.8rem, 3vw, 2.75rem); }
 	.hero-copy { min-width: 0; }
 	.hero-eyebrow { margin-bottom: 0.85rem; }
-	h1 { max-width: 25ch; font-size: clamp(2.3rem, 4vw, 3.65rem); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
-	h1 em { color: var(--color-accent); }
-	.hero-description { max-width: 55ch; margin: 0.85rem 0 1rem; color: var(--color-muted); font-size: var(--text-body); line-height: var(--line-body); }
+	h1 { max-width: 25ch; font-size: clamp(3rem, 5.3vw, 4.7rem); line-height: 0.99; letter-spacing: -0.05em; text-wrap: balance; }
+	h1 em { display: block; color: var(--color-accent); }
+	.hero-description { max-width: 55ch; margin: 0.85rem 0 1rem; color: var(--color-muted); font-size: clamp(1.05rem, 1.4vw, 1.23rem); line-height: 1.5; }
 	.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
 	.hero-resume { padding-inline: 0.4rem; font-weight: 500; }
 	.github-button { display: inline-flex; align-items: center; gap: 0.4rem; min-height: var(--control-height); padding: 0.4rem 0.6rem; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 0.25em; }
 	.github-icon { width: 17px; height: 17px; flex: none; }
 	.hero-context { display: grid; gap: 0.95rem; min-width: 0; padding: 0.25rem 0.85rem 0 0.4rem; }
-	.hero-print {
-		position: relative;
-		display: block;
-		min-width: 0;
-		padding: clamp(0.35rem, 1vw, 0.65rem);
-		background: var(--color-paper);
-		box-shadow: 0 0.35rem 0.95rem #20222324;
-		transform: perspective(800px) rotateX(4deg) rotateY(-8deg) rotateZ(-1deg);
-		transform-style: preserve-3d;
-	}
-	.hero-print::before, .hero-print::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border: 1px solid #6674532c;
-		pointer-events: none;
-	}
-	.hero-print::before { background: var(--color-sage); transform: translate3d(0.65rem, 0.5rem, -20px) rotateZ(3deg); }
-	.hero-print::after {
-		background: repeating-linear-gradient(135deg, transparent 0 8px, #a9824930 8px 9px), #eee4d4;
-		transform: translate3d(-0.35rem, 0.85rem, -42px) rotateZ(-3deg);
-	}
-	.hero-print img { display: block; width: 100%; height: auto; }
-	.hero-print-caption { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; min-height: 32px; padding-top: 0.25rem; font: 500 var(--text-label)/1.4 var(--font-label); }
-	.hero-print:is(:hover, :focus-visible) .hero-print-caption { color: var(--color-accent); }
-	.hero-print:focus-visible { outline-offset: 5px; }
 	.hero-availability { padding-inline-start: 0.65rem; border-inline-start: 1px solid var(--color-border); }
 	.availability { margin: 0; color: var(--color-olive); font-size: var(--text-meta); font-weight: 600; line-height: 1.5; }
 	.hero-location { margin: 0.25rem 0 0; color: var(--color-muted); font-size: var(--text-meta); }
-	@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-		.hero-print { transition: transform 360ms var(--motion-ease); }
-		.hero-print:is(:hover, :focus-visible) { transform: perspective(800px) translateY(-0.35rem) rotateX(1deg) rotateY(-2deg); }
-	}
 	@media (max-width: 760px) {
 		.home-hero { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; padding-block: 1.55rem; }
-		h1 { font-size: clamp(2.5rem, 9.6vw, 3.85rem); max-width: 20ch; line-height: 0.99; }
+		h1 { font-size: clamp(2.5rem, 12vw, 3.85rem); max-width: 20ch; line-height: 0.99; }
 		.hero-description { font-size: var(--mobile-body); }
 		.hero-eyebrow { margin-bottom: 0.75rem; }
-		.hero-context { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(0.85rem, 4vw, 1.75rem); padding: 0.2rem 0.35rem 0.45rem; }
-		.hero-print { transform: perspective(800px) rotateY(-4deg); }
-		.hero-print::before { transform: translate3d(0.35rem, 0.25rem, -16px) rotateZ(2deg); }
-		.hero-print::after { transform: translate3d(-0.25rem, 0.45rem, -26px) rotateZ(-2deg); }
+		.hero-context { gap: 1rem; padding: 0; }
 	}
 	@media (max-width: 520px) {
 		.hero-actions { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 0.25rem 0.65rem; }

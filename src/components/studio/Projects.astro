@@ -30,7 +30,7 @@ const workflows: Record<string, string[]> = {
 <div class="studio-project-gallery">
 	<article class="studio-project-card studio-project-featured" aria-labelledby="studio-attendance-title">
 		<div class="studio-project-heading">
-			<p class="studio-kicker studio-mono">{churchAttendance.role} · {churchAttendance.organization}</p>
+			<p class="studio-kicker studio-mono">01 / {churchAttendance.role} · {churchAttendance.organization}</p>
 			<h3 id="studio-attendance-title">{churchAttendance.title}</h3>
 		</div>
 		<div class="studio-project-intro">
@@ -50,12 +50,6 @@ const workflows: Record<string, string[]> = {
 			<figcaption class="studio-mono">{churchAttendance.screenshots[0].title}</figcaption>
 		</figure>
 		<div class="studio-project-body">
-			<h4>What it does</h4>
-			<dl class="studio-project-features studio-feature-notes">
-				{churchAttendance.features.map(feature => (
-					<div><dt>{feature.title}</dt><dd>{feature.description}</dd></div>
-				))}
-			</dl>
 			<div class="studio-project-screens">
 				{churchAttendance.screenshots.slice(1, 3).map((screen, index) => (
 					<figure class="studio-project-shot">
@@ -69,10 +63,10 @@ const workflows: Record<string, string[]> = {
 		</div>
 	</article>
 
-	{writtenProjects.map(project => (
+	{writtenProjects.map((project, index) => (
 		<article class:list={['studio-project-card', { 'studio-project-with-screens': project.screenshots }]} aria-labelledby={`studio-project-${project.slug}`}>
 			<div class="studio-project-intro">
-				<p class="studio-kicker studio-mono">{project.kind}</p>
+				<p class="studio-kicker studio-mono">{String(index + 2).padStart(2, "0")} / {project.kind}</p>
 				<h3 id={`studio-project-${project.slug}`}>{project.title}</h3>
 				<p class="studio-project-context">{project.organization}</p>
 				<p>{project.summary}</p>
@@ -100,12 +94,6 @@ const workflows: Record<string, string[]> = {
 			)}
 
 			<div class="studio-project-body">
-				<h4>What it does</h4>
-				<dl class="studio-project-features studio-feature-notes">
-					{project.features.map(feature => (
-						<div><dt>{feature.title}</dt><dd>{feature.description}</dd></div>
-					))}
-				</dl>
 				<p class="studio-project-outcome"><strong>Outcome</strong> {project.outcome}</p>
 			</div>
 		</article>

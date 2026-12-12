@@ -49,7 +49,7 @@ import OutreachGallery from './OutreachGallery.astro';
 	.tech-community > h2 { margin: 0; font-size: var(--text-section); }
 	.community-events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 2.5rem); padding-block: 1.25rem 2.5rem; }
 	.community-event { min-width: 0; }
-	.lead-event { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: clamp(0.75rem, 2vw, 1.25rem); background: var(--color-tint); }
+	.lead-event { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, calc((var(--media-width) - 3.75rem) * .64)) minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: clamp(0.75rem, 2vw, 1.25rem); background: var(--color-tint); }
 	.event-copy { min-width: 0; }
 	.community-event:not(.lead-event) .event-copy { margin-top: 0.85rem; }
 	time { color: var(--color-accent); }
@@ -61,6 +61,7 @@ import OutreachGallery from './OutreachGallery.astro';
 	dl { margin: 0; }
 	dt { color: var(--color-muted); font-family: var(--font-label); font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 	dd { margin: 0.25rem 0 0; }
+	.community-event:not(.lead-event) figure { max-width: calc((var(--media-width) - 2.5rem) / 2); }
 	figure { min-width: 0; margin: 0; }
 	figure > a { display: block; position: relative; background: var(--color-paper); }
 	figure img { display: block; width: 100%; height: auto; }

@@ -8,7 +8,12 @@ import '../styles/image-flight.css';
 			<img class="viewer-image" alt="" />
 		</div>
 		<div class="viewer-details">
-			<h2 id="screenshot-viewer-title">Image preview</h2>
+			<div class="viewer-nav" hidden>
+				<button type="button" aria-label="Previous screenshot" value="-1">&#8592;</button>
+				<span class="viewer-position"></span>
+				<button type="button" aria-label="Next screenshot" value="1">&#8594;</button>
+			</div>
+			<h2 aria-live="polite" id="screenshot-viewer-title">Image preview</h2>
 			<p class="viewer-caption" id="screenshot-viewer-caption" hidden></p>
 			<div class="viewer-controls">
 				<button type="button" class="viewer-toggle">Fit to view</button>
@@ -38,6 +43,10 @@ import '../styles/image-flight.css';
 		const original = viewer.querySelector<HTMLAnchorElement>('.viewer-original')!;
 		const toggle = viewer.querySelector<HTMLButtonElement>('.viewer-toggle')!;
 		const status = viewer.querySelector<HTMLElement>('.viewer-status')!;
+		const nav = viewer.querySelector<HTMLElement>('.viewer-nav')!;
+		const position = nav.querySelector<HTMLElement>('.viewer-position')!;
+		let screens: HTMLAnchorElement[] = [];
+		let index = 0;
 		const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 		let trigger: HTMLAnchorElement | undefined;
 		let thumbnail: HTMLImageElement | undefined;
@@ -82,13 +91,13 @@ import '../styles/image-flight.css';
 		};
 
 		document.querySelectorAll('a[data-screenshot]').forEach(link => link.setAttribute('aria-haspopup', 'dialog'));
-		document.addEventListener('click', event => {
-			if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || viewer.open) return;
-			const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-screenshot]') : null;
-			if (!link) return;
-			event.preventDefault();
-
-			trigger = link;
+		const display = (link: HTMLAnchorElement, direction = 0) => {
+			opening?.settle();
+			opening = undefined;
+			originalLoad = undefined;
+			if (thumbnail) delete thumbnail.dataset.lifted;
+			nav.hidden = screens.length < 2;
+			position.textContent = (index + 1) + ' / ' + screens.length;
 			thumbnail = link.querySelector<HTMLImageElement>('img') ?? undefined;
 			landing = link.hasAttribute('data-image-origin') ? link : thumbnail;
 			const origin = landing?.getBoundingClientRect();
@@ -108,12 +117,18 @@ import '../styles/image-flight.css';
 			img.style.visibility = 'hidden';
 			toggle.disabled = true;
 			img.src = preview;
-			viewer.showModal();
+			if (!viewer.open) viewer.showModal();
+			viewer.querySelector('.viewer-details')!.scrollTop = 0;
 			setFit(fit);
 			if (img.complete) finishImage(img.naturalWidth > 0);
 
 			const duration = 900;
-			if (fit && origin && thumbnail?.naturalWidth && !reducedMotion.matches) {
+			if (direction && !reducedMotion.matches) {
+				zoomMotion = img.animate([
+					{ opacity: .3, transform: 'translateX(' + direction * 32 + 'px) scale(.97)' },
+					{ opacity: 1, transform: 'none' }
+				], { duration: 380, easing: 'ease-out' });
+			} else if (fit && origin && thumbnail?.naturalWidth && !reducedMotion.matches) {
 				opening = flyPortfolioImage(viewer, img, origin, duration, preview);
 				if (opening) thumbnail.dataset.lifted = '';
 			}
@@ -126,9 +141,31 @@ import '../styles/image-flight.css';
 			Promise.all([full.decode(), waitForGlide]).then(() => {
 				if (viewer.open && !viewer.hasAttribute('data-returning') && originalLoad === full) img.src = full.src;
 			}).catch(() => {});
+		};
+
+		document.addEventListener('click', event => {
+			if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || viewer.open) return;
+			const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-screenshot]') : null;
+			if (!link) return;
+			event.preventDefault();
+			trigger = link;
+			const gallery = link.closest('[data-project-gallery]');
+			screens = Array.from(gallery?.querySelectorAll<HTMLAnchorElement>('a[data-screenshot][data-fit]') ?? []);
+			index = Math.max(0, screens.findIndex(item => item.href === link.href));
+			display(link);
 		}, { capture: true, signal });
 
+		const step = (direction: number) => {
+			if (screens.length < 2 || viewer.hasAttribute('data-returning')) return;
+			index = (index + direction + screens.length) % screens.length;
+			display(screens[index], direction);
+		};
+		nav.querySelectorAll('button').forEach(button => {
+			button.addEventListener('click', () => step(Number(button.value)), { signal });
+		});
+
 		const requestClose = () => {
+			zoomMotion?.cancel();
 			const pair = thumbnail && viewer.classList.contains('viewer-fit') && (imageState === 'ready' || opening)
 				? { source: thumbnail, target: img, flight: opening, landing }
 				: undefined;
@@ -137,6 +174,11 @@ import '../styles/image-flight.css';
 		toggle.addEventListener('click', () => setFit(!viewer.classList.contains('viewer-fit'), true), { signal });
 		viewer.addEventListener('cancel', event => { event.preventDefault(); requestClose(); }, { signal });
 		viewer.addEventListener('keydown', event => {
+			if (screens.length > 1 && viewer.classList.contains('viewer-fit') && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+				event.preventDefault();
+				step(event.key === 'ArrowLeft' ? -1 : 1);
+				return;
+			}
 			if (event.key !== 'Escape') return;
 			event.preventDefault();
 			if (!event.repeat) requestClose();
@@ -205,6 +247,9 @@ import '../styles/image-flight.css';
 		width: min(100%, 84rem);
 		height: min(74dvh, 47rem);
 	}
+	.viewer-nav:not([hidden]) { display: flex; align-items: center; gap: .9rem; margin-bottom: .7rem; font: 500 .82rem var(--font-label); }
+	.viewer-nav button { width: 44px; border-radius: 50%; background: var(--color-paper); box-shadow: 0 3px 10px #3426111c; font-size: 1.25rem; }
+	.viewer-nav button:is(:hover,:focus-visible) { background: var(--color-ink); color: var(--color-paper); text-decoration: none; }
 	.viewer-details { max-height: 100%; min-width: 0; overflow: auto; overscroll-behavior: contain; }
 	.viewer-details h2 { margin: 0; font: 500 clamp(2.25rem, 4.9vw, 4.6rem)/0.94 var(--font-display); }
 	.viewer-caption { margin: 0.95rem 0 0; max-width: 38ch; font-size: clamp(0.97rem, 1.35vw, 1.15rem); line-height: 1.55; }
@@ -242,7 +287,8 @@ import '../styles/image-flight.css';
 		.viewer-layout { grid-template: minmax(0, auto) minmax(0, auto) / minmax(0, 1fr); height: auto; max-height: 100%; gap: 1rem; }
 		.viewer-fit .viewer-image { max-height: min(49dvh, 27rem); }
 		.screenshot-viewer:not(.viewer-fit) .viewer-canvas { height: min(47dvh, 26rem); }
-		.viewer-details { max-height: 35dvh; padding: 0.8rem 0.2rem 0; border-top: 1px solid #9b92868c; }
+		.viewer-fit .viewer-layout:has(.viewer-nav:not([hidden])) .viewer-image { max-height: min(43dvh, 27rem); }
+		.viewer-details { max-height: 40dvh; padding: 0.8rem 0.2rem 0; border-top: 1px solid #9b92868c; }
 		.viewer-details h2 { font-size: clamp(2rem, 7.5vw, 3.45rem); }
 		.viewer-caption { margin-top: 0.55rem; }
 		.viewer-controls { gap: 0 1.2rem; margin-top: 0.3rem; }
