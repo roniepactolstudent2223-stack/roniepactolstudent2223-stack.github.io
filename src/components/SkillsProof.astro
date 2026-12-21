@@ -1,0 +1,230 @@
+---
+import { Image } from 'astro:assets';
+import { toolkit } from '../content/site';
+import { churchAttendance } from '../content/projects/church-attendance';
+import { writtenProjects } from '../content/projects/written-projects';
+import dashboard from '../../public/images/ProjectAttendanceDashbaord.png';
+
+const projects = [
+	{ slug: 'church-attendance', title: churchAttendance.title, organization: churchAttendance.organization, stack: churchAttendance.stack, thumbnail: dashboard },
+	...writtenProjects.map(({ slug, title, organization, stack, screenshots }) => ({ slug, title, organization, stack, thumbnail: screenshots?.[0].src })),
+];
+
+// A stack entry proves a skill when it names it exactly, with a version ("Laravel 7"), or in brackets ("Laravel (PHP)").
+const uses = (entry: string, skill: string) => entry === skill || entry.startsWith(skill + ' ') || entry.includes(`(${skill})`);
+
+const groups = toolkit.map(({ label, items }) => {
+	const skills = items.map(item => {
+		const name = item.replace(/ \(.+\)$/, '');
+		return {
+			item,
+			name,
+			group: label,
+			id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+			note: item.match(/\((.+)\)$/)?.[1],
+			projects: projects.filter(project => project.stack.some(entry => uses(entry, name))),
+		};
+	});
+	return { label, proven: skills.filter(skill => skill.projects.length), rest: skills.filter(skill => !skill.projects.length).map(skill => skill.item) };
+});
+const proven = groups.flatMap(group => group.proven);
+const [first] = proven;
+const summary = (count: number) => `Used in ${count} of ${projects.length} projects`;
+const skillIds = (entry: string) => proven.filter(skill => uses(entry, skill.name)).map(skill => skill.id);
+---
+
+<section class="skills-proof" id="skills" aria-labelledby="skills-title">
+	<header class="skills-heading">
+		<h2 id="skills-title">Skills, with proof<span>.</span></h2>
+		<p>Pick a skill to see the projects where I used it.</p>
+	</header>
+
+	<div class="skills-board">
+		<fieldset class="skill-index">
+			<legend class="sr-only">Choose a skill</legend>
+			{groups.filter(group => group.proven.length).map(group => (
+				<div class="skill-group" role="group" aria-label={group.label}>
+					<p class="field-label" aria-hidden="true">{group.label}</p>
+					<div class="skill-options">
+						{group.proven.map(skill => (
+							<label class="skill-option">
+								<input type="radio" name="skill" value={skill.id} checked={skill === first} data-group={group.label} data-name={skill.name} data-summary={summary(skill.projects.length)} data-note={skill.note} />
+								<span class="skill-name">{skill.name}{skill.note && <small>{skill.note}</small>}</span>
+								<span class="skill-count">{skill.projects.length}<span class="sr-only"> projects</span></span>
+							</label>
+						))}
+					</div>
+				</div>
+			))}
+		</fieldset>
+
+		<div class="proof-card">
+			<p class="card-tab" data-card-group>{first.group}</p>
+			<div class="card-head" aria-live="polite" aria-atomic="true">
+				<h3 data-card-name>{first.name}</h3>
+				<p data-card-summary>{summary(first.projects.length)}</p>
+			</div>
+			<span class="card-stamp" data-card-note hidden={!first.note}>{first.note}</span>
+			<ul class="proof-list">
+				{projects.map(project => {
+					const ids = proven.filter(skill => skill.projects.includes(project)).map(skill => skill.id);
+					return (
+						<li data-skills={ids.join(' ')} hidden={!ids.includes(first.id)}>
+							<a href={`/projects/${project.slug}/`}>
+								<span class="proof-thumb">
+									{typeof project.thumbnail === 'object'
+										? <Image src={project.thumbnail} width={192} format="webp" alt="" loading="lazy" />
+										: project.thumbnail
+											? <img src={project.thumbnail} alt="" loading="lazy" decoding="async" />
+											: <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 18h12v12H7zM26 18h12v12H26zM45 18h12v12H45z" /><path class="glyph-line" d="M19 24h7M38 24h7" /></svg>}
+								</span>
+								<span class="proof-copy">
+									<strong>{project.title}</strong>
+									<span class="proof-org">{project.organization}</span>
+									<span class="proof-stack">
+										{project.stack.map(entry => {
+											const chip = skillIds(entry);
+											return <span data-chip={chip.join(' ') || undefined} class:list={{ 'is-match': chip.includes(first.id) }}>{entry}</span>;
+										})}
+									</span>
+								</span>
+								<span class="proof-arrow" aria-hidden="true">↗</span>
+							</a>
+						</li>
+					);
+				})}
+			</ul>
+		</div>
+	</div>
+
+	<div class="toolkit-rest">
+		<p class="field-label">Also in my toolkit</p>
+		<dl>
+			{groups.filter(group => group.rest.length).map(group => <div><dt>{group.label}</dt><dd>{group.rest.join(' / ')}</dd></div>)}
+		</dl>
+	</div>
+</section>
+
+<script>
+	// The card is rendered for the first skill; choosing another swaps rows and labels prepared on the server.
+	const show = (input: HTMLInputElement) => {
+		const card = input.closest('.skills-proof')?.querySelector<HTMLElement>('.proof-card');
+		if (!card) return;
+		const id = input.value;
+		card.querySelectorAll<HTMLElement>('[data-skills]').forEach(row => { row.hidden = !row.dataset.skills!.split(' ').includes(id); });
+		card.querySelectorAll<HTMLElement>('[data-chip]').forEach(chip => chip.classList.toggle('is-match', chip.dataset.chip!.split(' ').includes(id)));
+		card.querySelector('[data-card-group]')!.textContent = input.dataset.group!;
+		card.querySelector('[data-card-name]')!.textContent = input.dataset.name!;
+		card.querySelector('[data-card-summary]')!.textContent = input.dataset.summary!;
+		const note = card.querySelector<HTMLElement>('[data-card-note]')!;
+		note.textContent = input.dataset.note ?? '';
+		note.hidden = !input.dataset.note;
+		return card;
+	};
+
+	document.addEventListener('change', event => {
+		if (!(event.target instanceof HTMLInputElement) || !event.target.closest('.skill-index')) return;
+		const card = show(event.target);
+		if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			card.animate([{ opacity: 0.35, translate: '0 0.5rem' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+		}
+	});
+	// A reload can restore a different checked radio; keep the card in step with it.
+	document.addEventListener('astro:page-load', () => {
+		const checked = document.querySelector<HTMLInputElement>('.skill-index input:checked');
+		if (checked) show(checked);
+	});
+</script>
+
+<style>
+	.skills-proof { padding-block: 2rem 2.5rem; border-top: 1px solid var(--color-border); }
+	.skills-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2.25rem; }
+	.skills-heading h2 { margin: 0; font-size: clamp(2.25rem, 4vw, 4rem); line-height: 1.1; }
+	.skills-heading h2 span { color: var(--color-accent); }
+	.skills-heading p { max-width: 36ch; margin: 0 0 0.45rem; color: var(--color-muted); line-height: 1.5; }
+
+	.skills-board { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); align-items: start; gap: clamp(1.5rem, 4vw, 3.5rem); }
+
+	/* The index reads like the back of a book: name, dotted leader, count. */
+	.skill-index { display: grid; gap: 1.15rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+	.skill-group > .field-label { margin: 0 0 0.2rem; color: var(--color-olive); }
+	.skill-options { display: grid; }
+	.skill-option { position: relative; display: grid; grid-template-columns: auto minmax(1.5rem, 1fr) auto; align-items: baseline; gap: 0.55rem; padding: 0.38rem 0.55rem; cursor: pointer; font: 500 1.22rem/1.25 var(--font-display); letter-spacing: -0.01em; }
+	.skill-option::after { content: ""; grid-area: 1 / 2; border-bottom: 1px dotted #a19c8c; }
+	.skill-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+	.skill-name { grid-area: 1 / 1; }
+	.skill-name small { margin-left: 0.4rem; color: var(--color-muted); font: 500 0.66rem var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+	.skill-count { grid-area: 1 / 3; color: var(--color-olive); font: 500 0.78rem var(--font-label); }
+	.skill-option:hover { background: var(--color-tint); }
+	.skill-option:has(:checked) { background: linear-gradient(90deg, #f2e4d4, transparent); box-shadow: inset 2px 0 var(--color-accent); color: var(--color-accent); }
+	.skill-option:has(:checked) .skill-count { color: inherit; }
+	.skill-option:has(:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+
+	/* A library catalogue card: margin rule, divider tab, and punched hole. */
+	.proof-card {
+		--margin: 2.5rem;
+		position: relative;
+		min-width: 0;
+		margin-top: 1.6rem;
+		padding: 1.2rem clamp(1rem, 2.5vw, 1.5rem) 2.75rem calc(var(--margin) + 1rem);
+		background: linear-gradient(90deg, transparent var(--margin), #cf8b7d70 var(--margin) calc(var(--margin) + 1px), transparent 0), #fffdf6;
+		box-shadow: 0 2px 3px #35261126, 0 1.2rem 2rem -1rem #30291b55;
+		rotate: -0.4deg;
+	}
+	.proof-card::after { content: ""; position: absolute; bottom: 0.85rem; left: 50%; width: 0.85rem; aspect-ratio: 1; border-radius: 50%; background: var(--color-surface); box-shadow: inset 0 1px 2px #20222340; translate: -50% 0; }
+	.card-tab { position: absolute; bottom: 100%; left: calc(var(--margin) + 1rem); margin: 0; padding: 0.4rem 0.85rem 0.25rem; border-radius: 0.3rem 0.3rem 0 0; background: #fffdf6; box-shadow: 0 -3px 4px -2px #35261118; color: var(--color-olive); font: 500 var(--text-label)/1.4 var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+	.card-head { padding: 0 4.5rem 0.75rem 0; border-bottom: 3px double #cf8b7d99; }
+	.card-head h3 { margin: 0; font: 500 clamp(2.1rem, 3.4vw, 2.9rem)/1.05 var(--font-display); letter-spacing: -0.03em; }
+	.card-head p { margin: 0.35rem 0 0; color: var(--color-muted); font-size: var(--text-meta); }
+	.card-stamp { position: absolute; top: 1.4rem; right: clamp(1rem, 2.5vw, 1.5rem); padding: 0.15rem 0.5rem; border: 2px solid; color: #a5462f; font: 600 0.72rem/1.4 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; rotate: 9deg; opacity: 0.85; }
+
+	.proof-list { margin: 0.35rem 0 0; padding: 0; list-style: none; }
+	.proof-list a { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; align-items: start; gap: 0.9rem; padding-block: 0.85rem; border-bottom: 1px solid #9fb6c247; }
+	.proof-thumb { display: block; aspect-ratio: 4 / 3; padding: 0.2rem; background: #fff; box-shadow: 0 1px 2px #221a1033, 0 6px 10px -6px #2b201966; }
+	.proof-thumb :global(img), .proof-thumb svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+	.proof-thumb svg { background: repeating-linear-gradient(90deg, #878c6926 0 1px, transparent 1px 0.5rem), repeating-linear-gradient(#878c6926 0 1px, transparent 1px 0.5rem), var(--color-sage); fill: #fffdf8; stroke: var(--color-olive); stroke-width: 1.2; }
+	.glyph-line { stroke-dasharray: 2 2; }
+	.proof-copy { display: grid; gap: 0.15rem; min-width: 0; }
+	.proof-copy strong { font: 500 1.15rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+	.proof-org { color: var(--color-muted); font-size: 0.8rem; line-height: 1.4; }
+	.proof-stack { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.35rem; }
+	.proof-stack span { padding: 0.05rem 0.35rem; border: 1px solid var(--color-border); color: var(--color-muted); font: 500 0.68rem/1.5 var(--font-label); }
+	.proof-stack .is-match { border-color: var(--color-accent); background: #f2e4d4; color: var(--color-accent); }
+	.proof-arrow { color: var(--color-olive); }
+	.proof-list a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 0.2em; }
+	.proof-list a:is(:hover, :focus-visible) .proof-arrow { color: var(--color-accent); }
+
+	.toolkit-rest { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+	.toolkit-rest > .field-label { margin-bottom: 0.8rem; color: var(--color-olive); }
+	.toolkit-rest dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem 1.75rem; margin: 0; }
+	.toolkit-rest dt { color: var(--color-muted); font: 500 var(--text-label)/1.6 var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+	.toolkit-rest dd { margin: 0.15rem 0 0; font-size: 0.875rem; line-height: 1.6; }
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.proof-thumb { transition: transform 280ms var(--motion-ease); }
+		.proof-list a:is(:hover, :focus-visible) .proof-thumb { transform: rotate(-3deg) translateY(-2px); }
+	}
+	@media (min-width: 761px) and (max-width: 1100px) {
+		.skills-board { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); }
+		.proof-list a { grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 0.7rem; }
+		.toolkit-rest dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 760px) {
+		.skills-proof { padding-block: 1.5rem 2rem; }
+		.skills-heading { margin-bottom: 1.25rem; }
+		.skills-heading p { font-size: var(--mobile-body); }
+		.skills-board { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+		.skill-index { gap: 0.75rem; }
+		.skill-options { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+		.skill-option { display: flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.3rem 0.7rem; border: 1px solid var(--color-border); font-size: 1.08rem; }
+		.skill-option::after { content: none; }
+		.skill-option:has(:checked) { border-color: var(--color-accent); background: #f2e4d4; box-shadow: none; }
+		.proof-card { --margin: 1.5rem; padding: 1rem 1rem 2.5rem calc(var(--margin) + 0.75rem); rotate: none; }
+		.card-tab { left: calc(var(--margin) + 0.75rem); }
+		.card-head { padding-right: 3.5rem; }
+		.card-stamp { top: 1.1rem; right: 1rem; }
+		.proof-list a { grid-template-columns: 3.75rem minmax(0, 1fr); gap: 0.75rem; }
+		.proof-arrow { display: none; }
+		.toolkit-rest dl { grid-template-columns: minmax(0, 1fr); }
+	}
+</style>

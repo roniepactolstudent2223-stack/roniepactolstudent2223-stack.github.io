@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectHero from '../../components/ProjectHero.astro';
+import SystemFlow from '../../components/SystemFlow.astro';
 import { churchAttendance as project } from '../../content/projects/church-attendance';
 import { writtenProjects } from '../../content/projects/written-projects';
 import { Image } from 'astro:assets';
@@ -89,6 +90,7 @@ const groups = [
 								</div>
 								<svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
 							</a>
+							{!item.screenshots?.length && item.flow && <SystemFlow steps={item.flow} compact label={'How ' + item.title + ' works'} />}
 							{!!item.screenshots?.length && <div class="directory-gallery" data-project-gallery role="group" aria-label={'Screenshots for ' + item.title}>
 								{item.screenshots.map(screen => <a
 									class="project-shot"

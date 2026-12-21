@@ -96,8 +96,11 @@ import { photoSeries } from '../../content/photography';
 	}
 	@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view(block)) {
+			/* Longhands: the build minifier folds `animation` + `animation-timeline` into a shorthand browsers reject. */
 			.photo-row {
-				animation: photo-row-arrive linear both;
+				animation-name: photo-row-arrive;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
 				animation-timeline: view(block);
 				animation-range: entry 0% entry 65%;
 			}

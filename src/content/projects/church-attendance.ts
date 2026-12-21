@@ -12,6 +12,11 @@ export const churchAttendance = {
 		{ title: 'Role-based security', description: 'Implemented strict access controls and data isolation across Admin, Pastor, and Usher tiers to protect sensitive personal records.', implementation: 'Admin / Pastor / Usher access tiers · Data isolation' },
 		{ title: 'Administration & analytics', description: 'Built a responsive administration dashboard with Buefy for managing member profiles and visualizing weekly attendance metrics.', implementation: 'Buefy interface · Member profiles · Weekly attendance metrics' },
 	],
+	flow: [
+		{ title: 'QR check-in', detail: 'Vue.js scanning interface' },
+		{ title: 'Attendance records', detail: 'Laravel · MySQL · REST API' },
+		{ title: 'Pastoral follow-up', detail: 'Members flagged for follow-up' },
+	],
 	screenshots: [
 		{ id: 'dashboard', title: 'Analytics dashboard', src: '/images/ProjectAttendanceDashbaord.png', width: 1895, height: 955, alt: 'Church attendance administration dashboard showing attendance metrics and follow-up panels.', caption: 'The dashboard brings together member totals, attendance metrics, service records, and follow-up information.' },
 		{ id: 'members', title: 'Member management', src: '/images/ProjectAttendanecMember.png', width: 1902, height: 949, alt: 'Member management interface with a searchable directory and selected-member details.', caption: 'A searchable member directory sits beside profile details, contact information, and attendance history.' },

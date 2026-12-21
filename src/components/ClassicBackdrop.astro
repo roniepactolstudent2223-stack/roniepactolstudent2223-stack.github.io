@@ -89,8 +89,11 @@
 
 		@media (min-width: 761px) and (pointer: fine) {
 			@supports (animation-timeline: scroll(root block)) {
+				/* Longhands: the build minifier folds `animation` + `animation-timeline` into a shorthand browsers reject. */
 				.paper-study {
-					animation: paper-drift auto linear both;
+					animation-name: paper-drift;
+					animation-timing-function: linear;
+					animation-fill-mode: both;
 					animation-timeline: scroll(root block);
 				}
 			}

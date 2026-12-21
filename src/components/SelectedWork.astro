@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import dashboard from '../../public/images/ProjectAttendanceDashbaord.png';
 import { churchAttendance as project } from '../content/projects/church-attendance';
 import { writtenProjects } from '../content/projects/written-projects';
-const contributions = writtenProjects.filter(item => item.experienceUrl);
+const contributions = writtenProjects.filter(item => item.screenshots);
 ---
 
 <section class="selected-work" id="selected-work" aria-labelledby="selected-work-title">
@@ -28,12 +28,14 @@ const contributions = writtenProjects.filter(item => item.experienceUrl);
 	</article>
 	<div class="work-contributions">
 		{contributions.map((item, index) => <a class="contribution" href={`/projects/${item.slug}/`}>
-			{item.screenshots && <div class="mount">
-				<img src={item.screenshots[0].src} alt={item.screenshots[0].alt} loading="lazy" />
-			</div>}
-			<p class="work-context"><span>0{index + 2} / {item.organization}</span></p>
-			<h3>{item.title}<span aria-hidden="true">↗</span></h3>
-			<p>{item.summary}</p>
+			<div class="mount">
+				{item.screenshots?.slice(0, 2).map(screen => <img src={screen.src} width={screen.width} height={screen.height} alt="" loading="lazy" decoding="async" />)}
+			</div>
+			<div class="contribution-copy">
+				<p class="work-context"><span>0{index + 2} / {item.organization.split(', ').pop()}</span></p>
+				<h3>{item.title}<span aria-hidden="true">↗</span></h3>
+				<p>{item.summary}</p>
+			</div>
 		</a>)}
 	</div>
 </section>
@@ -57,19 +59,23 @@ const contributions = writtenProjects.filter(item => item.experienceUrl);
 	.work-facts dd { margin: 0; font-size: var(--text-meta); line-height: 1.6; }
 	.work-context { display: grid; gap: 0.25rem; margin: 0; color: var(--color-muted); font-size: var(--text-meta); line-height: 1.6; }
 	.work-context span { font: 500 var(--text-label)/1.6 var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-olive); }
-	.work-contributions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-	.contribution { display: block; min-width: 0;  }
-	.mount { display:grid; place-items:center; height:calc((var(--media-width) - 1.5rem) / 3.1); padding:0 8%; margin-bottom:1.5rem; background:linear-gradient(130deg,#e6e9d9,#b1bea6); }
-	.contribution:nth-child(even) .mount { background:linear-gradient(130deg,#f3e4ce,#c7a882); }
-	.mount img { width:min(100%, calc((var(--media-width) - 1.5rem) * .42)); aspect-ratio:1.65; object-fit:contain; background:#1d2528; padding:1.5%; box-shadow:0 3px 0 #60605b,0 6px 9px -4px #16130d99,6px 20px 24px -10px #28231188; transform:perspective(900px) rotateY(-9deg) rotateZ(-3deg); }
-	.contribution:nth-child(even) img { transform:perspective(900px) rotateY(9deg) rotateZ(3deg); }
-	@media (prefers-reduced-motion:no-preference) {
-		.mount img { transition:transform .6s var(--motion-ease); }
-		.contribution:is(:hover,:focus-visible) .mount img { transform:scale(1.07); }
+	.work-contributions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); margin-top: 3rem; }
+	.contribution { display: block; min-width: 0; }
+	.mount { display: flex; align-items: center; justify-content: center; height: clamp(12.5rem, 18vw, 15.5rem); margin-bottom: 1.25rem; padding-inline: 6%; background: linear-gradient(130deg, #e6e9d9, #b1bea6); }
+	.contribution:nth-child(3n + 2) .mount { background: linear-gradient(130deg, #f3e4ce, #c7a882); }
+	.contribution:nth-child(3n) .mount { background: linear-gradient(130deg, #e5e8e6, #aebbb7); }
+	/* Prints keep each photo's own shape; a second photo overlaps the first. */
+	.mount img { min-width: 0; width: auto; height: auto; max-width: 62%; max-height: 82%; padding: 0.3rem; background: #fffdf6; box-shadow: 0 2px 2px #241c1238, 0 10px 18px -8px #30211066; rotate: -4deg; }
+	.mount img + img { margin-left: -14%; rotate: 5deg; translate: 0 0.6rem; }
+	@media (prefers-reduced-motion: no-preference) {
+		.mount img { transition: rotate 0.5s var(--motion-ease), translate 0.5s var(--motion-ease); }
+		.contribution:is(:hover, :focus-visible) .mount img { rotate: -6deg; translate: -0.35rem -0.2rem; }
+		.contribution:is(:hover, :focus-visible) .mount img + img { rotate: 8deg; translate: 0.45rem 0.5rem; }
 	}
-	.contribution h3 { display: flex; align-items: start; gap: 1rem; margin: 0.65rem 0 0.5rem; font-size: clamp(1.55rem, 2.4vw, 2.25rem); line-height: 1.3; }
+	.contribution-copy { min-width: 0; }
+	.contribution h3 { display: flex; align-items: start; gap: 1rem; margin: 0.6rem 0 0.5rem; font-size: clamp(1.4rem, 1.9vw, 1.75rem); line-height: 1.25; }
 	.contribution h3 span { margin-left: auto; font-family: system-ui, sans-serif; flex: none; }
-	.contribution > p:last-child { max-width: 52ch; margin: 0; color: var(--color-muted); font-size: 0.85rem; line-height: 1.7; }
+	.contribution-copy > p:last-child { max-width: 52ch; margin: 0; color: var(--color-muted); font-size: 0.85rem; line-height: 1.7; }
 	.contribution:hover h3, .contribution:focus-visible h3 { text-decoration: underline; text-underline-offset: 0.2em; }
 	.contribution:is(:hover, :focus-visible) h3 span { color: var(--color-accent); }
 	@media (prefers-reduced-motion: no-preference) {
@@ -80,12 +86,18 @@ const contributions = writtenProjects.filter(item => item.experienceUrl);
 		.work-image-link .work-preview { transition: transform 360ms var(--motion-ease), filter 260ms ease; }
 		.work-image-link:is(:hover, :focus-visible) .work-preview { transform: perspective(850px) translateY(-0.24rem) rotateX(3deg); }
 	}
+	@media (max-width: 999px) {
+		.work-contributions { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
+		.contribution { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 1.25rem; }
+		.mount { margin: 0; }
+	}
 	@media (max-width: 760px) {
-		.mount img { width:100%; }
-		.mount { height:auto; aspect-ratio:1.5; padding:8%; }
 		.selected-work { padding-block: 1.5rem; }
 		.work-feature { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-		.work-contributions { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-		.work-copy > p:not(.eyebrow), .contribution > p:last-child { font-size: var(--mobile-body); }
+		.work-copy > p:not(.eyebrow), .contribution-copy > p:last-child { font-size: var(--mobile-body); }
+	}
+	@media (max-width: 560px) {
+		.contribution { display: block; }
+		.mount { height: auto; aspect-ratio: 1.45; margin-bottom: 1rem; }
 	}
 </style>

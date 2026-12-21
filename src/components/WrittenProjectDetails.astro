@@ -1,6 +1,7 @@
 ---
 import { writtenProjects, type WrittenProject } from '../content/projects/written-projects';
 import ProjectPreview from './ProjectPreview.astro';
+import SystemFlow from './SystemFlow.astro';
 interface Props { project: WrittenProject; }
 const { project } = Astro.props;
 const nextProject = writtenProjects[(writtenProjects.findIndex(item => item.slug === project.slug) + 1) % writtenProjects.length];
@@ -32,6 +33,7 @@ const nextProject = writtenProjects[(writtenProjects.findIndex(item => item.slug
 			<p>{project.decision.description}</p>
 		</section>
 	)}
+	{project.flow && <SystemFlow steps={project.flow} />}
 	<section class="project-features" aria-labelledby="project-features-title">
 		<h2 id="project-features-title">{project.experienceUrl ? 'My contributions' : 'What I built'}</h2>
 		<ol class="feature-list">{project.features.map((feature, index) => <li class="feature-row"><span class="feature-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{feature.title}</h3><p>{feature.description}</p></li>)}</ol>

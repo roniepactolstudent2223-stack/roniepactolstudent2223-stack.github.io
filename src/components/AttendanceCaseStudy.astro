@@ -1,5 +1,6 @@
 ---
 import ProjectPreview from './ProjectPreview.astro';
+import SystemFlow from './SystemFlow.astro';
 import { churchAttendance as project } from '../content/projects/church-attendance';
 ---
 
@@ -27,7 +28,7 @@ import { churchAttendance as project } from '../content/projects/church-attendan
 		<div><p class="field-label">Technical decision</p><h2 id="overview-title">Use check-in records for follow-up</h2></div>
 		<div><p>I used the same attendance records for check-in and pastoral follow-up. The Vue interface handles scanning at the entrance, while Laravel checks weekly records for consecutive absences and flags members for the pastoral team.</p></div>
 	</section>
-	<div class="workflow-band"><p class="field-label">System workflow</p><ol class="system-flow"><li><span aria-hidden="true">01</span><strong>QR check-in</strong><p>Vue.js scanning interface</p></li><li><span aria-hidden="true">02</span><strong>Attendance records</strong><p>Laravel · MySQL · REST API</p></li><li><span aria-hidden="true">03</span><strong>Pastoral follow-up</strong><p>Members flagged for follow-up</p></li></ol></div>
+	<SystemFlow steps={project.flow} />
 	<section class="capabilities-section" id="project-capabilities" aria-labelledby="capabilities-title">
 		<h2 id="capabilities-title">What I built</h2>
 		<ol class="capabilities">{project.features.map((feature, index) => <li class="capability"><span class="capability-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{feature.title}</h3><div><p>{feature.description}</p><p class="implementation-detail"><span class="field-label">Implementation</span>{feature.implementation}</p></div></li>)}</ol>
@@ -67,13 +68,6 @@ import { churchAttendance as project } from '../content/projects/church-attendan
 	.case-overview .field-label, .screens-heading .field-label { margin-bottom: 0.5rem; }
 	.case-overview { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2rem 4rem; padding-block: 2.5rem; }
 	.case-overview > div:last-child p { max-width: 62ch; margin: 0; font-size: var(--text-body); line-height: var(--line-body); }
-	.workflow-band { padding: 1rem 1.25rem; background: #eeede7; }
-	.workflow-band > .field-label { margin-bottom: 1rem; }
-	.system-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
-	.system-flow li { min-width: 0; border-top: 1px solid var(--color-border); padding-top: 0.65rem; }
-	.system-flow li > span { display: block; margin-bottom: 0.5rem; color: var(--color-accent); font: var(--text-label, 0.7rem)/1.5 var(--font-label, monospace); }
-	.system-flow strong { font-family: var(--font-ui, system-ui); font-size: 0.9rem; font-weight: 600; }
-	.system-flow p { margin: 0.4rem 0 0; color: var(--color-muted); font-size: var(--text-meta, 0.8rem); line-height: 1.6; }
 	.capabilities-section { padding-block: 2rem; border-top: 1px solid var(--color-border); }
 	.capabilities { margin: 1.5rem 0 0; padding: 0; list-style: none; }
 	.capability { display: grid; grid-template-columns: 1.5rem minmax(0, 0.65fr) minmax(0, 1.35fr); gap: 1rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--color-border); }
@@ -121,10 +115,6 @@ import { churchAttendance as project } from '../content/projects/church-attendan
 		.capability { grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.5rem 0.65rem; padding-block: 1rem; }
 		.capability-number { grid-row: span 2; }
 		.capability > div { grid-column: 2; }
-		.system-flow { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-		.system-flow li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.3rem 0.6rem; }
-		.system-flow li > span { grid-row: span 2; margin: 0; }
-		.system-flow p { grid-column: 2; margin: 0; }
 		h3 { font-size: 1.15rem; }
 		.screen-description { display: block; }
 		.screen-description > p { margin-top: 0.5rem; }

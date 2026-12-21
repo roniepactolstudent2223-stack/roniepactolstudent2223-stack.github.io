@@ -3,12 +3,14 @@ export const education = { degree: 'BS Information Technology', school: 'Access 
 export const githubUrl = 'https://github.com/NiessenWaffer';
 export const linkedinUrl = 'https://www.linkedin.com/in/ronie-pactol-6888092a6';
 
+// Names match project stacks: a skill listed in any project's stack becomes selectable on the home skills board.
+// Versions live in each project's stack (Laravel 7, Laravel 13); a note in brackets is shown as a qualifier.
 export const toolkit = [
-	{ label: 'Backend', items: ['Laravel 7', 'PHP', 'Eloquent ORM', 'REST APIs'] },
-	{ label: 'Frontend', items: ['Vue.js 2', 'HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'Buefy'] },
-	{ label: 'Familiar with', items: ['Astro', 'Next.js'] },
-	{ label: 'Database', items: ['MySQL'] },
-	{ label: 'Languages', items: ['Python (basic)', 'Go (basic)'] },
+	{ label: 'Backend', items: ['Laravel', 'PHP', 'Eloquent ORM', 'REST API', 'FastAPI'] },
+	{ label: 'Frontend', items: ['Vue.js', 'HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'Buefy'] },
+	{ label: 'Data', items: ['MySQL', 'SQLite'] },
+	{ label: 'Automation', items: ['Python (basic)', 'Excel', 'Twilio'] },
+	{ label: 'Familiar with', items: ['Astro', 'Next.js', 'Go (basic)'] },
 	{ label: 'Tools', items: ['Git', 'GitHub', 'System design', 'Obsidian (documentation & planning)'] },
 	{ label: 'Soft skills', items: ['Strategic problem solving', 'Independent & self-driven'] },
 	{ label: 'AI tooling', items: ['AI harness engineering using CLI', 'Prompt engineering'] },

@@ -1,0 +1,79 @@
+---
+interface Props {
+	steps: { title: string; detail: string }[];
+	/** A small trail of step titles, for project lists. */
+	compact?: boolean;
+	label?: string;
+}
+const { steps, compact = false, label } = Astro.props;
+const Wrapper = compact ? 'div' : 'section';
+---
+
+<Wrapper class:list={['system-flow', { compact }]} aria-labelledby={compact ? undefined : 'system-flow-title'}>
+	{!compact && <header><h2 id="system-flow-title">How it works</h2><p>{steps.length} steps</p></header>}
+	<ol style={`--steps: ${steps.length}`} aria-label={label}>
+		{steps.map((step, index) => (
+			<li style={`--i: ${index}`}>
+				<span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+				<strong>{step.title}</strong>
+				{!compact && <p>{step.detail}</p>}
+			</li>
+		))}
+	</ol>
+</Wrapper>
+
+<style>
+	/* Drafting paper: the same ruled grid as the page backdrop, on sage. */
+	.system-flow {
+		container-type: inline-size;
+		padding: clamp(1rem, 2.5vw, 1.5rem);
+		background:
+			repeating-linear-gradient(90deg, #878c6914 0 1px, transparent 1px 1.35rem),
+			repeating-linear-gradient(#878c6914 0 1px, transparent 1px 1.35rem),
+			linear-gradient(135deg, #f2f3ed, var(--color-sage));
+	}
+	header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+	h2 { margin: 0; font-size: var(--text-section); line-height: 1.15; }
+	header p { margin: 0; color: var(--color-olive); font: 500 var(--text-label)/1.5 var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+	ol { --gap: 2.25rem; display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+	li { position: relative; min-width: 0; padding: 0.85rem 0.9rem 0.95rem; background: #fffdf8; box-shadow: 0 2px 3px #221a1024, 0 12px 22px -14px #2b201966; }
+	.step-number { display: block; margin-bottom: 0.5rem; color: var(--color-accent); font: 500 var(--text-label)/1 var(--font-label); }
+	strong { display: block; font-size: 0.95rem; line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+	li p { margin: 0.35rem 0 0; color: var(--color-muted); font-size: 0.82rem; line-height: 1.5; }
+
+	/* Each step after the first draws its incoming connector in the gap before it: a dashed rule, then an arrowhead touching the step. */
+	li + li::after, li + li::before { content: ""; position: absolute; }
+	li + li::after { --line-from: 0 1; top: 1.2rem; right: calc(100% + 7px); width: calc(var(--gap) - 7px); height: 2px; background: repeating-linear-gradient(90deg, var(--color-olive) 0 5px, transparent 5px 9px); transform-origin: left; }
+	li + li::before { top: calc(1.2rem - 4px); right: 100%; border-block: 5px solid transparent; border-inline-start: 8px solid var(--color-accent); }
+
+	@container (max-width: 50rem) {
+		.system-flow:not(.compact) ol { --gap: 1.4rem; grid-template-columns: minmax(0, 1fr); }
+		.system-flow:not(.compact) li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); align-items: baseline; }
+		.system-flow:not(.compact) .step-number { margin: 0; }
+		.system-flow:not(.compact) li p { grid-column: 2; }
+		.system-flow:not(.compact) li + li::after { --line-from: 1 0; top: auto; right: auto; bottom: calc(100% + 7px); left: calc(1.35rem - 1px); width: 2px; height: calc(var(--gap) - 7px); background: repeating-linear-gradient(var(--color-olive) 0 5px, transparent 5px 9px); transform-origin: top; }
+		.system-flow:not(.compact) li + li::before { top: auto; right: auto; bottom: 100%; left: calc(1.35rem - 5px); border-inline: 5px solid transparent; border-block-start: 8px solid var(--color-accent); border-block-end: 0; }
+	}
+
+	/* Compact: a trail that reads like a sentence. A step that wraps keeps its arrow at the start of the new line. */
+	.compact { margin-block: 0.8rem; padding: 0.75rem; }
+	.compact ol { --gap: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem 0; }
+	.compact li { display: flex; align-items: baseline; gap: 0.4rem; padding: 0.4rem 0.6rem; }
+	.compact li + li { margin-left: var(--gap); }
+	.compact .step-number { margin: 0; font-size: 0.68rem; }
+	.compact strong { font-size: 0.8rem; }
+	.compact li + li::after { top: calc(50% - 1px); }
+	.compact li + li::before { top: calc(50% - 5px); }
+
+	/* Longhands on purpose: the build minifier folds `animation` + `animation-timeline` into one shorthand that browsers reject. */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			ol { view-timeline: --flow block; }
+			li, li + li::after { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --flow; }
+			li { animation-name: system-flow-step; animation-range: entry calc(var(--i) * 12%) entry calc(40% + var(--i) * 12%); }
+			li + li::after { animation-name: system-flow-line; animation-range: entry calc(var(--i) * 12% + 8%) entry calc(var(--i) * 12% + 43%); }
+		}
+	}
+	@keyframes system-flow-step { from { opacity: 0.3; translate: 0 0.6rem; } }
+	@keyframes system-flow-line { from { scale: var(--line-from); } }
+</style>
