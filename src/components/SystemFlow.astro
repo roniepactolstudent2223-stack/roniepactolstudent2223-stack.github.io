@@ -37,22 +37,22 @@ const Wrapper = compact ? 'div' : 'section';
 	header p { margin: 0; color: var(--color-olive); font: 500 var(--text-label)/1.5 var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 	ol { --gap: 2.25rem; display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
 	li { position: relative; min-width: 0; padding: 0.85rem 0.9rem 0.95rem; background: #fffdf8; box-shadow: 0 2px 3px #221a1024, 0 12px 22px -14px #2b201966; }
-	.step-number { display: block; margin-bottom: 0.5rem; color: var(--color-accent); font: 500 var(--text-label)/1 var(--font-label); }
+	.step-number { display: block; margin-bottom: 0.4rem; color: var(--color-accent); font: italic 400 1.55rem/1 var(--font-display); letter-spacing: -0.02em; }
 	strong { display: block; font-size: 0.95rem; line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 	li p { margin: 0.35rem 0 0; color: var(--color-muted); font-size: 0.82rem; line-height: 1.5; }
 
 	/* Each step after the first draws its incoming connector in the gap before it: a dashed rule, then an arrowhead touching the step. */
 	li + li::after, li + li::before { content: ""; position: absolute; }
-	li + li::after { --line-from: 0 1; top: 1.2rem; right: calc(100% + 7px); width: calc(var(--gap) - 7px); height: 2px; background: repeating-linear-gradient(90deg, var(--color-olive) 0 5px, transparent 5px 9px); transform-origin: left; }
-	li + li::before { top: calc(1.2rem - 4px); right: 100%; border-block: 5px solid transparent; border-inline-start: 8px solid var(--color-accent); }
+	li + li::after { --line-from: 0 1; top: 1.6rem; right: calc(100% + 7px); width: calc(var(--gap) - 7px); height: 2px; background: repeating-linear-gradient(90deg, var(--color-olive) 0 5px, transparent 5px 9px); transform-origin: left; }
+	li + li::before { top: calc(1.6rem - 4px); right: 100%; border-block: 5px solid transparent; border-inline-start: 8px solid var(--color-accent); }
 
 	@container (max-width: 50rem) {
 		.system-flow:not(.compact) ol { --gap: 1.4rem; grid-template-columns: minmax(0, 1fr); }
-		.system-flow:not(.compact) li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); align-items: baseline; }
+		.system-flow:not(.compact) li { display: grid; grid-template-columns: 2.3rem minmax(0, 1fr); align-items: baseline; }
 		.system-flow:not(.compact) .step-number { margin: 0; }
 		.system-flow:not(.compact) li p { grid-column: 2; }
-		.system-flow:not(.compact) li + li::after { --line-from: 1 0; top: auto; right: auto; bottom: calc(100% + 7px); left: calc(1.35rem - 1px); width: 2px; height: calc(var(--gap) - 7px); background: repeating-linear-gradient(var(--color-olive) 0 5px, transparent 5px 9px); transform-origin: top; }
-		.system-flow:not(.compact) li + li::before { top: auto; right: auto; bottom: 100%; left: calc(1.35rem - 5px); border-inline: 5px solid transparent; border-block-start: 8px solid var(--color-accent); border-block-end: 0; }
+		.system-flow:not(.compact) li + li::after { --line-from: 1 0; top: auto; right: auto; bottom: calc(100% + 7px); left: calc(1.6rem - 1px); width: 2px; height: calc(var(--gap) - 7px); background: repeating-linear-gradient(var(--color-olive) 0 5px, transparent 5px 9px); transform-origin: top; }
+		.system-flow:not(.compact) li + li::before { top: auto; right: auto; bottom: 100%; left: calc(1.6rem - 5px); border-inline: 5px solid transparent; border-block-start: 8px solid var(--color-accent); border-block-end: 0; }
 	}
 
 	/* Compact: a trail that reads like a sentence. A step that wraps keeps its arrow at the start of the new line. */
@@ -60,7 +60,7 @@ const Wrapper = compact ? 'div' : 'section';
 	.compact ol { --gap: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem 0; }
 	.compact li { display: flex; align-items: baseline; gap: 0.4rem; padding: 0.4rem 0.6rem; }
 	.compact li + li { margin-left: var(--gap); }
-	.compact .step-number { margin: 0; font-size: 0.68rem; }
+	.compact .step-number { margin: 0; font-size: 1rem; }
 	.compact strong { font-size: 0.8rem; }
 	.compact li + li::after { top: calc(50% - 1px); }
 	.compact li + li::before { top: calc(50% - 5px); }
@@ -70,10 +70,11 @@ const Wrapper = compact ? 'div' : 'section';
 		@supports (animation-timeline: view()) {
 			ol { view-timeline: --flow block; }
 			li, li + li::after { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --flow; }
-			li { animation-name: system-flow-step; animation-range: entry calc(var(--i) * 12%) entry calc(40% + var(--i) * 12%); }
+			li { transform-origin: 50% 100%; animation-name: system-flow-step; animation-range: entry calc(var(--i) * 12%) entry calc(40% + var(--i) * 12%); }
 			li + li::after { animation-name: system-flow-line; animation-range: entry calc(var(--i) * 12% + 8%) entry calc(var(--i) * 12% + 43%); }
 		}
 	}
-	@keyframes system-flow-step { from { opacity: 0.3; translate: 0 0.6rem; } }
+	/* Each step is laid down onto the drafting paper, then its arrow is drawn. */
+	@keyframes system-flow-step { from { opacity: 0.2; transform: perspective(700px) translateY(0.75rem) rotateX(34deg); } }
 	@keyframes system-flow-line { from { scale: var(--line-from); } }
 </style>

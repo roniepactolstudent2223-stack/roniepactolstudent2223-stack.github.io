@@ -7,9 +7,9 @@ const photos = [
 ---
 
 <print-deck role="group" aria-label="Photography">
-	<div class="prints">
+	<div class="prints" data-tilt>
 		{photos.map((photo, index) => (
-			<a href="/photography/" data-place={index} inert={index !== 0}
+			<a href="/photography/" data-place={index} inert={index !== 0} data-cursor="View ↗"
 				aria-label={'Open photography gallery · ' + photo.name}>
 				<img src={'/images/photography/' + photo.file + '-480.webp'} alt="" />
 				<span>{photo.name} <b aria-hidden="true">↗</b></span>
@@ -66,8 +66,20 @@ const photos = [
 	button { width:44px; height:44px; border:0; background:transparent; color:inherit; cursor:pointer; border-radius:50%; font:400 1.5rem/1 system-ui; }
 	button:hover,button:focus-visible { background:var(--color-accent); color:white; }
 	@media (prefers-reduced-motion:no-preference) {
-		a { transition:transform .75s cubic-bezier(.2,.8,.2,1),z-index .75s; }
+		a { transition:transform .75s cubic-bezier(.2,.8,.2,1),z-index .75s,translate .6s cubic-bezier(.2,.8,.2,1); }
+		/* On load the prints are dealt onto the table, back of the stack first. */
+		a { animation:deck-deal .8s cubic-bezier(.2,.8,.2,1) backwards; }
+		[data-place="2"] { animation-delay:.3s; }
+		[data-place="1"] { animation-delay:.45s; }
+		[data-place="0"] { animation-delay:.6s; }
 		[data-place="0"]:is(:hover,:focus-visible) { transform:translateY(-3%) rotateY(0deg); }
+	}
+	@keyframes deck-deal { from { opacity:0; translate:0 -2.2rem; scale:1.1; } }
+	/* With a mouse the stack leans toward the pointer; the front print follows it and the back one drifts the other way, so the stack reads in depth. */
+	@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+		.prints { transform:perspective(1400px) rotateX(calc(var(--tilt-y,0) * -9deg)) rotateY(calc(var(--tilt-x,0) * 12deg)); transition:transform .6s cubic-bezier(.2,.8,.2,1); }
+		[data-place="0"] { translate:calc(var(--tilt-x,0) * .5rem) calc(var(--tilt-y,0) * .4rem); }
+		[data-place="2"] { translate:calc(var(--tilt-x,0) * -.7rem) calc(var(--tilt-y,0) * -.6rem); }
 	}
 	@media(max-width:760px) {
 		print-deck { width:min(100%,26rem); margin:auto; }

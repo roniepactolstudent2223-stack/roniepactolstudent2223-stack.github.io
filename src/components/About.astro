@@ -4,7 +4,7 @@ import { education } from '../content/site';
 
 <section class="about-section" id="about" aria-labelledby="about-title">
 	<div class="about-profile">
-		<h2 id="about-title">About me<span>.</span></h2>
+		<h2 id="about-title">About <em>me.</em></h2>
 		<div class="profile-story">
 			<p>I’m a full-stack developer based in Quezon City. I work across interfaces, APIs, and databases, with a focus on the day-to-day tasks people need to complete.</p>
 			<p>At Word of Hope Caloocan, I maintain church software and build tools requested by ministry teams. One example is the attendance system, which connects QR check-in records with pastoral follow-up.</p>
@@ -16,15 +16,14 @@ import { education } from '../content/site';
 		</dl>
 	</div>
 	<div class="about-links">
-		<a class="community-link" href="/community/"><img src="/images/community/word-of-hope/medical-mission-800.webp" loading="lazy" alt="" />Community <span aria-hidden="true">↗</span></a>
-		<a class="community-link" href="/photography/"><img src="/images/photography/riverfront-towers-480.webp" loading="lazy" alt="" />Photography <span aria-hidden="true">↗</span></a>
+		<a class="community-link reveal" href="/community/"><img src="/images/community/word-of-hope/medical-mission-800.webp" loading="lazy" alt="" data-cursor="View ↗" />Community <span aria-hidden="true">↗</span></a>
+		<a class="community-link reveal" href="/photography/"><img src="/images/photography/riverfront-towers-480.webp" loading="lazy" alt="" data-cursor="View ↗" />Photography <span aria-hidden="true">↗</span></a>
 	</div>
 </section>
 
 <style>
 	.about-section { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: start; gap: clamp(1.5rem, 4vw, 3rem); padding-block: 2rem 2.5rem; border-top: 1px solid var(--color-border); }
 	.about-profile h2 { margin: 0 0 1rem; font-size: clamp(2.5rem, 4vw, 4rem); line-height: 1.1; }
-	.about-profile h2 span { color: var(--color-accent); }
 	.profile-story p { max-width: 58ch; margin: 0 0 0.7rem; color: var(--color-muted); font-size: 0.95rem; line-height: var(--line-body); }
 	.profile-story p:first-child { color: var(--color-ink); }
 	.about-links { display: grid; gap: 1.35rem; margin-top: 0.4rem; }

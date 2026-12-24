@@ -29,6 +29,8 @@ h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.
 h3 { font-family: var(--font-ui); font-weight: 600; letter-spacing: -0.02em; }
 h1 { margin: 0; font-size: var(--text-page); line-height: 1.1; }
 h1 em, h2 em { font-style: italic; font-weight: 400; }
+h2 em { color: var(--color-accent); }
+p { text-wrap: pretty; }
 strong, b { font-weight: 600; }
 
 .site-header, .page-shell, .site-footer { box-sizing: border-box; width: min(calc(100% - var(--page-gutter) * 2), var(--page-width)); margin-inline: auto; }
@@ -71,6 +73,11 @@ strong, b { font-weight: 600; }
 .page-intro--dark { --color-ink: var(--color-intro-ink); --color-muted: var(--color-intro-muted); --color-accent: var(--color-intro-accent); --color-olive: var(--color-intro-muted); --color-border: #fbfaf759; padding: 2rem; border: 0; background: var(--color-intro-surface); color: var(--color-ink); }
 .page-intro--dark :focus-visible { outline-color: var(--color-intro-ink); }
 .about-section { padding-block: 1rem 2rem; }
+
+/* Over pictures, a label follows the mouse and names what a click does (script in BaseLayout). */
+.cursor-badge { position: fixed; top: 0; left: 0; z-index: 90; margin: 1.1rem 0 0 0.9rem; padding: 0.38rem 0.6rem 0.34rem; background: var(--color-ink); color: var(--color-paper); font: 500 0.66rem/1 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 14px -6px #20222380; pointer-events: none; opacity: 0; scale: 0.5; transform-origin: 0 0; transition: opacity 150ms, scale 240ms var(--motion-ease), translate 110ms ease-out; }
+.cursor-badge.is-visible { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .cursor-badge { transition: opacity 150ms; } }
 
 /* Feedback follows actual page preparation and never obscures the clicked label. */
 .navigation-progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 100; background: var(--color-accent); opacity: 0; pointer-events: none; }

@@ -35,7 +35,7 @@ const skillIds = (entry: string) => proven.filter(skill => uses(entry, skill.nam
 
 <section class="skills-proof" id="skills" aria-labelledby="skills-title">
 	<header class="skills-heading">
-		<h2 id="skills-title">Skills, with proof<span>.</span></h2>
+		<h2 id="skills-title">Skills, <em>with proof.</em></h2>
 		<p>Pick a skill to see the projects where I used it.</p>
 	</header>
 
@@ -58,7 +58,7 @@ const skillIds = (entry: string) => proven.filter(skill => uses(entry, skill.nam
 			))}
 		</fieldset>
 
-		<div class="proof-card">
+		<div class="proof-card reveal">
 			<p class="card-tab" data-card-group>{first.group}</p>
 			<div class="card-head" aria-live="polite" aria-atomic="true">
 				<h3 data-card-name>{first.name}</h3>
@@ -126,7 +126,7 @@ const skillIds = (entry: string) => proven.filter(skill => uses(entry, skill.nam
 		if (!(event.target instanceof HTMLInputElement) || !event.target.closest('.skill-index')) return;
 		const card = show(event.target);
 		if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			card.animate([{ opacity: 0.35, translate: '0 0.5rem' }, { opacity: 1, translate: '0 0' }], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+			card.animate([{ opacity: 0.25, transform: 'perspective(1100px) translateY(1.25rem) rotateX(16deg)', transformOrigin: '50% 100%' }, { opacity: 1, transform: 'none', transformOrigin: '50% 100%' }], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
 		}
 	});
 	// A reload can restore a different checked radio; keep the card in step with it.
@@ -140,7 +140,6 @@ const skillIds = (entry: string) => proven.filter(skill => uses(entry, skill.nam
 	.skills-proof { padding-block: 2rem 2.5rem; border-top: 1px solid var(--color-border); }
 	.skills-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2.25rem; }
 	.skills-heading h2 { margin: 0; font-size: clamp(2.25rem, 4vw, 4rem); line-height: 1.1; }
-	.skills-heading h2 span { color: var(--color-accent); }
 	.skills-heading p { max-width: 36ch; margin: 0 0 0.45rem; color: var(--color-muted); line-height: 1.5; }
 
 	.skills-board { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); align-items: start; gap: clamp(1.5rem, 4vw, 3.5rem); }

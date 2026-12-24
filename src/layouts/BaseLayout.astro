@@ -49,6 +49,7 @@ const pageTransition = { forwards: pageAnimation, backwards: pageAnimation };
 		<ClassicBackdrop />
 		<a class="skip-link" href="#main-content">Skip to content</a>
 		<div class="navigation-progress" aria-hidden="true" transition:persist="navigation-progress"></div>
+		<div class="cursor-badge" aria-hidden="true" transition:persist="cursor-badge"></div>
 		<Navbar />
 		<main id="main-content" tabindex="-1" transition:name="page-content" transition:animate={pageTransition}><slot /></main>
 		<SideRails />
@@ -91,6 +92,40 @@ const pageTransition = { forwards: pageAnimation, backwards: pageAnimation };
 			});
 			document.addEventListener('astro:after-swap', () => finishNavigationLoading?.());
 			window.addEventListener('pageshow', () => finishNavigationLoading?.());
+
+			// Mouse only: [data-tilt] pictures lean toward the pointer (CSS reads --tilt-x/--tilt-y, -0.5 to 0.5),
+			// and over [data-cursor] or zoomable pictures a badge names what a click does.
+			const badge = document.querySelector<HTMLElement>('.cursor-badge')!;
+			const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+			let tilted: HTMLElement | null = null;
+			const untilt = () => {
+				tilted?.style.removeProperty('--tilt-x');
+				tilted?.style.removeProperty('--tilt-y');
+				tilted = null;
+			};
+			document.addEventListener('pointermove', (event) => {
+				if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
+				const tilt = reducedMotion.matches ? null : event.target.closest<HTMLElement>('[data-tilt]');
+				if (tilt !== tilted) untilt();
+				if (tilt) {
+					const box = tilt.getBoundingClientRect();
+					tilt.style.setProperty('--tilt-x', ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
+					tilt.style.setProperty('--tilt-y', ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
+					tilted = tilt;
+				}
+				const media = event.target.closest('[data-cursor], [data-screenshot]');
+				if (media) badge.textContent = media.getAttribute('data-cursor') ?? 'Zoom +';
+				badge.classList.toggle('is-visible', media !== null);
+				badge.style.translate = `${event.clientX}px ${event.clientY}px`;
+			});
+			document.documentElement.addEventListener('pointerleave', () => {
+				untilt();
+				badge.classList.remove('is-visible');
+			});
+			document.addEventListener('astro:after-swap', () => {
+				tilted = null;
+				badge.classList.remove('is-visible');
+			});
 		</script>
 	</body>
 </html>

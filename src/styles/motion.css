@@ -145,3 +145,38 @@
 
 	.mobile-menu::details-content { transform: none; }
 }
+
+/* Scroll-linked reveals. Without support, or with reduced motion, everything simply stays in place.
+   Longhands on purpose: the build minifier folds `animation` + `animation-timeline` into one shorthand that browsers reject. */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		:is(main h2:not(dialog h2), .site-footer h2, .reveal) {
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: view();
+		}
+
+		/* Section titles rise from their own baseline, like a line of set type. */
+		:is(main h2:not(dialog h2), .site-footer h2) {
+			animation-name: type-rise;
+			animation-range: entry 10% cover 30%;
+		}
+
+		/* Plates and cards are laid onto the page from a slight tilt. */
+		.reveal {
+			transform-origin: 50% 100%;
+			animation-name: lay-down;
+			animation-range: entry 0% cover 24%;
+		}
+	}
+}
+
+/* The clip follows the rise, so the mask line stays at the title's baseline. */
+@keyframes type-rise {
+	from { translate: 0 100%; clip-path: inset(-1em -1em 100% -1em); }
+	to { translate: 0 0; clip-path: inset(-1em); }
+}
+
+@keyframes lay-down {
+	from { opacity: 0; transform: perspective(1200px) translateY(2.5rem) rotateX(var(--lay-tilt, 10deg)); }
+}
